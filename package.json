@@ -1,0 +1,31 @@
+{
+  "name": "fourworld.js",
+  "version": "5.0.0",
+  "description": "Pure, zero-dependency, single-file native WebGL & Web Audio 4D game engine where the 4th axis (W) is a true spatial dimension.",
+  "type": "module",
+  "main": "./fourworld.js",
+  "module": "./fourworld.js",
+  "exports": {
+    ".": "./fourworld.js"
+  },
+  "files": [
+    "fourworld.js",
+    "README.md",
+    "README.ja.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "4d",
+    "hypercube",
+    "tesseract",
+    "game-engine",
+    "webgl",
+    "javascript",
+    "zero-dependency",
+    "zero-gc",
+    "mathematics",
+    "web-audio"
+  ],
+  "author": "Fourworld.js Contributors",
+  "license": "MIT"
+}
