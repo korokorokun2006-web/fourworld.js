@@ -5,7 +5,7 @@
 [![WebGL](https://shields.io)]()
 
 **Pure, zero-dependency, single-file native WebGL & Web Audio 4D game engine where the 4th axis ($W$) is a true spatial dimension.**  
-Part of the *Dimensional World Engines* series alongside [Secondworld.js (2D)](https://github.com/korokorokun2006-web/secondworld.js) and [Thirdworld.js (3D)](https://github.com).
+Part of the *Dimensional World Engines* series alongside [Secondworld.js (2D)](https://github.com/korokorokun2006-web/secondworld.js) and [Thirdworld.js (3D)](https://github.com/korokorokun2006-web/thirdworld.js).
 
 ## ✨ Key Features (24 Chapters, All-in-One)
 - **True 4D Spatial Math**: `Vector4`, `Euler4D` across all 6 orthogonal rotation planes (`XY, XZ, YZ, XW, YW, ZW`), double-quaternion `Rotor4D` ($SO(4)$ SLERP), and `Matrix4D`.
