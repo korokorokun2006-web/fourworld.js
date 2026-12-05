@@ -379,14 +379,56 @@
   </div>
 
   <script src="./fourworld.js"></script>
-  <script>
-    (function () {
+  <!-- 既存の <script src="./fourworld.js"></script> とインライン <script> を以下に置き換え -->
+  <script type="module">
+    (async function bootstrap() {
       'use strict';
 
-      if (typeof FW === 'undefined') {
-        alert('同じディレクトリに fourworld.js を配置してください。');
+      // 1. 通常のグローバルスクリプトとして読み込みを試行
+      function loadClassicScript(url) {
+        return new Promise((resolve) => {
+          const s = document.createElement('script');
+          s.src = url;
+          s.onload = () => resolve({ ok: true });
+          s.onerror = () => resolve({ ok: false, reason: '404 Not Found またはネットワークエラー' });
+          document.head.appendChild(s);
+        });
+      }
+
+      let loadErrorDetail = '';
+      if (typeof window.FW === 'undefined') {
+        const classicRes = await loadClassicScript('./fourworld.js');
+        if (!classicRes.ok) {
+          loadErrorDetail = classicRes.reason;
+        }
+      }
+
+      // 2. window.FW が未定義の場合、ESモジュール (export) として再読み込みを試行
+      if (typeof window.FW === 'undefined') {
+        try {
+          const mod = await import('./fourworld.js');
+          window.FW = mod.FW || mod.default || mod;
+        } catch (err) {
+          loadErrorDetail = err && err.message ? err.message : String(err);
+        }
+      }
+
+      // 3. それでも FW が取得できない場合は具体的な原因を画面に表示
+      if (typeof window.FW === 'undefined' || !window.FW.Game) {
+        const desc = document.getElementById('modalDesc');
+        const title = document.getElementById('modalTitle');
+        if (title) title.textContent = 'ENGINE LOAD ERROR';
+        if (desc) {
+          desc.innerHTML =
+            '<b>fourworld.js の読み込みまたは初期化に失敗しました。</b><br/><br/>' +
+            '・詳細エラー: <code>' + (loadErrorDetail || 'FW オブジェクトがエクスポートされていません') + '</code><br/>' +
+            '・確認事項1: GitHub Pages 上でファイル名が小文字の <code>fourworld.js</code> になっているか確認してください。<br/>' +
+            '・確認事項2: ブラウザのキャッシュを消去（Ctrl+Shift+R / Cmd+Shift+R）して再読み込みしてください。';
+        }
         return;
       }
+
+      const FW = window.FW;
 
       // DOM Elements
       var canvas = document.getElementById('gameCanvas');
@@ -406,12 +448,10 @@
       var modalDesc = document.getElementById('modalDesc');
       var startBtn = document.getElementById('startBtn');
 
-      // Constants
       var W_MIN = -4.0;
       var W_MAX = 4.0;
-      var STEALTH_SAFE_DW = 0.85; // |deltaW| >= 0.85 avoids drone detection
+      var STEALTH_SAFE_DW = 0.85;
 
-      // Initialize Fourworld.js Game & PostProcessor
       var game = new FW.Game(canvas, {
         clearColor: [0.018, 0.028, 0.062, 1.0],
         maxTriangles: 32768
@@ -426,7 +466,6 @@
       });
       var radar = new FW.WAxisRadar(radarCanvas, { wRange: 4.5 });
 
-      // Shared Polytopes
       var polyTesseract = FW.Polytope.createTesseract(1.0);
       var polyDrone = FW.Polytope.createHexadecachoron(1.15);
       var polyCoreInner = FW.Polytope.createIcositetrachoron(1.35);
@@ -435,7 +474,6 @@
       var polyShardA = FW.Polytope.createPentachoron(0.65);
       var polyShardB = FW.Polytope.createHexadecachoron(0.5);
 
-      // 4D Procedural Textures
       var texVoronoiCore = new FW.HyperTexture4D({
         type: 'voronoi4D',
         scale: 1.8,
@@ -452,11 +490,10 @@
         secondaryColor: [0.04, 0.12, 0.24]
       });
 
-      // Game State
       var state = {
-        phase: 'menu', // 'menu' | 'playing' | 'gameover' | 'clear'
+        phase: 'menu',
         coreDestroyed: false,
-        alertLevel: 0, // 0..100
+        alertLevel: 0,
         elapsed: 0,
         sonarCooldown: 0,
         yaw: 0,
@@ -473,7 +510,6 @@
         scanBeamVerts: 0
       };
 
-      // Build Scene
       var scene = new FW.Scene4D();
       scene.showGrid = true;
       scene.showWShadows = true;
@@ -491,7 +527,6 @@
         color: [0.32, 0.82, 1.0]
       });
 
-      // Helper: Create 4D Phase Wall (exists only within [wCenter - wHalf, wCenter + wHalf])
       function createPhaseWall(x, y, z, wCenter, hx, hy, hz, wHalf, hueType) {
         var poly = FW.Polytope.createHyperBox(hx, hy, hz, wHalf);
         var baseCol = hueType === 'warm' ? [0.88, 0.28, 0.58] :
@@ -520,7 +555,6 @@
         return ent;
       }
 
-      // Helper: Create Surveillance Drone with dynamic W-phase oscillation & 3D patrol
       function createDrone(opts) {
         var mat = new FW.Material4D({
           baseColor: [0.96, 0.22, 0.38],
@@ -561,7 +595,6 @@
         return droneObj;
       }
 
-      // Build Level Architecture
       function buildLevel() {
         scene.entities.length = 0;
         state.walls.length = 0;
@@ -569,30 +602,17 @@
         state.voronoiShards.length = 0;
         if (scene.echoTrail) scene.echoTrail.clear();
 
-        // Outer Structural Corridor Boundaries (span all W [-5..+5] so player stays in arena)
         createPhaseWall(-8.5, 0.5, -9.5, 0.0, 0.6, 2.6, 20.0, 5.5, 'cool');
         createPhaseWall( 8.5, 0.5, -9.5, 0.0, 0.6, 2.6, 20.0, 5.5, 'cool');
         createPhaseWall( 0.0, 0.5, 10.5, 0.0, 9.0, 2.6, 0.6, 5.5, 'cool');
         createPhaseWall( 0.0, 0.5,-29.5, 0.0, 9.0, 2.6, 0.6, 5.5, 'cool');
 
-        // --- SECTOR 1 (Z = +2): Phase Gate Alpha ---
-        // Left & Right barriers exist around W = 0 (-1.3..+1.3). Shift W <= -1.6 or W >= +1.6 to pass!
         createPhaseWall(0.0, 0.3, 2.0, 0.0, 7.8, 2.2, 0.75, 1.35, 'cool');
-
-        // --- SECTOR 2 (Z = -6): Dual-Layer Alternating Phase Maze ---
-        // Left half blocked in negative W (-3.8 .. +0.3), Right half blocked in positive W (-0.3 .. +3.8)
         createPhaseWall(-3.9, 0.3, -6.0, -1.75, 4.0, 2.2, 0.75, 2.05, 'cool');
         createPhaseWall( 3.9, 0.3, -6.0,  1.75, 4.0, 2.2, 0.75, 2.05, 'warm');
-
-        // --- SECTOR 3 (Z = -14): High-W Vault Wall ---
-        // Blocks W in [-0.8 .. +4.5]; player must dip into negative W (W < -1.1) to bypass
         createPhaseWall(0.0, 0.3, -14.0, 1.85, 7.8, 2.2, 0.75, 2.65, 'warm');
-
-        // --- SECTOR 4 (Z = -21): Core Chamber Shield ---
-        // Blocks W in [-4.5 .. +1.2]; player must rise into high positive W (W >= +1.5) to reach Core at W = +2.2
         createPhaseWall(0.0, 0.3, -21.0, -1.65, 7.8, 2.2, 0.75, 2.85, 'gold');
 
-        // Surveillance Drones patrolling across X, Z, and oscillating in W
         createDrone({
           x: -2.5, z: -2.0, patrolX: 4.5, patrolZ: 0.0, patrolSpeed: 1.1,
           wBase: 0.0, wAmp: 1.4, wFreq: 0.65, phaseOffset: 0.0, scanRadius: 5.5
@@ -610,7 +630,6 @@
           wBase: 2.2, wAmp: 0.9, wFreq: 0.95, phaseOffset: 0.7, scanRadius: 5.4
         });
 
-        // Extraction Portal at Spawn (0, 0.0, 8.2, 0.0)
         var portalMat = new FW.Material4D({
           baseColor: [0.15, 0.95, 0.72],
           coolColor: [0.1, 0.75, 0.95],
@@ -628,7 +647,6 @@
         state.portalEnt.tag = 'portal';
         scene.addObject(state.portalEnt);
 
-        // Target 4D Core at (0, 0.4, -26.2, +2.20)
         var coreOuterMat = new FW.Material4D({
           baseColor: [1.0, 0.78, 0.22],
           coolColor: [0.25, 0.75, 1.0],
@@ -667,13 +685,11 @@
         scene.addObject(state.coreInnerEnt);
       }
 
-      // 4D Voronoi Shatter Effect when destroying the 4D Core
       function trigger4DVoronoiShatter(centerPos) {
         state.coreDestroyed = true;
         state.coreOuterEnt.visible = false;
         state.coreInnerEnt.visible = false;
 
-        // 4D Particle Explosion & Camera Shake & 4D Audio
         scene.particles.burst(centerPos, 180, 7.5, [1.0, 0.78, 0.35]);
         scene.particles.burst(centerPos, 120, 5.5, [0.35, 0.92, 1.0]);
         scene.sonar.pulse(centerPos, 14.0, 32.0, [1.0, 0.82, 0.35]);
@@ -681,10 +697,8 @@
         game.audio.playTone4D(centerPos, scene.camera, { freq: 110, duration: 0.75, type: 'sawtooth', volume: 0.7 });
         game.audio.playTone4D(centerPos, scene.camera, { freq: 520, duration: 0.55, type: 'triangle', volume: 0.55 });
 
-        // Generate 4D Voronoi Cells by sampling 4D Voronoi field (FW.HyperTexture4D.voronoi4D)
         var shardCount = 34;
         for (var i = 0; i < shardCount; i++) {
-          // Deterministic 4D golden-angle / Voronoi seed distribution around core
           var u = (i + 0.5) / shardCount;
           var theta = i * 2.3999632;
           var phi = Math.acos(1 - 2 * u);
@@ -695,7 +709,6 @@
           var dz = Math.cos(phi) * Math.cos(psi);
           var dw = Math.sin(psi);
 
-          // Sample 4D Voronoi cellular distance to modulate fragment scale & energy
           var cellF1 = FW.HyperTexture4D.voronoi4D(
             centerPos.x + dx * 1.4,
             centerPos.y + dy * 1.4,
@@ -753,7 +766,6 @@
         missionText.style.color = '#6ee7b7';
       }
 
-      // Reset & Start Game
       function startGame() {
         state.phase = 'playing';
         state.coreDestroyed = false;
@@ -798,7 +810,6 @@
 
       startBtn.addEventListener('click', startGame);
 
-      // Action key (F or Mouse Click) for Core Shatter & Space for W-Sonar
       window.addEventListener('keydown', function (e) {
         if (state.phase !== 'playing') return;
         if (e.code === 'Space') {
@@ -832,13 +843,11 @@
         }
       }
 
-      // 4D Collision check between player sphere (r=0.45) and 4D phase walls
       function resolveWallCollisions(pos) {
         var r = 0.45;
         for (var i = 0; i < state.walls.length; i++) {
           var wall = state.walls[i];
           var ud = wall.userData;
-          // Check W-hyperplane overlap first: if shifted out in W, wall is completely intangible!
           var dw = Math.abs(pos.w - wall.position.w);
           if (dw >= ud.wHalf + r * 0.4) continue;
 
@@ -856,7 +865,6 @@
         }
       }
 
-      // Draw Right-Side W-Axis Phase Gauge (2D HUD Canvas)
       function renderWAxisGauge() {
         var w = wAxisCanvas.width;
         var h = wAxisCanvas.height;
@@ -869,11 +877,10 @@
         var cx = w * 0.5;
 
         function wToY(val) {
-          var t = (val - W_MIN) / (W_MAX - W_MIN); // 0 at W_MIN, 1 at W_MAX
+          var t = (val - W_MIN) / (W_MAX - W_MIN);
           return padTop + (1.0 - t) * trackH;
         }
 
-        // Background grid ticks
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
         ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
         ctx.font = '10px monospace';
@@ -887,7 +894,6 @@
           ctx.fillText((wv > 0 ? '+' : '') + wv, 22, ty + 3);
         }
 
-        // Central W Spine
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -895,7 +901,6 @@
         ctx.lineTo(cx, h - padBot);
         ctx.stroke();
 
-        // Draw 4D Core W-Target Band (+2.20)
         if (!state.coreDestroyed) {
           var coreY = wToY(2.2);
           ctx.fillStyle = 'rgba(250, 204, 21, 0.24)';
@@ -907,7 +912,6 @@
           ctx.textAlign = 'left';
           ctx.fillText('CORE +2.2', 36, coreY + 3);
         } else {
-          // Extraction Portal W = 0.0
           var portY = wToY(0.0);
           ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
           ctx.fillRect(32, portY - 12, w - 48, 24);
@@ -918,7 +922,6 @@
           ctx.fillText('EXIT 0.0', 36, portY + 3);
         }
 
-        // Draw Drone Scanner W-Phase Danger Zones
         for (var i = 0; i < state.drones.length; i++) {
           var d = state.drones[i];
           var dwVal = d.entity.position.w;
@@ -940,7 +943,6 @@
           ctx.fillText('D' + (i + 1) + ' ' + dwVal.toFixed(1), w - 22, dy - 3);
         }
 
-        // Draw Player Current W-Hyperplane Indicator
         var py = wToY(state.playerPos.w);
         ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 2.5;
@@ -955,10 +957,8 @@
         ctx.fill();
       }
 
-      // Main Scene Update Loop (60Hz fixed step)
       scene.on('update', function (dt) {
         if (state.phase !== 'playing') {
-          // Idle rotation on menu/end screen
           if (state.coreOuterEnt && state.coreOuterEnt.visible) {
             state.coreOuterEnt.rotation.xw += dt * 0.6;
             state.coreOuterEnt.rotation.yz += dt * 0.4;
@@ -970,7 +970,6 @@
         if (state.sonarCooldown > 0) state.sonarCooldown -= dt;
         texVoronoiCore.update(dt);
 
-        // 1. Camera Look & 3D + W-Axis Movement (WASD + Q/E + Mouse Wheel)
         var deltas = game.input.consumeDeltas();
         state.yaw += deltas.dx * 0.0045;
         state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch - deltas.dy * 0.0045));
@@ -979,7 +978,6 @@
                            (game.input.isDown('KeyS') || game.input.isDown('ArrowDown') ? 1 : 0);
         var strafeInput  = (game.input.isDown('KeyD') || game.input.isDown('ArrowRight') ? 1 : 0) -
                            (game.input.isDown('KeyA') || game.input.isDown('ArrowLeft') ? 1 : 0);
-        // Q shifts -W, E shifts +W (plus mouse wheel)
         var wInput = (game.input.isDown('KeyE') ? 1 : 0) - (game.input.isDown('KeyQ') ? 1 : 0);
 
         var sinY = Math.sin(state.yaw);
@@ -1003,7 +1001,6 @@
 
         resolveWallCollisions(state.playerPos);
 
-        // Sync First-Person 4D Camera
         scene.camera.position.copy(state.playerPos);
         var cosP = Math.cos(state.pitch);
         var sinP = Math.sin(state.pitch);
@@ -1014,7 +1011,6 @@
           state.playerPos.w
         );
 
-        // 2. Animate 4D Core & Extraction Portal
         if (!state.coreDestroyed) {
           state.coreOuterEnt.rotation.xz += dt * 0.7;
           state.coreOuterEnt.rotation.xw += dt * 0.95;
@@ -1026,7 +1022,6 @@
         state.portalEnt.rotation.xz += dt * 1.2;
         state.portalEnt.rotation.xw += dt * 0.8;
 
-        // 3. Update 4D Voronoi Shards after Core Destruction
         for (var si = state.voronoiShards.length - 1; si >= 0; si--) {
           var sh = state.voronoiShards[si];
           sh.life -= dt;
@@ -1035,7 +1030,7 @@
             state.voronoiShards.splice(si, 1);
             continue;
           }
-          sh.vel.y -= 7.5 * dt; // 3D gravity while floating in 4D W-space
+          sh.vel.y -= 7.5 * dt;
           sh.vel.scale(Math.pow(0.96, dt * 60));
           sh.entity.position.addScaledVector(sh.vel, dt);
           if (sh.entity.position.y < -1.1) {
@@ -1048,7 +1043,6 @@
           sh.entity.rotation.yw += sh.rotVel.yw * dt;
         }
 
-        // 4. Update Surveillance Drones & W-Phase Stealth Detection
         var anyDetecting = false;
         var minDroneDW = Infinity;
         var lineBuf = state.scanBeamBuffer;
@@ -1058,7 +1052,6 @@
           var d = state.drones[di];
           var ent = d.entity;
 
-          // Patrol in X-Z and oscillate in W
           var prevX = ent.position.x;
           var prevZ = ent.position.z;
           ent.position.x = d.originX + Math.sin(state.elapsed * d.patrolSpeed + d.phaseOffset) * d.patrolX;
@@ -1077,7 +1070,6 @@
           ent.rotation.xw += dt * 1.4;
           ent.rotation.yw += dt * 1.1;
 
-          // Check 3D cone + 4D W-phase difference
           var toPX = state.playerPos.x - ent.position.x;
           var toPZ = state.playerPos.z - ent.position.z;
           var dist3D = Math.hypot(toPX, toPZ);
@@ -1098,7 +1090,6 @@
             anyDetecting = true;
           }
 
-          // Build Scanner Cone Lines in 3D (opacity scales with W-phase proximity)
           var phaseAlpha = Math.max(0.06, (1.0 - Math.min(1.0, deltaW / 2.2)) * (d.detecting ? 0.95 : 0.45));
           var rCol = d.detecting ? 1.0 : 0.95;
           var gCol = d.detecting ? 0.15 : 0.35;
@@ -1120,7 +1111,6 @@
         }
         state.scanBeamVerts = lineVerts;
 
-        // Update Alert Gauge
         if (anyDetecting) {
           state.alertLevel = Math.min(100, state.alertLevel + dt * 52.0);
           if (Math.floor(state.elapsed * 8) !== Math.floor((state.elapsed - dt) * 8)) {
@@ -1134,7 +1124,6 @@
           state.alertLevel = Math.max(0, state.alertLevel - dt * 18.0);
         }
 
-        // 5. Core Interaction Prompt & Extraction Portal Check
         if (!state.coreDestroyed) {
           var corePos = state.coreOuterEnt.position;
           var distCore = Math.hypot(state.playerPos.x - corePos.x, state.playerPos.z - corePos.z);
@@ -1159,7 +1148,6 @@
           }
         }
 
-        // 6. Update HUD Readouts
         var wSign = state.playerPos.w >= 0 ? '+' : '';
         playerWReadout.textContent = 'W = ' + wSign + state.playerPos.w.toFixed(2);
         nearestDeltaWEl.textContent = isFinite(minDroneDW) ? 'ΔW = ' + minDroneDW.toFixed(2) : '--';
@@ -1178,7 +1166,6 @@
         }
       });
 
-      // Custom Render Hook for Scanner Cone Lines & 2D HUD Gauges
       scene.on('render', function (renderer) {
         if (state.scanBeamVerts > 0) {
           renderer.renderLines(state.scanBeamBuffer, state.scanBeamVerts, scene.camera, true);
@@ -1187,7 +1174,6 @@
         renderWAxisGauge();
       });
 
-      // Initialize & Start Engine Loop
       buildLevel();
       game.setScene(scene);
       game.start();
