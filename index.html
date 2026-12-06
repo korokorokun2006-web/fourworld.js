@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PHASE INFILTRATOR 4D // Zero-GC High-FPS Edition</title>
+  <title>PHASE INFILTRATOR 4D // Zero-GC High-FPS & Multi-Lang Edition</title>
   <style>
     * {
       box-sizing: border-box;
@@ -17,7 +17,7 @@
       height: 100%;
       overflow: hidden;
       background: #03060c;
-      font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', monospace;
+      font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Malgun Gothic', 'PingFang SC', 'Microsoft YaHei', monospace;
       color: #e2e8f0;
       touch-action: none;
     }
@@ -49,7 +49,7 @@
       top: 14px;
       left: 14px;
       padding: 13px 16px;
-      width: 356px;
+      width: 364px;
       contain: content;
     }
     .layer-header {
@@ -61,7 +61,7 @@
     .title-tag {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       color: #38bdf8;
       text-transform: uppercase;
     }
@@ -114,7 +114,7 @@
       border-radius: 4px;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
     .badge-safe {
       background: rgba(16, 185, 129, 0.2);
@@ -195,11 +195,67 @@
       font-weight: 700;
     }
 
+    /* Top Right Stack: Language Switcher + W-Axis Radar */
+    #topRightStack {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      z-index: 25;
+      pointer-events: auto;
+    }
+    #langSwitcher {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      pointer-events: auto;
+    }
+    .lang-btn {
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 4px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .lang-btn:hover {
+      color: #e2e8f0;
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .lang-btn.active {
+      color: #030712;
+      background: #38bdf8;
+      border-color: #7dd3fc;
+    }
+    .lang-sep {
+      font-size: 10px;
+      color: rgba(148, 163, 184, 0.4);
+      padding: 0 1px;
+    }
+
+    #radarBox {
+      padding: 7px;
+      contain: content;
+      pointer-events: none;
+    }
+    #radarCanvas {
+      display: block;
+      border-radius: 4px;
+    }
+
     /* Right Side: 4D W-Axis Phase Gauge */
     #wGaugePanel {
       position: absolute;
       right: 16px;
-      top: 50%;
+      top: 54%;
       transform: translate3d(0, -50%, 0);
       width: 186px;
       padding: 12px 11px;
@@ -225,7 +281,7 @@
     }
     #wAxisCanvas {
       width: 160px;
-      height: 300px;
+      height: 280px;
       border-radius: 6px;
       background: rgba(3, 8, 20, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -234,7 +290,7 @@
       width: 100%;
       margin-top: 8px;
       font-size: 10px;
-      line-height: 1.5;
+      line-height: 1.45;
       color: #94a3b8;
     }
     .dot {
@@ -243,19 +299,6 @@
       height: 8px;
       border-radius: 50%;
       margin-right: 5px;
-    }
-
-    /* Top Right: W-Axis Radar */
-    #radarBox {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      padding: 7px;
-      contain: content;
-    }
-    #radarCanvas {
-      display: block;
-      border-radius: 4px;
     }
 
     /* Bottom Action Prompt & Controls */
@@ -362,7 +405,7 @@
     #overlayScreen {
       position: fixed;
       inset: 0;
-      z-index: 30;
+      z-index: 20;
       background: radial-gradient(circle at center, rgba(8, 18, 40, 0.86), rgba(2, 5, 12, 0.96));
       display: flex;
       align-items: center;
@@ -370,7 +413,7 @@
       pointer-events: auto;
     }
     .modal-card {
-      max-width: 590px;
+      max-width: 600px;
       width: 92%;
       padding: 30px 34px;
       text-align: center;
@@ -425,16 +468,31 @@
     }
 
     @media (max-width: 768px) {
-      #topLeft { width: 260px; padding: 10px 12px; }
+      #topLeft { width: 255px; padding: 10px 12px; }
       #dimensionName { font-size: 13px; }
-      #wGaugePanel { width: 136px; padding: 8px; right: 8px; }
-      #wAxisCanvas { width: 116px; height: 220px; }
+      #wGaugePanel { width: 136px; padding: 8px; right: 8px; top: 58%; }
+      #wAxisCanvas { width: 116px; height: 200px; }
       #controlsBar { font-size: 10px; gap: 8px; padding: 6px 10px; }
     }
   </style>
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>
+
+  <div id="topRightStack">
+    <div id="langSwitcher" class="panel" role="group" aria-label="Language Switcher">
+      <button type="button" class="lang-btn" data-lang="ja">JP</button>
+      <span class="lang-sep">|</span>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <span class="lang-sep">|</span>
+      <button type="button" class="lang-btn" data-lang="ko">KR</button>
+      <span class="lang-sep">|</span>
+      <button type="button" class="lang-btn" data-lang="zh">ZH</button>
+    </div>
+    <div id="radarBox" class="panel">
+      <canvas id="radarCanvas" width="168" height="44"></canvas>
+    </div>
+  </div>
 
   <div id="hud">
     <div id="topLeft" class="panel">
@@ -443,50 +501,46 @@
         <span id="seedTag">SEED: 0x0000</span>
       </div>
       <div id="dimensionName">QUANTUM CYBERNETICS</div>
-      <div id="spaceTraitText">特性: 標準超平面 // 安定位相</div>
+      <div id="spaceTraitText">特性: 高周波W位相差 // ミクソリディアン変拍子</div>
       <div class="divider"></div>
       <div id="missionText">目標: 最深部の「4Dコア」を破壊せよ</div>
 
       <div class="stat-row">
-        <span>位相ステルス状態</span>
+        <span id="lblStealth">位相ステルス状態</span>
         <span id="stealthBadge" class="stealth-badge badge-safe">STEALTH // 隠密中</span>
       </div>
       <div class="stat-row">
-        <span>最接近ドローン ΔW</span>
+        <span id="lblDeltaW">最接近ドローン ΔW</span>
         <span id="nearestDeltaW" class="stat-val">--</span>
       </div>
       <div class="stat-row">
-        <span>監視スキャン / 空間歪み危険度</span>
+        <span id="lblAlert">監視スキャン / 空間歪み危険度</span>
         <span id="alertPct" class="stat-val">0%</span>
       </div>
       <div class="bar-bg"><div id="alertFill"></div></div>
 
       <div class="stat-row">
-        <span>W位相シフト・エネルギー</span>
+        <span id="lblEnergy">W位相シフト・エネルギー</span>
         <span id="energyPct" class="stat-val">100%</span>
       </div>
       <div class="bar-bg"><div id="energyFill"></div></div>
 
       <div class="audio-box">
-        <span id="bgmInfo">BGM: LYDIAN 4/4</span>
+        <span id="bgmInfo">BGM: MIXOLYDIAN [5/4]</span>
         <button id="audioMuteBtn" type="button">AUDIO ON</button>
       </div>
     </div>
 
-    <div id="radarBox" class="panel">
-      <canvas id="radarCanvas" width="168" height="44"></canvas>
-    </div>
-
     <div id="wGaugePanel" class="panel">
-      <div class="w-header">W-AXIS PHASE</div>
+      <div id="lblWGaugeHeader" class="w-header">W-AXIS PHASE</div>
       <div id="playerWReadout">W = +0.00</div>
-      <canvas id="wAxisCanvas" width="160" height="300"></canvas>
+      <canvas id="wAxisCanvas" width="160" height="280"></canvas>
       <div class="w-legend">
-        <div><span class="dot" style="background:#38bdf8"></span>あなた (現在W超平面)</div>
-        <div><span class="dot" style="background:#f43f5e"></span>監視ドローン W位相帯</div>
-        <div><span class="dot" style="background:#a855f7"></span>リレーノード (解除キー)</div>
-        <div><span class="dot" style="background:#facc15"></span>メイン4Dコア / 出口</div>
-        <div><span class="dot" style="background:#fb923c"></span>W不安定ゾーン (歪み危険)</div>
+        <div><span class="dot" style="background:#38bdf8"></span><span id="legPlayer">あなた (現在W超平面)</span></div>
+        <div><span class="dot" style="background:#f43f5e"></span><span id="legDrone">監視ドローン W位相帯</span></div>
+        <div><span class="dot" style="background:#a855f7"></span><span id="legRelay">リレーノード (解除キー)</span></div>
+        <div><span class="dot" style="background:#facc15"></span><span id="legCore">メイン4Dコア / 出口</span></div>
+        <div><span class="dot" style="background:#fb923c"></span><span id="legUnstable">W不安定ゾーン (歪み危険)</span></div>
       </div>
     </div>
 
@@ -494,32 +548,25 @@
     <div id="actionPrompt" class="panel">[F] または クリック で 4Dコアをボロノイ破砕！</div>
 
     <div id="controlsBar" class="panel">
-      <span><span class="key">WASD</span>3D移動</span>
-      <span><span class="key">ドラッグ</span>視点回転</span>
-      <span><span class="key">Q / E</span>W軸位相シフト</span>
-      <span><span class="key">SPACE</span>4Dソナー</span>
-      <span><span class="key">F</span>4D破砕干渉</span>
+      <span><span class="key">WASD</span><span id="ctrlMove">3D移動</span></span>
+      <span><span class="key">DRAG</span><span id="ctrlLook">視点回転</span></span>
+      <span><span class="key">Q / E</span><span id="ctrlShift">W軸位相シフト</span></span>
+      <span><span class="key">SPACE</span><span id="ctrlSonar">4Dソナー</span></span>
+      <span><span class="key">F</span><span id="ctrlBreak">4D破砕干渉</span></span>
     </div>
   </div>
 
   <div id="layerBanner">
-    <div id="bannerSub">DIMENSION SHIFT COMPLETE</div>
-    <div id="bannerTitle">LAYER 02 // CRIMSON SINGULARITY</div>
-    <div id="bannerDetail">SCALE: HARMONIC MINOR [5/4] // RELAY NODES: 1</div>
+    <div id="bannerSub">DIMENSION SHIFT // LAYER 01</div>
+    <div id="bannerTitle">QUANTUM CYBERNETICS</div>
+    <div id="bannerDetail">BGM: MIXOLYDIAN [5/4] // RELAY LOCKS: 0</div>
   </div>
 
   <div id="overlayScreen">
     <div class="modal-card">
-      <div class="modal-sub">FOURWORLD.JS // INFINITE 4D PROCEDURAL STEALTH</div>
+      <div id="modalSub" class="modal-sub">FOURWORLD.JS // INFINITE 4D PROCEDURAL STEALTH</div>
       <div id="modalTitle" class="modal-title">PHASE INFILTRATOR 4D</div>
-      <div id="modalDesc" class="modal-desc">
-        <b>【無限次元潜入プロトコル】</b><br/>
-        最深部の<b>「4Dコア」</b>をボロノイ破砕し、入口ポータルへ帰還するたびに、<b>超空間テーマ・4D迷宮構造・監視AI・変拍子シンセBGM</b>がシード値から無限に再生成されます。<br/><br/>
-        ・<b>W軸位相パズル（Q / Eキー）</b>：3D空間で行き止まりの隔壁も、第4空間軸 $W$ をシフトすることで透過できます。<br/>
-        ・<b>W位相差ステルス</b>：監視ドローンのスキャン範囲内でも、$|\Delta W| \ge 0.85$ 離れることで完全隠密できます。<br/>
-        ・<b>マルチロック＆W不安定帯</b>：深層では複数の<b>リレーノード</b>を先に破砕してメインコアのシールドを解除し、オレンジ色の<b>W不安定ゾーン</b>を避けて進みます。<br/>
-        ・<b>W軸連動4D音響</b>：$W$ 軸移動に応じてBGMのカットオフ・ディレイ・ピッチがリアルタイムに変調します。
-      </div>
+      <div id="modalDesc" class="modal-desc"></div>
       <button id="startBtn" class="btn-primary">潜入開始 // INITIATE SHIFT</button>
     </div>
   </div>
@@ -528,13 +575,392 @@
     (async function bootstrap() {
       'use strict';
 
+      // =========================================================================
+      // 0. CENTRALIZED INTERNATIONALIZATION DICTIONARY (I18N) & AUTO-DETECTOR
+      // =========================================================================
+      const I18N = {
+        ja: {
+          htmlLang: 'ja',
+          layerPrefix: 'LAYER',
+          layerSuffix: 'HYPERSPACE',
+          modalSub: 'FOURWORLD.JS // 無限4Dプロシージャル・ステルス',
+          gameTitle: 'PHASE INFILTRATOR 4D',
+          briefingHtml:
+            '<b>【無限次元潜入プロトコル】</b><br/>' +
+            '最深部の<b>「4Dコア」</b>をボロノイ破砕し、入口ポータルへ帰還するたびに、<b>超空間テーマ・4D迷宮構造・監視AI・変拍子シンセBGM</b>がシード値から無限に再生成されます。<br/><br/>' +
+            '・<b>W軸位相パズル（Q / Eキー）</b>：3D空間で行き止まりの隔壁も、第4空間軸 W をシフトすることで透過できます。<br/>' +
+            '・<b>W位相差ステルス</b>：監視ドローンのスキャン範囲内でも、|ΔW| ≥ 0.85 離れることで完全隠密できます。<br/>' +
+            '・<b>マルチロック＆W不安定帯</b>：深層では複数の<b>リレーノード</b>を先に破砕してメインコアのシールドを解除し、オレンジ色の<b>W不安定ゾーン</b>を避けて進みます。<br/>' +
+            '・<b>W軸連動4D音響</b>：W 軸移動に応じてBGMのカットオフ・ディレイ・ピッチがリアルタイムに変調します。',
+          startBtn: '潜入開始 // INITIATE SHIFT',
+          gameOverTitle: 'PHASE COLLAPSE // 次元潜入失敗',
+          retryBtn: '再潜入 // REBOOT LAYER 01',
+          reasonDistortion: 'W不安定ゾーンの空間歪みにより4D位相が崩壊しました！',
+          reasonDetected: '監視ドローンの4Dスキャナーに位相をロックされました！',
+          gameOverSummary:
+            '<b>{reason}</b><br/><br/>' +
+            '・到達次元階層: <b>LAYER {layer} ({themeName})</b><br/>' +
+            '・総潜入時間: <b>{elapsed} 秒</b><br/><br/>' +
+            '右側の <b>W-AXIS PHASE ゲージ</b> でドローンの赤い帯やオレンジ色のW不安定帯から位相をずらし、高次元ステルスを維持してください。',
+          lblStealth: '位相ステルス状態',
+          lblDeltaW: '最接近ドローン ΔW',
+          lblAlert: '監視スキャン / 空間歪み危険度',
+          lblEnergy: 'W位相シフト・エネルギー',
+          lblWGaugeHeader: 'W-AXIS PHASE',
+          legPlayer: 'あなた (現在W超平面)',
+          legDrone: '監視ドローン W位相帯',
+          legRelay: 'リレーノード (解除キー)',
+          legCore: 'メイン4Dコア / 出口',
+          legUnstable: 'W不安定ゾーン (歪み危険)',
+          ctrlMove: '3D移動',
+          ctrlLook: '視点回転',
+          ctrlShift: 'W軸位相シフト',
+          ctrlSonar: '4Dソナー',
+          ctrlBreak: '4D破砕干渉',
+          audioOn: 'AUDIO ON',
+          audioOff: 'AUDIO OFF',
+          badgeDistort: 'W-DISTORTION // 空間歪み警告',
+          badgeDetect: 'DETECTED // 位相同期',
+          badgeCloak: 'PHASE CLOAKED // 位相回避中',
+          badgeSafe: 'STEALTH // 隠密中',
+          missionReturn: '目標: 入口の脱出ポータル (Z = +8.6, W = 0.00) へ帰還せよ！',
+          missionRelays: 'ロック中: 残り {count} 個のリレーノード(紫)を破砕しシールドを解除せよ',
+          missionCore: '目標: 最深部の4Dコア (W = {w}) をボロノイ破砕せよ！',
+          promptRelayBreak: '[F] または クリック で リレーノード(解除キー)を破砕！',
+          promptRelayAlign: 'リレーノード接近: Q/E で W = {w} に合わせよ',
+          promptCoreLocked: '位相シールド展開中: 残り {count} 個のリレーノードを先に破壊せよ',
+          promptCoreBreak: '[F] または クリック で 4Dコアをボロノイ破砕！',
+          promptCoreAlign: '位相不一致: Q/E で W = {w} に合わせよ',
+          bannerSub: 'DIMENSION SHIFT // LAYER {layer}',
+          bannerDetail: 'BGM: {scale} [{mNum}/{mDen}] // RELAY LOCKS: {relays}',
+          loadErrorTitle: 'ENGINE LOAD ERROR',
+          loadErrorBody:
+            '<b>ローカルの ./fourworld.js の読み込みに失敗しました。</b><br/><br/>' +
+            '詳細: <code>{detail}</code><br/>' +
+            '<code>index.html</code> と同じディレクトリに小文字の <code>fourworld.js</code> が配置されているか確認してください。',
+          themes: {
+            quantum_cyber: {
+              name: 'QUANTUM CYBERNETICS // 量子サイバー空間',
+              trait: '特性: 高周波W位相差 // ミクソリディアン変拍子'
+            },
+            crimson_singularity: {
+              name: 'CRIMSON SINGULARITY // 深紅の重力特異点',
+              trait: '特性: 重力W赤方偏移 // ハーモニックマイナー重低音'
+            },
+            emerald_temple: {
+              name: 'EMERALD TESSERACT TEMPLE // エメラルド・テッセラクト神殿',
+              trait: '特性: 調和W共鳴層 // ホールトーン神秘倍音'
+            },
+            void_monochrome: {
+              name: 'VOID MONOCHROME HYPERPLANE // 虚無のモノクローム超平面',
+              trait: '特性: 高コントラスト位相境界 // ディミニッシュ幾何音響'
+            },
+            golden_corridor: {
+              name: 'GOLDEN RATIO CORRIDOR // 黄金比の幾何学回廊',
+              trait: '特性: φ位相黄金分割 // リディアン浮遊倍音'
+            },
+            antimatter_inversion: {
+              name: 'ANTIMATTER INVERSION // 反転色のアンチマター領域',
+              trait: '特性: 反位相スペクトル反転 // フリジアン・ドミナント'
+            }
+          }
+        },
+        en: {
+          htmlLang: 'en',
+          layerPrefix: 'LAYER',
+          layerSuffix: 'HYPERSPACE',
+          modalSub: 'FOURWORLD.JS // INFINITE 4D PROCEDURAL STEALTH',
+          gameTitle: 'PHASE INFILTRATOR 4D',
+          briefingHtml:
+            '<b>[INFINITE DIMENSION INFILTRATION PROTOCOL]</b><br/>' +
+            'Shatter the deep-sector <b>4D Core</b> and return to the entry portal to infinitely regenerate the <b>hyperspace theme, 4D maze topology, surveillance AI, and polyrhythmic synth BGM</b> from a new seed.<br/><br/>' +
+            '・<b>W-Axis Phase Drive (Q / E)</b>: Shift along the 4th spatial axis W to phase through 3D-blocking hyper-walls.<br/>' +
+            '・<b>W-Offset Stealth</b>: Even inside a drone’s 3D cone, maintaining |ΔW| ≥ 0.85 keeps you phase-cloaked.<br/>' +
+            '・<b>Multi-Lock & Unstable W-Bands</b>: In deeper layers, shatter purple <b>Relay Nodes</b> first to drop the core shield, and avoid orange <b>Unstable W-Zones</b>.<br/>' +
+            '・<b>W-Linked 4D Audio</b>: Filter cutoff, delay depth, and pitch modulate in real time with your W motion.',
+          startBtn: 'INITIATE SHIFT // START',
+          gameOverTitle: 'PHASE COLLAPSE // INFILTRATION FAILED',
+          retryBtn: 'REBOOT // LAYER 01',
+          reasonDistortion: 'Your 4D phase collapsed inside an Unstable W-Zone!',
+          reasonDetected: 'A surveillance drone locked onto your W-phase signature!',
+          gameOverSummary:
+            '<b>{reason}</b><br/><br/>' +
+            '・Reached Layer: <b>LAYER {layer} ({themeName})</b><br/>' +
+            '・Total Time: <b>{elapsed}s</b><br/><br/>' +
+            'Use the <b>W-AXIS PHASE</b> gauge on the right to stay clear of red drone bands and orange unstable W-zones.',
+          lblStealth: 'PHASE STEALTH STATUS',
+          lblDeltaW: 'NEAREST DRONE ΔW',
+          lblAlert: 'SCAN / WARP HAZARD',
+          lblEnergy: 'W-PHASE SHIFT ENERGY',
+          lblWGaugeHeader: 'W-AXIS PHASE',
+          legPlayer: 'YOU (Current W-Plane)',
+          legDrone: 'Drone W-Scan Band',
+          legRelay: 'Relay Node (Unlock Key)',
+          legCore: 'Main 4D Core / Exit',
+          legUnstable: 'Unstable W-Zone (Hazard)',
+          ctrlMove: '3D Move',
+          ctrlLook: 'Look',
+          ctrlShift: 'W-Shift',
+          ctrlSonar: '4D Sonar',
+          ctrlBreak: '4D Shatter',
+          audioOn: 'AUDIO ON',
+          audioOff: 'AUDIO OFF',
+          badgeDistort: 'W-DISTORTION // WARP HAZARD',
+          badgeDetect: 'DETECTED // PHASE LOCK',
+          badgeCloak: 'PHASE CLOAKED // SHIFTED',
+          badgeSafe: 'STEALTH // CLEAR',
+          missionReturn: 'OBJECTIVE: Return to Entry Portal (Z = +8.6, W = 0.00)!',
+          missionRelays: 'LOCKED: Shatter {count} Relay Node(s) (Purple) to unlock Core',
+          missionCore: 'OBJECTIVE: Voronoi-shatter the 4D Core at W = {w}!',
+          promptRelayBreak: '[F] or CLICK to Shatter Relay Node (Unlock Key)!',
+          promptRelayAlign: 'Relay Nearby: Use Q/E to align W = {w}',
+          promptCoreLocked: 'Core Shield Active: Destroy {count} Relay Node(s) first',
+          promptCoreBreak: '[F] or CLICK to Voronoi-Shatter the 4D Core!',
+          promptCoreAlign: 'Phase Mismatch: Use Q/E to align W = {w}',
+          bannerSub: 'DIMENSION SHIFT // LAYER {layer}',
+          bannerDetail: 'BGM: {scale} [{mNum}/{mDen}] // RELAY LOCKS: {relays}',
+          loadErrorTitle: 'ENGINE LOAD ERROR',
+          loadErrorBody:
+            '<b>Failed to load local ./fourworld.js.</b><br/><br/>' +
+            'Detail: <code>{detail}</code><br/>' +
+            'Ensure lowercase <code>fourworld.js</code> is placed in the same directory as <code>index.html</code>.',
+          themes: {
+            quantum_cyber: {
+              name: 'QUANTUM CYBERNETICS',
+              trait: 'TRAIT: High-Freq W-Offset // Mixolydian Polyrhythm'
+            },
+            crimson_singularity: {
+              name: 'CRIMSON SINGULARITY',
+              trait: 'TRAIT: Gravitational W-Redshift // Harmonic Minor Bass'
+            },
+            emerald_temple: {
+              name: 'EMERALD TESSERACT TEMPLE',
+              trait: 'TRAIT: Harmonic W-Resonance // Whole-Tone Harmonics'
+            },
+            void_monochrome: {
+              name: 'VOID MONOCHROME HYPERPLANE',
+              trait: 'TRAIT: High-Contrast Phase Edge // Diminished Synth'
+            },
+            golden_corridor: {
+              name: 'GOLDEN RATIO CORRIDOR',
+              trait: 'TRAIT: φ-Phase Golden Split // Lydian Floating Pad'
+            },
+            antimatter_inversion: {
+              name: 'ANTIMATTER INVERSION',
+              trait: 'TRAIT: Spectral Phase Inversion // Phrygian Dominant'
+            }
+          }
+        },
+        ko: {
+          htmlLang: 'ko',
+          layerPrefix: 'LAYER',
+          layerSuffix: 'HYPERSPACE',
+          modalSub: 'FOURWORLD.JS // 무한 4D 프로시저럴 스텔스',
+          gameTitle: 'PHASE INFILTRATOR 4D',
+          briefingHtml:
+            '<b>[무한 차원 침투 프로토콜]</b><br/>' +
+            '최심부의 <b>4D 코어</b>를 보로노이 분쇄하고 입구 포털로 귀환할 때마다 <b>초공간 테마, 4D 미로 구조, 감시 AI, 변박자 신스 BGM</b>이 시드 값으로 무한 생성됩니다.<br/><br/>' +
+            '・<b>W축 위상 이동 (Q / E)</b>: 4번째 공간축 W를 이동하면 3D 공간의 위상 격벽을 통과할 수 있습니다.<br/>' +
+            '・<b>W위상차 스텔스</b>: 드론 스캔 범위 안이라도 |ΔW| ≥ 0.85 이상 벗어나면 은밀 상태가 유지됩니다.<br/>' +
+            '・<b>멀티락 & W불안정 구역</b>: 심층에서는 보라색 <b>릴레이 노드</b>를 먼저 파괴해 코어 실드를 해제하고, 주황색 <b>W불안정 구역</b>을 피하세요.<br/>' +
+            '・<b>W축 연동 4D 사운드</b>: W축 이동 및 속도에 따라 필터 컷오프, 딜레이, 피치가 실시간 변조됩니다.',
+          startBtn: '침투 개시 // INITIATE SHIFT',
+          gameOverTitle: 'PHASE COLLAPSE // 차원 침투 실패',
+          retryBtn: '재침투 // REBOOT LAYER 01',
+          reasonDistortion: 'W불안정 구역의 공간 왜곡으로 4D 위상이 붕괴했습니다!',
+          reasonDetected: '감시 드론의 4D 스캐너에 위상이 포착되었습니다!',
+          gameOverSummary:
+            '<b>{reason}</b><br/><br/>' +
+            '・도달 차원 계층: <b>LAYER {layer} ({themeName})</b><br/>' +
+            '・총 침투 시간: <b>{elapsed}초</b><br/><br/>' +
+            '오른쪽 <b>W-AXIS PHASE 게이지</b>에서 드론의 빨간 대역과 주황색 불안정 대역을 피해 위상을 유지하세요.',
+          lblStealth: '위상 스텔스 상태',
+          lblDeltaW: '최접근 드론 ΔW',
+          lblAlert: '스캔 / 공간 왜곡 위험도',
+          lblEnergy: 'W위상 시프트 에너지',
+          lblWGaugeHeader: 'W-AXIS PHASE',
+          legPlayer: '플레이어 (현재 W평면)',
+          legDrone: '감시 드론 W위상 대역',
+          legRelay: '릴레이 노드 (해제 키)',
+          legCore: '메인 4D 코어 / 출구',
+          legUnstable: 'W불안정 구역 (왜곡 위험)',
+          ctrlMove: '3D 이동',
+          ctrlLook: '시점 회전',
+          ctrlShift: 'W축 위상 이동',
+          ctrlSonar: '4D 소나',
+          ctrlBreak: '4D 분쇄 간섭',
+          audioOn: 'AUDIO ON',
+          audioOff: 'AUDIO OFF',
+          badgeDistort: 'W-DISTORTION // 공간 왜곡 경고',
+          badgeDetect: 'DETECTED // 위상 동기',
+          badgeCloak: 'PHASE CLOAKED // 위상 회피',
+          badgeSafe: 'STEALTH // 은밀 중',
+          missionReturn: '목표: 입구 탈출 포털 (Z = +8.6, W = 0.00)으로 귀환하세요!',
+          missionRelays: '잠금됨: 남은 {count}개 릴레이 노드(보라)를 파괴해 실드를 해제하세요',
+          missionCore: '목표: 최심부 4D 코어 (W = {w})를 보로노이 분쇄하세요!',
+          promptRelayBreak: '[F] 또는 클릭으로 릴레이 노드(해제 키) 분쇄!',
+          promptRelayAlign: '릴레이 노드 근접: Q/E로 W = {w}에 맞추세요',
+          promptCoreLocked: '코어 실드 활성: 남은 {count}개 릴레이 노드를 먼저 파괴하세요',
+          promptCoreBreak: '[F] 또는 클릭으로 4D 코어를 보로노이 분쇄!',
+          promptCoreAlign: '위상 불일치: Q/E로 W = {w}에 맞추세요',
+          bannerSub: 'DIMENSION SHIFT // LAYER {layer}',
+          bannerDetail: 'BGM: {scale} [{mNum}/{mDen}] // RELAY LOCKS: {relays}',
+          loadErrorTitle: 'ENGINE LOAD ERROR',
+          loadErrorBody:
+            '<b>로컬 ./fourworld.js 파일을 불러오지 못했습니다.</b><br/><br/>' +
+            '세부 오류: <code>{detail}</code><br/>' +
+            '<code>index.html</code>과 같은 폴더에 소문자 <code>fourworld.js</code>가 있는지 확인하세요.',
+          themes: {
+            quantum_cyber: {
+              name: 'QUANTUM CYBERNETICS // 양자 사이버 공간',
+              trait: '특성: 고주파 W위상차 // 믹솔리디안 변박자'
+            },
+            crimson_singularity: {
+              name: 'CRIMSON SINGULARITY // 심홍의 중력 특이점',
+              trait: '특성: 중력 W적색편이 // 하모닉 마이너 저음'
+            },
+            emerald_temple: {
+              name: 'EMERALD TESSERACT TEMPLE // 에메랄드 테서랙트 신전',
+              trait: '특성: 조화 W공명층 // 홀톤 신비 배음'
+            },
+            void_monochrome: {
+              name: 'VOID MONOCHROME HYPERPLANE // 허무의 모노크롬 초평면',
+              trait: '특성: 고대비 위상 경계 // 디미니시드 기하 음향'
+            },
+            golden_corridor: {
+              name: 'GOLDEN RATIO CORRIDOR // 황금비 기하 회랑',
+              trait: '특성: φ위상 황금 분할 // 리디안 부유 배음'
+            },
+            antimatter_inversion: {
+              name: 'ANTIMATTER INVERSION // 반전색 반물질 영역',
+              trait: '특성: 반위상 스펙트럼 반전 // 프리지안 도미넌트'
+            }
+          }
+        },
+        zh: {
+          htmlLang: 'zh-CN',
+          layerPrefix: 'LAYER',
+          layerSuffix: 'HYPERSPACE',
+          modalSub: 'FOURWORLD.JS // 无限4D程序化潜行',
+          gameTitle: 'PHASE INFILTRATOR 4D',
+          briefingHtml:
+            '<b>【无限维度潜入协议】</b><br/>' +
+            '每次沃罗诺伊粉碎最深处的<b>4D核心</b>并返回入口传送门，都将根据种子无限生成新的<b>超空间主题、4D迷宫结构、监视AI与复节拍合成器BGM</b>。<br/><br/>' +
+            '・<b>W轴相位跃迁 (Q / E)</b>：沿第4空间轴 W 平移，可穿越仅存在于特定W超平面的3D屏障。<br/>' +
+            '・<b>W位相差潜行</b>：即使在无人机扫描扇区内，只要保持 |ΔW| ≥ 0.85 即可维持相位隐身。<br/>' +
+            '・<b>多重锁定与W不稳定带</b>：深层需先粉碎紫色<b>中继节点</b>解除核心护盾，并避开橙色<b>W不稳定带</b>。<br/>' +
+            '・<b>W轴联动4D音频</b>：滤波器截止频率、延迟深度与音高会随W轴移动实时调制。',
+          startBtn: '开始潜入 // INITIATE SHIFT',
+          gameOverTitle: 'PHASE COLLAPSE // 维度潜入失败',
+          retryBtn: '重新潜入 // REBOOT LAYER 01',
+          reasonDistortion: '因W不稳定带的空间畸变，4D相位已崩溃！',
+          reasonDetected: '监视无人机的4D扫描器已锁定你的W相位！',
+          gameOverSummary:
+            '<b>{reason}</b><br/><br/>' +
+            '・抵达维度层级：<b>LAYER {layer} ({themeName})</b><br/>' +
+            '・累计潜入时间：<b>{elapsed} 秒</b><br/><br/>' +
+            '请观察右侧 <b>W-AXIS PHASE 仪表</b>，避开红色无人机相位带与橙色不稳定带。',
+          lblStealth: '相位潜行状态',
+          lblDeltaW: '最近无人机 ΔW',
+          lblAlert: '扫描 / 空间畸变危险度',
+          lblEnergy: 'W相位跃迁能量',
+          lblWGaugeHeader: 'W-AXIS PHASE',
+          legPlayer: '玩家 (当前W超平面)',
+          legDrone: '监视无人机 W相位带',
+          legRelay: '中继节点 (解锁密钥)',
+          legCore: '主4D核心 / 出口',
+          legUnstable: 'W不稳定带 (畸变危险)',
+          ctrlMove: '3D移动',
+          ctrlLook: '视角旋转',
+          ctrlShift: 'W轴相位跃迁',
+          ctrlSonar: '4D声呐',
+          ctrlBreak: '4D粉碎干涉',
+          audioOn: 'AUDIO ON',
+          audioOff: 'AUDIO OFF',
+          badgeDistort: 'W-DISTORTION // 空间畸变警告',
+          badgeDetect: 'DETECTED // 相位锁定',
+          badgeCloak: 'PHASE CLOAKED // 相位规避',
+          badgeSafe: 'STEALTH // 潜行中',
+          missionReturn: '目标：返回入口撤离传送门 (Z = +8.6, W = 0.00)！',
+          missionRelays: '已锁定：先粉碎剩余 {count} 个紫色中继节点以解除护盾',
+          missionCore: '目标：沃罗诺伊粉碎最深处4D核心 (W = {w})！',
+          promptRelayBreak: '[F] 或 点击 粉碎中继节点 (解锁密钥)！',
+          promptRelayAlign: '靠近中继节点：使用 Q/E 对齐 W = {w}',
+          promptCoreLocked: '核心护盾已激活：请先摧毁剩余 {count} 个中继节点',
+          promptCoreBreak: '[F] 或 点击 沃罗诺伊粉碎4D核心！',
+          promptCoreAlign: '相位不匹配：使用 Q/E 对齐 W = {w}',
+          bannerSub: 'DIMENSION SHIFT // LAYER {layer}',
+          bannerDetail: 'BGM: {scale} [{mNum}/{mDen}] // RELAY LOCKS: {relays}',
+          loadErrorTitle: 'ENGINE LOAD ERROR',
+          loadErrorBody:
+            '<b>无法加载本地 ./fourworld.js。</b><br/><br/>' +
+            '详情：<code>{detail}</code><br/>' +
+            '请确认与 <code>index.html</code> 同目录下存在小写的 <code>fourworld.js</code>。',
+          themes: {
+            quantum_cyber: {
+              name: 'QUANTUM CYBERNETICS // 量子赛博空间',
+              trait: '特性：高频W位相差 // 混合利底亚复节拍'
+            },
+            crimson_singularity: {
+              name: 'CRIMSON SINGULARITY // 深红引力奇点',
+              trait: '特性：引力W红移 // 和声小调重低音'
+            },
+            emerald_temple: {
+              name: 'EMERALD TESSERACT TEMPLE // 翡翠超立方神殿',
+              trait: '特性：谐波W共振层 // 全音阶神秘泛音'
+            },
+            void_monochrome: {
+              name: 'VOID MONOCHROME HYPERPLANE // 虚无单色超平面',
+              trait: '特性：高对比相位边界 // 减音阶几何声场'
+            },
+            golden_corridor: {
+              name: 'GOLDEN RATIO CORRIDOR // 黄金比例几何回廊',
+              trait: '特性：φ相位黄金分割 // 利底亚悬浮泛音'
+            },
+            antimatter_inversion: {
+              name: 'ANTIMATTER INVERSION // 反色反物质领域',
+              trait: '特性：反相位频谱反转 // 弗里几亚主导音阶'
+            }
+          }
+        }
+      };
+
+      const SUPPORTED_LANGS = ['ja', 'en', 'ko', 'zh'];
+
+      function detectInitialLanguage() {
+        const candidates = [];
+        if (Array.isArray(navigator.languages)) {
+          for (let i = 0; i < navigator.languages.length; i++) {
+            candidates.push(navigator.languages[i]);
+          }
+        }
+        if (navigator.language) candidates.push(navigator.language);
+
+        for (let i = 0; i < candidates.length; i++) {
+          const code = String(candidates[i]).toLowerCase();
+          if (code === 'ja' || code.indexOf('ja-') === 0) return 'ja';
+          if (code === 'ko' || code.indexOf('ko-') === 0) return 'ko';
+          if (code === 'zh' || code.indexOf('zh-') === 0) return 'zh';
+          if (code === 'en' || code.indexOf('en-') === 0) return 'en';
+        }
+        return 'en';
+      }
+
+      function formatTemplate(tpl, params) {
+        let out = tpl;
+        for (const k in params) {
+          out = out.replace('{' + k + '}', String(params[k]));
+        }
+        return out;
+      }
+
       // Dual-mode loader for local ./fourworld.js (Classic global or ES Module)
       function loadClassicScript(url) {
         return new Promise((resolve) => {
           const s = document.createElement('script');
           s.src = url;
           s.onload = () => resolve({ ok: true });
-          s.onerror = () => resolve({ ok: false, reason: '404 Not Found またはスクリプト読込エラー' });
+          s.onerror = () => resolve({ ok: false, reason: '404 Not Found / Script Load Error' });
           document.head.appendChild(s);
         });
       }
@@ -553,12 +979,14 @@
         }
       }
 
+      const initLang = detectInitialLanguage();
+
       if (typeof window.FW === 'undefined' || !window.FW.Game) {
-        document.getElementById('modalTitle').textContent = 'ENGINE LOAD ERROR';
-        document.getElementById('modalDesc').innerHTML =
-          '<b>ローカルの ./fourworld.js の読み込みに失敗しました。</b><br/><br/>' +
-          '詳細: <code>' + (loadErrorDetail || 'FW オブジェクトが見つかりません') + '</code><br/>' +
-          '<code>index.html</code> と同じディレクトリに小文字の <code>fourworld.js</code> が配置されているか確認してください。';
+        const errDict = I18N[initLang] || I18N.en;
+        document.getElementById('modalTitle').textContent = errDict.loadErrorTitle;
+        document.getElementById('modalDesc').innerHTML = formatTemplate(errDict.loadErrorBody, {
+          detail: loadErrorDetail || 'FW object not found'
+        });
         return;
       }
 
@@ -615,9 +1043,6 @@
       const THEME_ARCHETYPES = [
         {
           id: 'quantum_cyber',
-          name: 'QUANTUM CYBERNETICS',
-          jpName: '量子サイバー空間',
-          trait: '高周波W位相差 // ミクソリディアン変拍子',
           clearColor: [0.015, 0.028, 0.065, 1.0],
           wallPrimary: [0.14, 0.65, 0.98],
           wallSecondary: [0.22, 0.88, 0.82],
@@ -643,9 +1068,6 @@
         },
         {
           id: 'crimson_singularity',
-          name: 'CRIMSON SINGULARITY',
-          jpName: '深紅の重力特異点',
-          trait: '重力W赤方偏移 // ハーモニックマイナー重低音',
           clearColor: [0.055, 0.012, 0.024, 1.0],
           wallPrimary: [0.94, 0.22, 0.36],
           wallSecondary: [0.98, 0.52, 0.18],
@@ -671,9 +1093,6 @@
         },
         {
           id: 'emerald_temple',
-          name: 'EMERALD TESSERACT TEMPLE',
-          jpName: 'エメラルド・テッセラクト神殿',
-          trait: '調和W共鳴層 // ホールトーン神秘倍音',
           clearColor: [0.012, 0.045, 0.036, 1.0],
           wallPrimary: [0.14, 0.88, 0.58],
           wallSecondary: [0.68, 0.92, 0.32],
@@ -699,9 +1118,6 @@
         },
         {
           id: 'void_monochrome',
-          name: 'VOID MONOCHROME HYPERPLANE',
-          jpName: '虚無のモノクローム超平面',
-          trait: '高コントラスト位相境界 // ディミニッシュ幾何音響',
           clearColor: [0.022, 0.024, 0.032, 1.0],
           wallPrimary: [0.85, 0.88, 0.95],
           wallSecondary: [0.48, 0.54, 0.68],
@@ -727,9 +1143,6 @@
         },
         {
           id: 'golden_corridor',
-          name: 'GOLDEN RATIO CORRIDOR',
-          jpName: '黄金比の幾何学回廊',
-          trait: 'φ位相黄金分割 // リディアン浮遊倍音',
           clearColor: [0.045, 0.032, 0.012, 1.0],
           wallPrimary: [0.98, 0.76, 0.22],
           wallSecondary: [0.95, 0.48, 0.25],
@@ -755,9 +1168,6 @@
         },
         {
           id: 'antimatter_inversion',
-          name: 'ANTIMATTER INVERSION',
-          jpName: '反転色のアンチマター領域',
-          trait: '反位相スペクトル反転 // フリジアン・ドミナント',
           clearColor: [0.038, 0.012, 0.058, 1.0],
           wallPrimary: [0.86, 0.28, 0.98],
           wallSecondary: [0.18, 0.92, 0.96],
@@ -917,7 +1327,6 @@
           }
         }
 
-        // Throttled to ~20Hz to prevent WebAudio automation event queue buildup
         modulateByW(wPos, wVel) {
           if (!this.ctx || !this.filter || !this.delayWet) return;
           const now = this.ctx.currentTime;
@@ -1001,6 +1410,21 @@
       const dimensionName = document.getElementById('dimensionName');
       const spaceTraitText = document.getElementById('spaceTraitText');
       const missionText = document.getElementById('missionText');
+      const lblStealth = document.getElementById('lblStealth');
+      const lblDeltaW = document.getElementById('lblDeltaW');
+      const lblAlert = document.getElementById('lblAlert');
+      const lblEnergy = document.getElementById('lblEnergy');
+      const lblWGaugeHeader = document.getElementById('lblWGaugeHeader');
+      const legPlayer = document.getElementById('legPlayer');
+      const legDrone = document.getElementById('legDrone');
+      const legRelay = document.getElementById('legRelay');
+      const legCore = document.getElementById('legCore');
+      const legUnstable = document.getElementById('legUnstable');
+      const ctrlMove = document.getElementById('ctrlMove');
+      const ctrlLook = document.getElementById('ctrlLook');
+      const ctrlShift = document.getElementById('ctrlShift');
+      const ctrlSonar = document.getElementById('ctrlSonar');
+      const ctrlBreak = document.getElementById('ctrlBreak');
       const stealthBadge = document.getElementById('stealthBadge');
       const nearestDeltaWEl = document.getElementById('nearestDeltaW');
       const alertPctEl = document.getElementById('alertPct');
@@ -1012,6 +1436,7 @@
       const playerWReadout = document.getElementById('playerWReadout');
       const actionPrompt = document.getElementById('actionPrompt');
       const overlayScreen = document.getElementById('overlayScreen');
+      const modalSub = document.getElementById('modalSub');
       const modalTitle = document.getElementById('modalTitle');
       const modalDesc = document.getElementById('modalDesc');
       const startBtn = document.getElementById('startBtn');
@@ -1019,13 +1444,14 @@
       const bannerSub = document.getElementById('bannerSub');
       const bannerTitle = document.getElementById('bannerTitle');
       const bannerDetail = document.getElementById('bannerDetail');
+      const langButtons = document.querySelectorAll('.lang-btn');
 
       const W_MIN = -4.0;
       const W_MAX = 4.0;
       const STEALTH_SAFE_DW = 0.85;
       const CULL_Z_NEAR = -3.5;
       const CULL_Z_FAR = 38.0;
-      const COS_HALF_FOV = Math.cos(1.18); // ~67 deg half-angle horizontal frustum cull
+      const COS_HALF_FOV = Math.cos(1.18);
 
       const game = new FW.Game(canvas, {
         clearColor: [0.015, 0.028, 0.065, 1.0],
@@ -1049,12 +1475,6 @@
       const radar = new FW.WAxisRadar(radarCanvas, { wRange: 4.5 });
       const synth4D = new HyperSynth4D();
 
-      audioMuteBtn.addEventListener('click', () => {
-        synth4D.setMuted(!synth4D.muted);
-        audioMuteBtn.textContent = synth4D.muted ? 'AUDIO OFF' : 'AUDIO ON';
-      });
-
-      // Shared Polytope Library
       const POLY_MAP = {
         tesseract: FW.Polytope.createTesseract(2.15),
         hexadecachoron: FW.Polytope.createHexadecachoron(2.35),
@@ -1073,7 +1493,7 @@
       // OPTIMIZATION 3 & 4: ZERO-GC SCRATCH VARIABLES & HUD DIRTY CACHE
       // =========================================================================
       const _scratchToneOpts = { freq: 440, duration: 0.35, type: 'sine', volume: 0.35 };
-      const _radarEntities = []; // Reused array for radar rendering
+      const _radarEntities = [];
       const _hudCache = {
         wText: '',
         dwText: '',
@@ -1085,18 +1505,10 @@
         badgeText: '',
         promptVisible: false,
         promptText: '',
+        lastReasonKey: '',
         hudAccum: 0,
         gaugeAccum: 0
       };
-
-      // Pre-allocated String Constants to avoid string concatenation in hot loop
-      const BADGE_CLASS_ALERT = 'stealth-badge badge-alert';
-      const BADGE_CLASS_SHIFT = 'stealth-badge badge-shift';
-      const BADGE_CLASS_SAFE  = 'stealth-badge badge-safe';
-      const BADGE_TXT_DISTORT = 'W-DISTORTION // 空間歪み警告';
-      const BADGE_TXT_DETECT  = 'DETECTED // 位相同期';
-      const BADGE_TXT_CLOAK   = 'PHASE CLOAKED // 位相回避中';
-      const BADGE_TXT_SAFE    = 'STEALTH // 隠密中';
 
       // =========================================================================
       // OPTIMIZATION 5: FIXED-SIZE OBJECT POOL FOR 4D VORONOI SHARDS
@@ -1140,13 +1552,6 @@
         }
       }
 
-      function resetShardPool() {
-        for (let i = 0; i < SHARD_POOL_SIZE; i++) {
-          shardPool[i].active = false;
-          shardPool[i].entity.visible = false;
-        }
-      }
-
       function spawnShardFromPool(x, y, z, w, scale, vx, vy, vz, vw, rxy, rxz, rxw, ryw, life, col, theme, tex) {
         for (let i = 0; i < SHARD_POOL_SIZE; i++) {
           const slot = shardPool[i];
@@ -1183,6 +1588,7 @@
 
       // Game State
       const state = {
+        lang: initLang,
         phase: 'menu',
         layer: 1,
         seed: 0x4D01,
@@ -1222,11 +1628,131 @@
         color: [0.32, 0.82, 1.0]
       });
 
+      function getDict() {
+        return I18N[state.lang] || I18N.en;
+      }
+
+      function getActiveRelayCount() {
+        let count = 0;
+        for (let i = 0; i < state.relayNodes.length; i++) {
+          if (state.relayNodes[i].active) count++;
+        }
+        return count;
+      }
+
+      function updateObjectiveHUD() {
+        const d = getDict();
+        const wNum = state.coreTargetW;
+        const wStr = (wNum >= 0 ? '+' : '') + wNum.toFixed(2);
+        if (state.coreDestroyed) {
+          missionText.textContent = d.missionReturn;
+          missionText.style.color = '#6ee7b7';
+        } else {
+          const remRelays = getActiveRelayCount();
+          if (remRelays > 0) {
+            missionText.textContent = formatTemplate(d.missionRelays, { count: remRelays });
+            missionText.style.color = '#d8b4fe';
+          } else {
+            missionText.textContent = formatTemplate(d.missionCore, { w: wStr });
+            missionText.style.color = '#fef08a';
+          }
+        }
+      }
+
+      function refreshGameOverModalText() {
+        if (state.phase !== 'gameover') return;
+        const d = getDict();
+        const tLoc = (d.themes && d.themes[state.theme.id]) || { name: state.theme.id };
+        const reasonStr = _hudCache.lastReasonKey === 'distortion' ? d.reasonDistortion : d.reasonDetected;
+        modalTitle.textContent = d.gameOverTitle;
+        modalDesc.innerHTML = formatTemplate(d.gameOverSummary, {
+          reason: reasonStr,
+          layer: String(state.layer).padStart(2, '0'),
+          themeName: tLoc.name,
+          elapsed: state.totalElapsed.toFixed(1)
+        });
+        startBtn.textContent = d.retryBtn;
+      }
+
+      function applyLanguage(newLang) {
+        if (!I18N[newLang]) return;
+        state.lang = newLang;
+        const d = getDict();
+        document.documentElement.lang = d.htmlLang;
+
+        for (let i = 0; i < langButtons.length; i++) {
+          const btn = langButtons[i];
+          if (btn.getAttribute('data-lang') === newLang) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        }
+
+        // Static HUD Labels & Controls
+        lblStealth.textContent = d.lblStealth;
+        lblDeltaW.textContent = d.lblDeltaW;
+        lblAlert.textContent = d.lblAlert;
+        lblEnergy.textContent = d.lblEnergy;
+        lblWGaugeHeader.textContent = d.lblWGaugeHeader;
+        legPlayer.textContent = d.legPlayer;
+        legDrone.textContent = d.legDrone;
+        legRelay.textContent = d.legRelay;
+        legCore.textContent = d.legCore;
+        legUnstable.textContent = d.legUnstable;
+        ctrlMove.textContent = d.ctrlMove;
+        ctrlLook.textContent = d.ctrlLook;
+        ctrlShift.textContent = d.ctrlShift;
+        ctrlSonar.textContent = d.ctrlSonar;
+        ctrlBreak.textContent = d.ctrlBreak;
+        audioMuteBtn.textContent = synth4D.muted ? d.audioOff : d.audioOn;
+
+        // Current Dimension / Biome Localization
+        const layerStr = String(state.layer).padStart(2, '0');
+        const tLoc = (d.themes && d.themes[state.theme.id]) || { name: state.theme.id, trait: '' };
+        layerBadge.textContent = d.layerPrefix + ' ' + layerStr + ' // ' + d.layerSuffix;
+        dimensionName.textContent = tLoc.name;
+        spaceTraitText.textContent = tLoc.trait;
+
+        // Force dynamic HUD / prompt / modal re-render on next step or immediately
+        _hudCache.badgeText = '';
+        _hudCache.promptText = '';
+        updateObjectiveHUD();
+
+        if (state.phase === 'menu') {
+          modalSub.textContent = d.modalSub;
+          modalTitle.textContent = d.gameTitle;
+          modalDesc.innerHTML = d.briefingHtml;
+          startBtn.textContent = d.startBtn;
+        } else if (state.phase === 'gameover') {
+          refreshGameOverModalText();
+        }
+      }
+
+      for (let i = 0; i < langButtons.length; i++) {
+        langButtons[i].addEventListener('click', () => {
+          const targetLang = langButtons[i].getAttribute('data-lang');
+          if (targetLang) applyLanguage(targetLang);
+        });
+      }
+
+      audioMuteBtn.addEventListener('click', () => {
+        synth4D.setMuted(!synth4D.muted);
+        audioMuteBtn.textContent = synth4D.muted ? getDict().audioOff : getDict().audioOn;
+      });
+
       function showLayerBanner(layerNum, theme, relayCount, meter) {
-        bannerSub.textContent = 'DIMENSION SHIFT // LAYER ' + String(layerNum).padStart(2, '0');
-        bannerTitle.textContent = theme.name + ' (' + theme.jpName + ')';
-        bannerDetail.textContent =
-          'BGM: ' + theme.scaleName + ' [' + meter[0] + '/' + meter[1] + '] // RELAY LOCKS: ' + relayCount;
+        const d = getDict();
+        const layerStr = String(layerNum).padStart(2, '0');
+        const tLoc = (d.themes && d.themes[theme.id]) || { name: theme.id };
+        bannerSub.textContent = formatTemplate(d.bannerSub, { layer: layerStr });
+        bannerTitle.textContent = tLoc.name;
+        bannerDetail.textContent = formatTemplate(d.bannerDetail, {
+          scale: theme.scaleName,
+          mNum: meter[0],
+          mDen: meter[1],
+          relays: relayCount
+        });
         layerBanner.style.opacity = '1';
         setTimeout(() => {
           layerBanner.style.opacity = '0';
@@ -1305,7 +1831,6 @@
           seed: (seed % 1000) * 0.13
         });
 
-        // Clear dynamic entities while retaining pooled shards
         scene.entities.length = 0;
         state.walls.length = 0;
         state.drones.length = 0;
@@ -1313,7 +1838,6 @@
         state.unstableZones.length = 0;
         if (scene.echoTrail) scene.echoTrail.clear();
 
-        // Re-attach pre-allocated shard pool entities
         for (let i = 0; i < SHARD_POOL_SIZE; i++) {
           shardPool[i].active = false;
           shardPool[i].entity.visible = false;
@@ -1325,7 +1849,6 @@
         const coreZ = 2.0 - sectorCount * sectorSpacing - 4.5;
         state.coreZ = coreZ;
 
-        // Outer Corridor Walls
         const arenaHalfZ = (11.0 - (coreZ - 4.0)) * 0.5;
         const arenaCenterZ = (11.0 + (coreZ - 4.0)) * 0.5;
         createPhaseWall(-8.6, 0.5, arenaCenterZ, 0.0, 0.6, 2.6, arenaHalfZ, 6.0, theme, false, true);
@@ -1333,7 +1856,6 @@
         createPhaseWall( 0.0, 0.5, 11.0,         0.0, 9.2, 2.6, 0.6,      6.0, theme, false, true);
         createPhaseWall( 0.0, 0.5, coreZ - 4.0,  0.0, 9.2, 2.6, 0.6,      6.0, theme, false, true);
 
-        // Path-Guaranteed 4D Phase Labyrinth Generation
         let safeW = 0.0;
         const safeMargin = 0.82;
 
@@ -1384,7 +1906,6 @@
 
         state.coreTargetW = Number(safeW.toFixed(2));
 
-        // Multi-Lock 4D Relay Nodes
         const relayCount = layerNum === 1 ? 0 : Math.min(3, 1 + Math.floor((layerNum - 2) / 2));
         for (let r = 0; r < relayCount; r++) {
           const rz = -3.0 - ((r + 0.5) / relayCount) * (Math.abs(coreZ) - 6.0);
@@ -1416,7 +1937,6 @@
           });
         }
 
-        // W-Unstable Distortion Zones
         const unstableCount = layerNum < 3 ? 0 : Math.min(2, 1 + Math.floor((layerNum - 3) / 3));
         for (let u = 0; u < unstableCount; u++) {
           let uzW = (u === 0 ? -2.8 : 2.8);
@@ -1429,7 +1949,6 @@
           });
         }
 
-        // Dynamic Surveillance Drones
         const droneCount = Math.min(8, 3 + layerNum);
         for (let d = 0; d < droneCount; d++) {
           const dz = -1.5 - ((d + 0.5) / droneCount) * (Math.abs(coreZ) - 3.5);
@@ -1480,7 +1999,6 @@
           });
         }
 
-        // Extraction Portal
         const portalMat = new FW.Material4D({
           baseColor: [0.15, 0.95, 0.72],
           coolColor: [0.1, 0.75, 0.95],
@@ -1498,7 +2016,6 @@
         state.portalEnt.tag = 'portal';
         scene.addObject(state.portalEnt);
 
-        // Main 4D Core
         const corePoly = POLY_MAP[theme.coreShape] || POLY_MAP.tesseract;
         const coreOuterMat = new FW.Material4D({
           baseColor: [1.0, 0.8, 0.22],
@@ -1537,7 +2054,6 @@
         state.coreInnerEnt.tag = 'core';
         scene.addObject(state.coreInnerEnt);
 
-        // Rebuild Radar Target List (excludes static outer walls for fast radar draw)
         _radarEntities.length = 0;
         for (let r = 0; r < state.relayNodes.length; r++) _radarEntities.push(state.relayNodes[r].entity);
         for (let d = 0; d < state.drones.length; d++) _radarEntities.push(state.drones[d].entity);
@@ -1546,42 +2062,17 @@
 
         synth4D.configureDimension(theme, seed);
 
-        layerBadge.textContent = 'LAYER ' + String(layerNum).padStart(2, '0') + ' // HYPERSPACE';
+        const dict = getDict();
+        const tLoc = (dict.themes && dict.themes[theme.id]) || { name: theme.id, trait: '' };
+        layerBadge.textContent = dict.layerPrefix + ' ' + String(layerNum).padStart(2, '0') + ' // ' + dict.layerSuffix;
         seedTag.textContent = 'SEED: 0x' + seed.toString(16).toUpperCase().padStart(4, '0');
-        dimensionName.textContent = theme.name;
-        spaceTraitText.textContent = theme.trait;
+        dimensionName.textContent = tLoc.name;
+        spaceTraitText.textContent = tLoc.trait;
         bgmInfo.textContent =
           'BGM: ' + synth4D.config.scaleName + ' [' + synth4D.config.meter[0] + '/' + synth4D.config.meter[1] + ']';
 
         updateObjectiveHUD();
         showLayerBanner(layerNum, theme, relayCount, synth4D.config.meter);
-      }
-
-      function getActiveRelayCount() {
-        let count = 0;
-        for (let i = 0; i < state.relayNodes.length; i++) {
-          if (state.relayNodes[i].active) count++;
-        }
-        return count;
-      }
-
-      function updateObjectiveHUD() {
-        const wStr = (state.coreTargetW >= 0 ? '+' : '') + state.coreTargetW.toFixed(2);
-        if (state.coreDestroyed) {
-          missionText.textContent = '目標: 入口の脱出ポータル (Z = +8.6, W = 0.00) へ帰還せよ！';
-          missionText.style.color = '#6ee7b7';
-        } else {
-          const remRelays = getActiveRelayCount();
-          if (remRelays > 0) {
-            missionText.textContent =
-              'ロック中: 残り ' + remRelays + ' 個のリレーノード(紫)を破砕しシールドを解除せよ';
-            missionText.style.color = '#d8b4fe';
-          } else {
-            missionText.textContent =
-              '目標: 最深部の4Dコア (W = ' + wStr + ') をボロノイ破砕せよ！';
-            missionText.style.color = '#fef08a';
-          }
-        }
       }
 
       // =========================================================================
@@ -1679,7 +2170,6 @@
         state.playerPos.set(0, 0.2, 8.2, 0.0);
         state.playerVel.set(0, 0, 0, 0);
 
-        // Reset HUD dirty cache
         _hudCache.wText = '';
         _hudCache.dwText = '';
         _hudCache.alertText = '';
@@ -1713,18 +2203,13 @@
         enterLayer(state.layer, state.seed);
       }
 
-      function triggerGameOver(reasonText) {
+      function triggerGameOver(reasonKey) {
         state.phase = 'gameover';
+        _hudCache.lastReasonKey = reasonKey;
         actionPrompt.style.display = 'none';
         _hudCache.promptVisible = false;
         overlayScreen.style.display = 'flex';
-        modalTitle.textContent = 'PHASE COLLAPSE // 次元潜入失敗';
-        modalDesc.innerHTML =
-          '<b>' + reasonText + '</b><br/><br/>' +
-          '・到達次元階層: <b>LAYER ' + String(state.layer).padStart(2, '0') + ' (' + state.theme.name + ')</b><br/>' +
-          '・総潜入時間: <b>' + state.totalElapsed.toFixed(1) + ' 秒</b><br/><br/>' +
-          '右側の <b>W-AXIS PHASE ゲージ</b> でドローンの赤い帯やオレンジ色のW不安定帯から位相をずらし、高次元ステルスを維持してください。';
-        startBtn.textContent = '再潜入 // REBOOT LAYER 01';
+        refreshGameOverModalText();
       }
 
       startBtn.addEventListener('click', startNewRun);
@@ -1814,7 +2299,6 @@
         const px = playerPos.x;
         const pz = playerPos.z;
 
-        // 1. Cull 4D Phase Walls by |deltaW| and Z-frustum
         const walls = state.walls;
         for (let i = 0, len = walls.length; i < len; i++) {
           const wall = walls[i];
@@ -1824,7 +2308,6 @@
             continue;
           }
           const dw = Math.abs(pw - wall.position.w);
-          // Skip 4D slice math completely if wall is far outside ghostRange in W
           if (dw > ud.wHalf + 2.65) {
             wall.visible = false;
             continue;
@@ -1835,7 +2318,6 @@
           wall.visible = (forwardDist > CULL_Z_NEAR && forwardDist < CULL_Z_FAR);
         }
 
-        // 2. Cull Drones by |deltaW| and 3D Frustum
         const drones = state.drones;
         for (let i = 0, len = drones.length; i < len; i++) {
           const ent = drones[i].entity;
@@ -1861,7 +2343,6 @@
           }
         }
 
-        // 3. Cull Active Relay Nodes
         const relays = state.relayNodes;
         for (let i = 0, len = relays.length; i < len; i++) {
           const rn = relays[i];
@@ -1878,7 +2359,6 @@
           ent.visible = (forwardDist > -2.5 && forwardDist < CULL_Z_FAR);
         }
 
-        // 4. Cull Main Core
         if (!state.coreDestroyed) {
           const cEnt = state.coreOuterEnt;
           const dw = Math.abs(pw - cEnt.position.w);
@@ -1900,13 +2380,12 @@
         const ctx = wAxisCtx;
         ctx.clearRect(0, 0, w, h);
 
-        const padTop = 18;
-        const padBot = 18;
+        const padTop = 16;
+        const padBot = 16;
         const trackH = h - padTop - padBot;
         const cx = w * 0.5;
         const invWRange = 1.0 / (W_MAX - W_MIN);
 
-        // Grid ticks
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
         ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
         ctx.font = '10px monospace';
@@ -1920,7 +2399,6 @@
           ctx.fillText((wv > 0 ? '+' : '') + wv, 22, ty + 3);
         }
 
-        // Central W Spine
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -1928,7 +2406,6 @@
         ctx.lineTo(cx, h - padBot);
         ctx.stroke();
 
-        // W-Unstable Distortion Bands (Orange)
         for (let u = 0; u < state.unstableZones.length; u++) {
           const uz = state.unstableZones[u];
           const uy = padTop + (1.0 - (uz.wCenter - W_MIN) * invWRange) * trackH;
@@ -1943,7 +2420,6 @@
           ctx.fillText('UNSTABLE', 31, uy + 3);
         }
 
-        // Active Relay Nodes (Purple)
         for (let r = 0; r < state.relayNodes.length; r++) {
           const rn = state.relayNodes[r];
           if (!rn.active) continue;
@@ -1958,7 +2434,6 @@
           ctx.fillText('KEY' + (r + 1) + ' ' + rn.targetW.toFixed(1), 35, ry + 3);
         }
 
-        // Main 4D Core or Extraction Portal
         if (!state.coreDestroyed) {
           const coreY = padTop + (1.0 - (state.coreTargetW - W_MIN) * invWRange) * trackH;
           const locked = getActiveRelayCount() > 0;
@@ -1981,7 +2456,6 @@
           ctx.fillText('EXIT 0.0', 34, portY + 3);
         }
 
-        // Drone Scanner W-Phase Danger Zones
         const halfBandPx = (STEALTH_SAFE_DW * invWRange) * trackH;
         for (let i = 0; i < state.drones.length; i++) {
           const d = state.drones[i];
@@ -2003,7 +2477,6 @@
           ctx.fillText((d.aiType === 'HUNTER' ? 'H' : 'D') + (i + 1) + ' ' + dwVal.toFixed(1), w - 18, dy - 3);
         }
 
-        // Player Current W-Hyperplane Indicator
         const py = padTop + (1.0 - (state.playerPos.w - W_MIN) * invWRange) * trackH;
         ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 2.5;
@@ -2037,7 +2510,6 @@
         if (state.sonarCooldown > 0) state.sonarCooldown -= dt;
         if (state.activeTex) state.activeTex.update(dt);
 
-        // 1. Camera Look & 3D + W-Axis Movement
         const deltas = game.input.consumeDeltas();
         state.yaw += deltas.dx * 0.0045;
         state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch - deltas.dy * 0.0045));
@@ -2080,14 +2552,9 @@
         state.playerPos.w = nextW < W_MIN ? W_MIN : (nextW > W_MAX ? W_MAX : nextW);
 
         resolveWallCollisions(state.playerPos);
-
-        // Execute 4D W-Hyperplane & 3D Frustum Culling
         cullSceneEntities(state.playerPos, fwdX, fwdZ);
-
-        // Modulate Web Audio Synthesizer in real-time by Player W & dW/dt
         synth4D.modulateByW(state.playerPos.w, state.playerVel.w);
 
-        // Sync First-Person 4D Camera
         scene.camera.position.copy(state.playerPos);
         const cosP = Math.cos(state.pitch);
         const sinP = Math.sin(state.pitch);
@@ -2098,7 +2565,6 @@
           state.playerPos.w
         );
 
-        // 2. Animate Relay Nodes, 4D Core & Extraction Portal
         for (let r = 0, len = state.relayNodes.length; r < len; r++) {
           const rn = state.relayNodes[r];
           if (!rn.active || !rn.entity.visible) continue;
@@ -2116,7 +2582,6 @@
         state.portalEnt.rotation.xz += dt * 1.25;
         state.portalEnt.rotation.xw += dt * 0.85;
 
-        // 3. Update Pooled 4D Voronoi Shards (Zero-GC, no splice)
         const drag = Math.pow(0.96, dt * 60);
         const pw = state.playerPos.w;
         for (let si = 0; si < SHARD_POOL_SIZE; si++) {
@@ -2145,7 +2610,6 @@
             sh.vy = Math.abs(sh.vy) * 0.45;
           }
 
-          // W-Cull distant shards
           if (Math.abs(pw - ent.position.w) > 3.5) {
             ent.visible = false;
           } else {
@@ -2157,7 +2621,6 @@
           }
         }
 
-        // 4. Check W-Unstable Distortion Zones
         let inUnstableW = false;
         for (let u = 0, len = state.unstableZones.length; u < len; u++) {
           const uz = state.unstableZones[u];
@@ -2167,7 +2630,6 @@
           }
         }
 
-        // 5. Update Surveillance Drones & W-Phase Stealth Detection
         let anyDetecting = false;
         let minDroneDW = Infinity;
         const lineBuf = state.scanBeamBuffer;
@@ -2221,12 +2683,11 @@
             d.detecting = false;
           }
 
-          // Only build Scanner Cone Lines for visible drones near player W-plane
           if (ent.visible && deltaW < 2.3) {
             const phaseAlpha = Math.max(0.06, (1.0 - deltaW / 2.3) * (d.detecting ? 0.95 : 0.45));
             const rCol = d.detecting ? 1.0 : (d.aiType === 'HUNTER' ? 1.0 : 0.95);
             const gCol = d.detecting ? 0.14 : (d.aiType === 'HUNTER' ? 0.52 : 0.35);
-            const bCol = d.detecting ? 0.24 : 0.52;
+            const bCol = d.detecting ? 0.24 : (d.aiType === 'HUNTER' ? 0.12 : 0.52);
 
             const rays = 6;
             const startA = d.heading - d.scanAngle;
@@ -2247,7 +2708,6 @@
         }
         state.scanBeamVerts = lineVerts;
 
-        // 6. Alert / Spatial Distortion Gauge Update
         if (anyDetecting || inUnstableW) {
           const riseRate = (anyDetecting ? 50.0 + state.layer * 2.5 : 0) + (inUnstableW ? 32.0 : 0);
           state.alertLevel = Math.min(100, state.alertLevel + dt * riseRate);
@@ -2259,18 +2719,14 @@
             game.audio.playTone4D(state.playerPos, scene.camera, _scratchToneOpts);
           }
           if (state.alertLevel >= 100) {
-            triggerGameOver(
-              inUnstableW
-                ? 'W不安定ゾーンの空間歪みにより4D位相が崩壊しました！'
-                : '監視ドローンの4Dスキャナーに位相をロックされました！'
-            );
+            triggerGameOver(inUnstableW ? 'distortion' : 'detected');
             return;
           }
         } else {
           state.alertLevel = Math.max(0, state.alertLevel - dt * 18.0);
         }
 
-        // 7. Context Action Prompts & Extraction Portal Transition
+        const dict = getDict();
         let promptMsg = '';
         for (let r = 0, len = state.relayNodes.length; r < len; r++) {
           const rn = state.relayNodes[r];
@@ -2280,11 +2736,12 @@
           const dz = state.playerPos.z - pos.z;
           const dSq = dx * dx + dz * dz;
           const dw = Math.abs(pw - pos.w);
+          const rwStr = (pos.w >= 0 ? '+' : '') + pos.w.toFixed(2);
           if (dSq < 11.56 && dw < 1.05) {
-            promptMsg = '[F] または クリック で リレーノード(解除キー)を破砕！';
+            promptMsg = dict.promptRelayBreak;
             break;
           } else if (dSq < 20.25) {
-            promptMsg = 'リレーノード接近: Q/E で W = ' + (pos.w >= 0 ? '+' : '') + pos.w.toFixed(2) + ' に合わせよ';
+            promptMsg = formatTemplate(dict.promptRelayAlign, { w: rwStr });
           }
         }
 
@@ -2296,13 +2753,14 @@
             const dSq = dx * dx + dz * dz;
             const dwCore = Math.abs(pw - corePos.w);
             const remRelays = getActiveRelayCount();
+            const cwStr = (corePos.w >= 0 ? '+' : '') + corePos.w.toFixed(2);
             if (dSq < 20.25) {
               if (remRelays > 0) {
-                promptMsg = '位相シールド展開中: 残り ' + remRelays + ' 個のリレーノードを先に破壊せよ';
+                promptMsg = formatTemplate(dict.promptCoreLocked, { count: remRelays });
               } else if (dSq < 14.44 && dwCore < 1.1) {
-                promptMsg = '[F] または クリック で 4Dコアをボロノイ破砕！';
+                promptMsg = dict.promptCoreBreak;
               } else {
-                promptMsg = '位相不一致: Q/E で W = ' + (corePos.w >= 0 ? '+' : '') + corePos.w.toFixed(2) + ' に合わせよ';
+                promptMsg = formatTemplate(dict.promptCoreAlign, { w: cwStr });
               }
             }
           } else {
@@ -2331,7 +2789,6 @@
           }
         }
 
-        // 8. Throttled & Dirty-Checked HUD DOM Updates (~20fps, Zero Reflow via scale3d)
         _hudCache.hudAccum += dt;
         if (_hudCache.hudAccum >= 0.05) {
           _hudCache.hudAccum = 0;
@@ -2372,17 +2829,17 @@
             energyFill.style.transform = 'scale3d(' + energyRatio + ', 1, 1)';
           }
 
-          let targetBadgeClass = BADGE_CLASS_SAFE;
-          let targetBadgeText = BADGE_TXT_SAFE;
+          let targetBadgeClass = 'stealth-badge badge-safe';
+          let targetBadgeText = dict.badgeSafe;
           if (inUnstableW) {
-            targetBadgeClass = BADGE_CLASS_ALERT;
-            targetBadgeText = BADGE_TXT_DISTORT;
+            targetBadgeClass = 'stealth-badge badge-alert';
+            targetBadgeText = dict.badgeDistort;
           } else if (anyDetecting) {
-            targetBadgeClass = BADGE_CLASS_ALERT;
-            targetBadgeText = BADGE_TXT_DETECT;
+            targetBadgeClass = 'stealth-badge badge-alert';
+            targetBadgeText = dict.badgeDetect;
           } else if (isFinite(minDroneDW) && minDroneDW >= STEALTH_SAFE_DW) {
-            targetBadgeClass = BADGE_CLASS_SHIFT;
-            targetBadgeText = BADGE_TXT_CLOAK;
+            targetBadgeClass = 'stealth-badge badge-shift';
+            targetBadgeText = dict.badgeCloak;
           }
 
           if (targetBadgeClass !== _hudCache.badgeClass) {
@@ -2402,7 +2859,6 @@
         if (state.scanBeamVerts > 0) {
           renderer.renderLines(state.scanBeamBuffer, state.scanBeamVerts, scene.camera, true);
         }
-        // Throttle 2D Canvas Radar & W-Gauge redraws to ~30Hz to save CPU 2D context overhead
         if (_hudCache.gaugeAccum >= 0.033 || state.phase !== 'playing') {
           _hudCache.gaugeAccum = 0;
           radar.render(_radarEntities, scene.camera);
@@ -2410,7 +2866,8 @@
         }
       });
 
-      // Initial Preview Scene
+      // Initialize Language, Preview Scene & Engine Loop
+      applyLanguage(initLang);
       generateLayer(1, state.seed);
       game.setScene(scene);
       game.start();
