@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PHASE INFILTRATOR 4D // Fourworld.js Stealth Action</title>
+  <title>PHASE INFILTRATOR 4D // Infinite Procedural Hyperspace</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,7 +15,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #04070f;
+      background: #03060c;
       font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', monospace;
       color: #e2e8f0;
     }
@@ -35,55 +35,84 @@
     }
 
     .panel {
-      background: rgba(6, 12, 26, 0.82);
+      background: rgba(6, 12, 26, 0.84);
       border: 1px solid rgba(56, 189, 248, 0.35);
       box-shadow: 0 0 24px rgba(14, 165, 233, 0.14), inset 0 0 12px rgba(56, 189, 248, 0.08);
       backdrop-filter: blur(6px);
       border-radius: 8px;
     }
 
-    /* Top Left: Mission & Phase Telemetry */
+    /* Top Left: Dimension Telemetry, Objective & Procedural Audio Info */
     #topLeft {
       position: absolute;
-      top: 16px;
-      left: 16px;
-      padding: 14px 18px;
-      min-width: 310px;
+      top: 14px;
+      left: 14px;
+      padding: 13px 16px;
+      width: 356px;
+    }
+    .layer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
     }
     .title-tag {
       font-size: 10px;
-      letter-spacing: 0.22em;
+      font-weight: 800;
+      letter-spacing: 0.18em;
       color: #38bdf8;
       text-transform: uppercase;
-      margin-bottom: 4px;
+    }
+    #seedTag {
+      font-family: monospace;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    #dimensionName {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+      margin-bottom: 2px;
+    }
+    #spaceTraitText {
+      font-size: 11px;
+      color: #a5b4fc;
+      margin-bottom: 8px;
+    }
+    .divider {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.2);
+      margin: 7px 0;
     }
     #missionText {
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 700;
-      color: #f8fafc;
-      margin-bottom: 10px;
+      color: #fef08a;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
     .stat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      margin-top: 6px;
+      font-size: 11px;
+      margin-top: 5px;
       color: #94a3b8;
     }
     .stat-val {
       font-family: monospace;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       color: #7dd3fc;
     }
     .stealth-badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
     }
     .badge-safe {
       background: rgba(16, 185, 129, 0.2);
@@ -99,63 +128,100 @@
       background: rgba(244, 63, 94, 0.28);
       border: 1px solid #f43f5e;
       color: #fda4af;
-      animation: pulseAlert 0.45s infinite alternate;
+      animation: pulseAlert 0.4s infinite alternate;
     }
     @keyframes pulseAlert {
-      from { opacity: 0.7; }
+      from { opacity: 0.65; }
       to { opacity: 1.0; }
     }
 
-    /* Alert Bar */
+    /* Bars */
     .bar-bg {
       width: 100%;
-      height: 7px;
-      background: rgba(15, 23, 42, 0.9);
+      height: 6px;
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 4px;
       overflow: hidden;
-      margin-top: 5px;
+      margin-top: 4px;
     }
     #alertFill {
       width: 0%;
       height: 100%;
       background: linear-gradient(90deg, #38bdf8, #f59e0b, #f43f5e);
-      transition: width 0.06s linear;
+      transition: width 0.05s linear;
+    }
+    #energyFill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #06b6d4, #818cf8);
+      transition: width 0.05s linear;
+    }
+
+    /* Audio Synth Telemetry Box inside TopLeft */
+    .audio-box {
+      margin-top: 8px;
+      padding: 6px 8px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 5px;
+      font-size: 10px;
+      color: #c7d2fe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    #bgmInfo {
+      font-family: monospace;
+      font-weight: 700;
+      color: #a5b4fc;
+    }
+    #audioMuteBtn {
+      pointer-events: auto;
+      cursor: pointer;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 700;
     }
 
     /* Right Side: 4D W-Axis Phase Gauge */
     #wGaugePanel {
       position: absolute;
-      right: 18px;
+      right: 16px;
       top: 50%;
       transform: translateY(-50%);
-      width: 176px;
-      padding: 14px 12px;
+      width: 186px;
+      padding: 12px 11px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
     .w-header {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.14em;
       color: #38bdf8;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     #playerWReadout {
       font-family: monospace;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: #ffffff;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
-      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+      margin-bottom: 8px;
     }
     #wAxisCanvas {
-      width: 150px;
+      width: 160px;
       height: 300px;
       border-radius: 6px;
-      background: rgba(3, 8, 20, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(3, 8, 20, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.28);
     }
     .w-legend {
       width: 100%;
@@ -175,39 +241,40 @@
     /* Top Right: W-Axis Radar */
     #radarBox {
       position: absolute;
-      top: 16px;
-      right: 18px;
-      padding: 8px;
+      top: 14px;
+      right: 16px;
+      padding: 7px;
     }
     #radarCanvas {
       display: block;
       border-radius: 4px;
     }
 
-    /* Bottom Controls & Action Prompt */
+    /* Bottom Action Prompt & Controls */
     #actionPrompt {
       position: absolute;
-      bottom: 84px;
+      bottom: 64px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 10px 22px;
-      font-size: 14px;
+      padding: 9px 20px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: #fef08a;
-      border-color: rgba(250, 204, 21, 0.6);
-      background: rgba(20, 18, 8, 0.88);
+      border-color: rgba(250, 204, 21, 0.65);
+      background: rgba(20, 18, 8, 0.9);
       display: none;
+      white-space: nowrap;
     }
 
     #controlsBar {
       position: absolute;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 9px 18px;
+      padding: 8px 16px;
       display: flex;
-      gap: 18px;
+      gap: 15px;
       font-size: 11px;
       color: #cbd5e1;
       white-space: nowrap;
@@ -247,7 +314,42 @@
       transform: translate(-50%, -50%);
     }
 
-    /* Modal Screens (Start / GameOver / Clear) */
+    /* Layer Transition Banner */
+    #layerBanner {
+      position: fixed;
+      top: 26%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 22;
+      padding: 18px 36px;
+      text-align: center;
+      border-radius: 10px;
+      background: rgba(5, 10, 24, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #bannerSub {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    #bannerTitle {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    #bannerDetail {
+      font-size: 12px;
+      color: #a5b4fc;
+      font-family: monospace;
+    }
+
+    /* Modal Screens (Start / GameOver) */
     #overlayScreen {
       position: fixed;
       inset: 0;
@@ -259,25 +361,25 @@
       pointer-events: auto;
     }
     .modal-card {
-      max-width: 560px;
-      width: 90%;
-      padding: 32px 36px;
+      max-width: 590px;
+      width: 92%;
+      padding: 30px 34px;
       text-align: center;
       border: 1px solid rgba(56, 189, 248, 0.45);
-      background: rgba(7, 14, 30, 0.94);
+      background: rgba(7, 14, 30, 0.95);
       border-radius: 12px;
       box-shadow: 0 0 50px rgba(14, 165, 233, 0.25);
     }
     .modal-sub {
       font-size: 11px;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.26em;
       color: #38bdf8;
       margin-bottom: 8px;
     }
     .modal-title {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       margin-bottom: 14px;
       background: linear-gradient(90deg, #e0f2fe, #38bdf8, #f472b6);
       -webkit-background-clip: text;
@@ -285,11 +387,11 @@
     }
     .modal-desc {
       font-size: 13px;
-      line-height: 1.75;
+      line-height: 1.72;
       color: #cbd5e1;
       margin-bottom: 22px;
       text-align: left;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
       padding: 14px 16px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.18);
@@ -319,35 +421,55 @@
 
   <div id="hud">
     <div id="topLeft" class="panel">
-      <div class="title-tag">4D HYPER-STEALTH OPERATION</div>
+      <div class="layer-header">
+        <span id="layerBadge" class="title-tag">LAYER 01 // HYPERSPACE</span>
+        <span id="seedTag">SEED: 0x0000</span>
+      </div>
+      <div id="dimensionName">QUANTUM CYBERNETICS</div>
+      <div id="spaceTraitText">特性: 標準超平面 // 安定位相</div>
+      <div class="divider"></div>
       <div id="missionText">目標: 最深部の「4Dコア」を破壊せよ</div>
+
       <div class="stat-row">
         <span>位相ステルス状態</span>
-        <span id="stealthBadge" class="stealth-badge badge-safe">PHASE SYNC</span>
+        <span id="stealthBadge" class="stealth-badge badge-safe">STEALTH // 隠密中</span>
       </div>
       <div class="stat-row">
         <span>最接近ドローン ΔW</span>
         <span id="nearestDeltaW" class="stat-val">--</span>
       </div>
       <div class="stat-row">
-        <span>監視スキャン検知ゲージ</span>
+        <span>監視スキャン / 空間歪み危険度</span>
         <span id="alertPct" class="stat-val">0%</span>
       </div>
       <div class="bar-bg"><div id="alertFill"></div></div>
+
+      <div class="stat-row">
+        <span>W位相シフト・エネルギー</span>
+        <span id="energyPct" class="stat-val">100%</span>
+      </div>
+      <div class="bar-bg"><div id="energyFill"></div></div>
+
+      <div class="audio-box">
+        <span id="bgmInfo">BGM: LYDIAN 4/4</span>
+        <button id="audioMuteBtn" type="button">AUDIO ON</button>
+      </div>
     </div>
 
     <div id="radarBox" class="panel">
-      <canvas id="radarCanvas" width="160" height="44"></canvas>
+      <canvas id="radarCanvas" width="168" height="44"></canvas>
     </div>
 
     <div id="wGaugePanel" class="panel">
       <div class="w-header">W-AXIS PHASE</div>
       <div id="playerWReadout">W = +0.00</div>
-      <canvas id="wAxisCanvas" width="150" height="300"></canvas>
+      <canvas id="wAxisCanvas" width="160" height="300"></canvas>
       <div class="w-legend">
         <div><span class="dot" style="background:#38bdf8"></span>あなた (現在W超平面)</div>
         <div><span class="dot" style="background:#f43f5e"></span>監視ドローン W位相帯</div>
-        <div><span class="dot" style="background:#facc15"></span>4Dコア (W = +2.20)</div>
+        <div><span class="dot" style="background:#a855f7"></span>リレーノード (解除キー)</div>
+        <div><span class="dot" style="background:#facc15"></span>メイン4Dコア / 出口</div>
+        <div><span class="dot" style="background:#fb923c"></span>W不安定ゾーン (歪み危険)</div>
       </div>
     </div>
 
@@ -355,42 +477,47 @@
     <div id="actionPrompt" class="panel">[F] または クリック で 4Dコアをボロノイ破砕！</div>
 
     <div id="controlsBar" class="panel">
-      <span><span class="key">WASD</span>3D空間移動</span>
+      <span><span class="key">WASD</span>3D移動</span>
       <span><span class="key">ドラッグ</span>視点回転</span>
-      <span><span class="key">Q / E</span>W軸位相シフト（壁透過・スキャン回避）</span>
+      <span><span class="key">Q / E</span>W軸位相シフト</span>
       <span><span class="key">SPACE</span>4Dソナー</span>
-      <span><span class="key">F</span>4Dコア破砕</span>
+      <span><span class="key">F</span>4D破砕干渉</span>
     </div>
+  </div>
+
+  <div id="layerBanner">
+    <div id="bannerSub">DIMENSION SHIFT COMPLETE</div>
+    <div id="bannerTitle">LAYER 02 // CRIMSON SINGULARITY</div>
+    <div id="bannerDetail">SCALE: HARMONIC MINOR [5/4] // RELAY NODES: 1</div>
   </div>
 
   <div id="overlayScreen">
     <div class="modal-card">
-      <div class="modal-sub">FOURWORLD.JS v5.0.0 // 4D STEALTH PUZZLE ACTION</div>
+      <div class="modal-sub">FOURWORLD.JS // INFINITE 4D PROCEDURAL STEALTH</div>
       <div id="modalTitle" class="modal-title">PHASE INFILTRATOR 4D</div>
       <div id="modalDesc" class="modal-desc">
-        <b>【作戦ブリーフィング】</b><br/>
-        4次元超空間施設に潜入し、最深部（Z = -26, <b>W = +2.20</b>）に鎮座する<b>「4Dコア（テッセラクト・リアクター）」</b>を破壊して入口ポータルへ脱出せよ。<br/><br/>
-        ・<b>W軸位相ドライブ（Q / Eキー）</b>：第4空間軸 $W$ を移動すると、3D空間上の位相隔壁が変形・消失してすり抜けられます。<br/>
-        ・<b>W位相差ステルス</b>：監視ドローンの赤いスキャン範囲内でも、右ゲージの<b>ドローンW位相</b>から $|\Delta W| \ge 0.85$ ずれることで検知を無効化できます。<br/>
-        ・<b>4Dボロノイ破砕</b>：コアに接近し位相を合わせて破壊すると、4Dボロノイ分割による超立体破砕が発生します。
+        <b>【無限次元潜入プロトコル】</b><br/>
+        最深部の<b>「4Dコア」</b>をボロノイ破砕し、入口ポータルへ帰還するたびに、<b>超空間テーマ・4D迷宮構造・監視AI・変拍子シンセBGM</b>がシード値から無限に再生成されます。<br/><br/>
+        ・<b>W軸位相パズル（Q / Eキー）</b>：3D空間で行き止まりの隔壁も、第4空間軸 $W$ をシフトすることで透過できます。<br/>
+        ・<b>W位相差ステルス</b>：監視ドローンのスキャン範囲内でも、$|\Delta W| \ge 0.85$ 離れることで完全隠密できます。<br/>
+        ・<b>マルチロック＆W不安定帯</b>：深層では複数の<b>リレーノード</b>を先に破砕してメインコアのシールドを解除し、オレンジ色の<b>W不安定ゾーン</b>を避けて進みます。<br/>
+        ・<b>W軸連動4D音響</b>：$W$ 軸移動に応じてBGMのカットオフ・ディレイ・ピッチがリアルタイムに変調します。
       </div>
       <button id="startBtn" class="btn-primary">潜入開始 // INITIATE SHIFT</button>
     </div>
   </div>
 
-  <script src="./fourworld.js"></script>
-  <!-- 既存の <script src="./fourworld.js"></script> とインライン <script> を以下に置き換え -->
   <script type="module">
     (async function bootstrap() {
       'use strict';
 
-      // 1. 通常のグローバルスクリプトとして読み込みを試行
+      // Dual-mode loader for local ./fourworld.js (Classic global or ES Module)
       function loadClassicScript(url) {
         return new Promise((resolve) => {
           const s = document.createElement('script');
           s.src = url;
           s.onload = () => resolve({ ok: true });
-          s.onerror = () => resolve({ ok: false, reason: '404 Not Found またはネットワークエラー' });
+          s.onerror = () => resolve({ ok: false, reason: '404 Not Found またはスクリプト読込エラー' });
           document.head.appendChild(s);
         });
       }
@@ -398,12 +525,8 @@
       let loadErrorDetail = '';
       if (typeof window.FW === 'undefined') {
         const classicRes = await loadClassicScript('./fourworld.js');
-        if (!classicRes.ok) {
-          loadErrorDetail = classicRes.reason;
-        }
+        if (!classicRes.ok) loadErrorDetail = classicRes.reason;
       }
-
-      // 2. window.FW が未定義の場合、ESモジュール (export) として再読み込みを試行
       if (typeof window.FW === 'undefined') {
         try {
           const mod = await import('./fourworld.js');
@@ -413,92 +536,504 @@
         }
       }
 
-      // 3. それでも FW が取得できない場合は具体的な原因を画面に表示
       if (typeof window.FW === 'undefined' || !window.FW.Game) {
-        const desc = document.getElementById('modalDesc');
-        const title = document.getElementById('modalTitle');
-        if (title) title.textContent = 'ENGINE LOAD ERROR';
-        if (desc) {
-          desc.innerHTML =
-            '<b>fourworld.js の読み込みまたは初期化に失敗しました。</b><br/><br/>' +
-            '・詳細エラー: <code>' + (loadErrorDetail || 'FW オブジェクトがエクスポートされていません') + '</code><br/>' +
-            '・確認事項1: GitHub Pages 上でファイル名が小文字の <code>fourworld.js</code> になっているか確認してください。<br/>' +
-            '・確認事項2: ブラウザのキャッシュを消去（Ctrl+Shift+R / Cmd+Shift+R）して再読み込みしてください。';
-        }
+        document.getElementById('modalTitle').textContent = 'ENGINE LOAD ERROR';
+        document.getElementById('modalDesc').innerHTML =
+          '<b>ローカルの ./fourworld.js の読み込みに失敗しました。</b><br/><br/>' +
+          '詳細: <code>' + (loadErrorDetail || 'FW オブジェクトが見つかりません') + '</code><br/>' +
+          '<code>index.html</code> と同じディレクトリに小文字の <code>fourworld.js</code> が配置されているか確認してください。';
         return;
       }
 
       const FW = window.FW;
 
-      // DOM Elements
-      var canvas = document.getElementById('gameCanvas');
-      var radarCanvas = document.getElementById('radarCanvas');
-      var wAxisCanvas = document.getElementById('wAxisCanvas');
-      var wAxisCtx = wAxisCanvas.getContext('2d');
+      // =========================================================================
+      // 1. DETERMINISTIC SEEDED PRNG (Mulberry32)
+      // =========================================================================
+      function createRng(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
 
-      var missionText = document.getElementById('missionText');
-      var stealthBadge = document.getElementById('stealthBadge');
-      var nearestDeltaWEl = document.getElementById('nearestDeltaW');
-      var alertPctEl = document.getElementById('alertPct');
-      var alertFill = document.getElementById('alertFill');
-      var playerWReadout = document.getElementById('playerWReadout');
-      var actionPrompt = document.getElementById('actionPrompt');
-      var overlayScreen = document.getElementById('overlayScreen');
-      var modalTitle = document.getElementById('modalTitle');
-      var modalDesc = document.getElementById('modalDesc');
-      var startBtn = document.getElementById('startBtn');
+      // =========================================================================
+      // 2. PROCEDURAL 4D HYPERSPACE THEME ARCHETYPES
+      // =========================================================================
+      const THEME_ARCHETYPES = [
+        {
+          id: 'quantum_cyber',
+          name: 'QUANTUM CYBERNETICS',
+          jpName: '量子サイバー空間',
+          trait: '高周波W位相差 // ミクソリディアン変拍子',
+          clearColor: [0.015, 0.028, 0.065, 1.0],
+          wallPrimary: [0.14, 0.65, 0.98],
+          wallSecondary: [0.22, 0.88, 0.82],
+          coolColor: [0.08, 0.42, 0.98],
+          warmColor: [0.95, 0.28, 0.68],
+          ghostColor: [0.25, 0.85, 1.0],
+          gridSize: 46,
+          gridDivisions: 23,
+          wLayers: 3,
+          wSpacing: 1.5,
+          bloomThreshold: 0.64,
+          bloomIntensity: 0.92,
+          wVelSens: 0.028,
+          maxChrom: 0.045,
+          texType: 'checker4D',
+          coreShape: 'tesseract',
+          scaleName: 'MIXOLYDIAN',
+          intervals: [0, 2, 4, 5, 7, 9, 10],
+          meter: [5, 4], // 5/4 polyrhythm
+          tempo: 118,
+          oscType: 'sawtooth',
+          padType: 'triangle'
+        },
+        {
+          id: 'crimson_singularity',
+          name: 'CRIMSON SINGULARITY',
+          jpName: '深紅の重力特異点',
+          trait: '重力W赤方偏移 // ハーモニックマイナー重低音',
+          clearColor: [0.055, 0.012, 0.024, 1.0],
+          wallPrimary: [0.94, 0.22, 0.36],
+          wallSecondary: [0.98, 0.52, 0.18],
+          coolColor: [0.55, 0.14, 0.68],
+          warmColor: [1.0, 0.25, 0.25],
+          ghostColor: [1.0, 0.42, 0.32],
+          gridSize: 48,
+          gridDivisions: 16,
+          wLayers: 4,
+          wSpacing: 1.25,
+          bloomThreshold: 0.58,
+          bloomIntensity: 1.05,
+          wVelSens: 0.036,
+          maxChrom: 0.058,
+          texType: 'voronoi4D',
+          coreShape: 'hexadecachoron',
+          scaleName: 'HARMONIC MINOR',
+          intervals: [0, 2, 3, 5, 7, 8, 11],
+          meter: [7, 8], // 7/8 asymmetric tension
+          tempo: 126,
+          oscType: 'sawtooth',
+          padType: 'sawtooth'
+        },
+        {
+          id: 'emerald_temple',
+          name: 'EMERALD TESSERACT TEMPLE',
+          jpName: 'エメラルド・テッセラクト神殿',
+          trait: '調和W共鳴層 // ホールトーン神秘倍音',
+          clearColor: [0.012, 0.045, 0.036, 1.0],
+          wallPrimary: [0.14, 0.88, 0.58],
+          wallSecondary: [0.68, 0.92, 0.32],
+          coolColor: [0.08, 0.68, 0.72],
+          warmColor: [0.85, 0.78, 0.24],
+          ghostColor: [0.35, 1.0, 0.72],
+          gridSize: 44,
+          gridDivisions: 22,
+          wLayers: 3,
+          wSpacing: 1.65,
+          bloomThreshold: 0.62,
+          bloomIntensity: 0.95,
+          wVelSens: 0.024,
+          maxChrom: 0.042,
+          texType: 'simplex4D',
+          coreShape: 'icositetrachoron',
+          scaleName: 'WHOLE TONE',
+          intervals: [0, 2, 4, 6, 8, 10],
+          meter: [6, 8],
+          tempo: 98,
+          oscType: 'triangle',
+          padType: 'sine'
+        },
+        {
+          id: 'void_monochrome',
+          name: 'VOID MONOCHROME HYPERPLANE',
+          jpName: '虚無のモノクローム超平面',
+          trait: '高コントラスト位相境界 // ディミニッシュ幾何音響',
+          clearColor: [0.022, 0.024, 0.032, 1.0],
+          wallPrimary: [0.85, 0.88, 0.95],
+          wallSecondary: [0.48, 0.54, 0.68],
+          coolColor: [0.35, 0.55, 0.85],
+          warmColor: [0.95, 0.45, 0.55],
+          ghostColor: [0.82, 0.9, 1.0],
+          gridSize: 50,
+          gridDivisions: 25,
+          wLayers: 5,
+          wSpacing: 1.1,
+          bloomThreshold: 0.72,
+          bloomIntensity: 0.82,
+          wVelSens: 0.042,
+          maxChrom: 0.065,
+          texType: 'checker4D',
+          coreShape: 'pentachoron',
+          scaleName: 'DIMINISHED',
+          intervals: [0, 2, 3, 5, 6, 8, 9, 11],
+          meter: [5, 4],
+          tempo: 112,
+          oscType: 'square',
+          padType: 'triangle'
+        },
+        {
+          id: 'golden_corridor',
+          name: 'GOLDEN RATIO CORRIDOR',
+          jpName: '黄金比の幾何学回廊',
+          trait: 'φ位相黄金分割 // リディアン浮遊倍音',
+          clearColor: [0.045, 0.032, 0.012, 1.0],
+          wallPrimary: [0.98, 0.76, 0.22],
+          wallSecondary: [0.95, 0.48, 0.25],
+          coolColor: [0.28, 0.68, 0.92],
+          warmColor: [1.0, 0.62, 0.18],
+          ghostColor: [1.0, 0.88, 0.45],
+          gridSize: 44,
+          gridDivisions: 21,
+          wLayers: 3,
+          wSpacing: 1.618,
+          bloomThreshold: 0.6,
+          bloomIntensity: 1.0,
+          wVelSens: 0.026,
+          maxChrom: 0.048,
+          texType: 'voronoi4D',
+          coreShape: 'icositetrachoron',
+          scaleName: 'LYDIAN',
+          intervals: [0, 2, 4, 6, 7, 9, 11],
+          meter: [7, 8],
+          tempo: 106,
+          oscType: 'triangle',
+          padType: 'sine'
+        },
+        {
+          id: 'antimatter_inversion',
+          name: 'ANTIMATTER INVERSION',
+          jpName: '反転色のアンチマター領域',
+          trait: '反位相スペクトル反転 // フリジアン・ドミナント',
+          clearColor: [0.038, 0.012, 0.058, 1.0],
+          wallPrimary: [0.86, 0.28, 0.98],
+          wallSecondary: [0.18, 0.92, 0.96],
+          coolColor: [0.15, 0.92, 0.95],
+          warmColor: [0.98, 0.22, 0.82],
+          ghostColor: [0.92, 0.48, 1.0],
+          gridSize: 48,
+          gridDivisions: 24,
+          wLayers: 4,
+          wSpacing: 1.35,
+          bloomThreshold: 0.56,
+          bloomIntensity: 1.12,
+          wVelSens: 0.04,
+          maxChrom: 0.062,
+          texType: 'simplex4D',
+          coreShape: 'tesseract',
+          scaleName: 'PHRYGIAN DOM',
+          intervals: [0, 1, 4, 5, 7, 8, 10],
+          meter: [5, 4],
+          tempo: 124,
+          oscType: 'sawtooth',
+          padType: 'triangle'
+        }
+      ];
 
-      var W_MIN = -4.0;
-      var W_MAX = 4.0;
-      var STEALTH_SAFE_DW = 0.85;
+      // =========================================================================
+      // 3. WEB AUDIO API: W-AXIS LINKED PROCEDURAL 4D SYNTHESIZER & BGM ENGINE
+      // =========================================================================
+      class HyperSynth4D {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.filter = null;
+          this.delayNode = null;
+          this.delayFeedback = null;
+          this.delayWet = null;
+          this.droneOsc1 = null;
+          this.droneOsc2 = null;
+          this.droneGain = null;
+          this.muted = false;
+          this.running = false;
+          this.stepIndex = 0;
+          this.nextNoteTime = 0;
+          this.timerId = null;
 
-      var game = new FW.Game(canvas, {
-        clearColor: [0.018, 0.028, 0.062, 1.0],
-        maxTriangles: 32768
+          this.config = {
+            rootMidi: 48,
+            intervals: [0, 2, 4, 6, 7, 9, 11],
+            meter: [4, 4],
+            tempo: 112,
+            oscType: 'triangle',
+            padType: 'sine',
+            pattern: [0, 2, 4, 6, 4, 2, 5, 3]
+          };
+        }
+
+        init() {
+          if (this.ctx) {
+            if (this.ctx.state === 'suspended') this.ctx.resume();
+            return;
+          }
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.muted ? 0.0 : 0.24;
+
+          // W-Axis modulated Lowpass Filter
+          this.filter = this.ctx.createBiquadFilter();
+          this.filter.type = 'lowpass';
+          this.filter.frequency.value = 1100;
+          this.filter.Q.value = 4.2;
+
+          // W-Axis modulated Spatial Delay / Chorus Feedback
+          this.delayNode = this.ctx.createDelay(1.0);
+          this.delayNode.delayTime.value = 0.28;
+          this.delayFeedback = this.ctx.createGain();
+          this.delayFeedback.gain.value = 0.36;
+          this.delayWet = this.ctx.createGain();
+          this.delayWet.gain.value = 0.28;
+
+          this.filter.connect(this.masterGain);
+          this.filter.connect(this.delayNode);
+          this.delayNode.connect(this.delayFeedback);
+          this.delayFeedback.connect(this.delayNode);
+          this.delayNode.connect(this.delayWet);
+          this.delayWet.connect(this.masterGain);
+
+          this.masterGain.connect(this.ctx.destination);
+
+          // Continuous Sub-Dimensional Drone Oscillator Pair
+          this.droneOsc1 = this.ctx.createOscillator();
+          this.droneOsc2 = this.ctx.createOscillator();
+          this.droneGain = this.ctx.createGain();
+          this.droneGain.gain.value = 0.14;
+
+          this.droneOsc1.type = 'sine';
+          this.droneOsc2.type = 'triangle';
+          this.droneOsc1.frequency.value = 65.41;
+          this.droneOsc2.frequency.value = 98.0;
+
+          this.droneOsc1.connect(this.droneGain);
+          this.droneOsc2.connect(this.droneGain);
+          this.droneGain.connect(this.filter);
+
+          this.droneOsc1.start();
+          this.droneOsc2.start();
+        }
+
+        setMuted(m) {
+          this.muted = m;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(m ? 0.0 : 0.24, this.ctx.currentTime, 0.04);
+          }
+        }
+
+        configureDimension(theme, seed) {
+          this.init();
+          const rng = createRng(seed ^ 0x5A17C3);
+          const rootChoices = [43, 45, 47, 48, 50, 52]; // G2 to E3
+          const rootMidi = rootChoices[Math.floor(rng() * rootChoices.length)];
+          const stepsPerCycle = theme.meter[0] * 2;
+          const pattern = [];
+          for (let i = 0; i < stepsPerCycle; i++) {
+            if (i % theme.meter[0] === 0) {
+              pattern.push(0); // Strong beat root
+            } else if (rng() < 0.22) {
+              pattern.push(-1); // Rest
+            } else {
+              const deg = Math.floor(rng() * theme.intervals.length * 1.5);
+              pattern.push(deg);
+            }
+          }
+
+          this.config = {
+            rootMidi,
+            intervals: theme.intervals,
+            meter: theme.meter,
+            tempo: theme.tempo + Math.floor((rng() - 0.5) * 10),
+            oscType: theme.oscType,
+            padType: theme.padType,
+            pattern
+          };
+
+          if (this.ctx && this.droneOsc1 && this.droneOsc2) {
+            const rootHz = 440 * Math.pow(2, (rootMidi - 12 - 69) / 12);
+            const fifthIdx = Math.min(4, theme.intervals.length - 1);
+            const fifthHz = 440 * Math.pow(2, (rootMidi - 12 + theme.intervals[fifthIdx] - 69) / 12);
+            this.droneOsc1.type = theme.padType;
+            this.droneOsc1.frequency.setTargetAtTime(rootHz, this.ctx.currentTime, 0.2);
+            this.droneOsc2.frequency.setTargetAtTime(fifthHz, this.ctx.currentTime, 0.2);
+          }
+
+          if (!this.running) {
+            this.running = true;
+            this.stepIndex = 0;
+            this.nextNoteTime = this.ctx ? this.ctx.currentTime + 0.05 : 0;
+            this._scheduleLoop();
+          }
+        }
+
+        // Real-time modulation driven by Player W position and dW/dt velocity
+        modulateByW(wPos, wVel) {
+          if (!this.ctx || !this.filter || !this.delayWet) return;
+          const now = this.ctx.currentTime;
+          const absVel = Math.min(4.0, Math.abs(wVel));
+
+          // W position shifts harmonic brightness; W velocity opens resonant filter & deepens delay
+          const baseCutoff = 750 + ((wPos + 4.0) / 8.0) * 900;
+          const targetCutoff = Math.min(5200, baseCutoff + absVel * 950);
+          this.filter.frequency.setTargetAtTime(targetCutoff, now, 0.04);
+          this.filter.Q.setTargetAtTime(3.5 + absVel * 2.4, now, 0.05);
+
+          // Delay time & wet depth create 4D Doppler phase-shift sensation
+          const targetDelay = Math.max(0.12, Math.min(0.48, 0.26 + wVel * 0.035));
+          const targetWet = Math.min(0.68, 0.24 + absVel * 0.14);
+          this.delayNode.delayTime.setTargetAtTime(targetDelay, now, 0.05);
+          this.delayWet.gain.setTargetAtTime(targetWet, now, 0.05);
+
+          // Subtle pitch bend on sub-drone during W-shift
+          if (this.droneOsc2) {
+            this.droneOsc2.detune.setTargetAtTime(wVel * 38.0, now, 0.04);
+          }
+        }
+
+        _midiToFreq(midi) {
+          return 440 * Math.pow(2, (midi - 69) / 12);
+        }
+
+        _playStepNote(time, stepIdx, stepDur) {
+          if (!this.ctx || this.muted) return;
+          const cfg = this.config;
+          const deg = cfg.pattern[stepIdx % cfg.pattern.length];
+          if (deg < 0) return;
+
+          const scaleLen = cfg.intervals.length;
+          const octave = Math.floor(deg / scaleLen);
+          const semitone = cfg.intervals[deg % scaleLen] + octave * 12;
+          const midi = cfg.rootMidi + semitone;
+          const freq = this._midiToFreq(midi);
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = (stepIdx % cfg.meter[0] === 0) ? cfg.padType : cfg.oscType;
+          osc.frequency.setValueAtTime(freq, time);
+
+          const isAccent = (stepIdx % cfg.meter[0] === 0);
+          const peakGain = isAccent ? 0.22 : 0.13;
+
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.exponentialRampToValueAtTime(peakGain, time + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + stepDur * 0.92);
+
+          osc.connect(gain);
+          gain.connect(this.filter);
+          osc.start(time);
+          osc.stop(time + stepDur);
+        }
+
+        _scheduleLoop() {
+          if (!this.running) return;
+          if (this.ctx && this.ctx.state === 'running') {
+            const eighthDur = (60.0 / this.config.tempo) * 0.5;
+            while (this.nextNoteTime < this.ctx.currentTime + 0.12) {
+              this._playStepNote(this.nextNoteTime, this.stepIndex, eighthDur);
+              this.nextNoteTime += eighthDur;
+              this.stepIndex++;
+            }
+          }
+          this.timerId = setTimeout(() => this._scheduleLoop(), 30);
+        }
+      }
+
+      // =========================================================================
+      // 4. DOM & FOURWORLD ENGINE SETUP
+      // =========================================================================
+      const canvas = document.getElementById('gameCanvas');
+      const radarCanvas = document.getElementById('radarCanvas');
+      const wAxisCanvas = document.getElementById('wAxisCanvas');
+      const wAxisCtx = wAxisCanvas.getContext('2d');
+
+      const layerBadge = document.getElementById('layerBadge');
+      const seedTag = document.getElementById('seedTag');
+      const dimensionName = document.getElementById('dimensionName');
+      const spaceTraitText = document.getElementById('spaceTraitText');
+      const missionText = document.getElementById('missionText');
+      const stealthBadge = document.getElementById('stealthBadge');
+      const nearestDeltaWEl = document.getElementById('nearestDeltaW');
+      const alertPctEl = document.getElementById('alertPct');
+      const alertFill = document.getElementById('alertFill');
+      const energyPctEl = document.getElementById('energyPct');
+      const energyFill = document.getElementById('energyFill');
+      const bgmInfo = document.getElementById('bgmInfo');
+      const audioMuteBtn = document.getElementById('audioMuteBtn');
+      const playerWReadout = document.getElementById('playerWReadout');
+      const actionPrompt = document.getElementById('actionPrompt');
+      const overlayScreen = document.getElementById('overlayScreen');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const startBtn = document.getElementById('startBtn');
+      const layerBanner = document.getElementById('layerBanner');
+      const bannerSub = document.getElementById('bannerSub');
+      const bannerTitle = document.getElementById('bannerTitle');
+      const bannerDetail = document.getElementById('bannerDetail');
+
+      const W_MIN = -4.0;
+      const W_MAX = 4.0;
+      const STEALTH_SAFE_DW = 0.85;
+
+      const game = new FW.Game(canvas, {
+        clearColor: [0.015, 0.028, 0.065, 1.0],
+        maxTriangles: 40960
       });
-      var postProc = game.renderer.enablePostProcessing({
+      const postProc = game.renderer.enablePostProcessing({
         bloomEnabled: true,
-        bloomThreshold: 0.65,
-        bloomIntensity: 0.9,
+        bloomThreshold: 0.64,
+        bloomIntensity: 0.92,
         chromaticAberrationEnabled: true,
-        wVelocitySensitivity: 0.025,
+        wVelocitySensitivity: 0.028,
         maxChromaticOffset: 0.045
       });
-      var radar = new FW.WAxisRadar(radarCanvas, { wRange: 4.5 });
+      const radar = new FW.WAxisRadar(radarCanvas, { wRange: 4.5 });
+      const synth4D = new HyperSynth4D();
 
-      var polyTesseract = FW.Polytope.createTesseract(1.0);
-      var polyDrone = FW.Polytope.createHexadecachoron(1.15);
-      var polyCoreInner = FW.Polytope.createIcositetrachoron(1.35);
-      var polyCoreOuter = FW.Polytope.createTesseract(2.25);
-      var polyPortal = FW.Polytope.createCliffordTorus(0.95, 0.55, 14, 14, 0.16);
-      var polyShardA = FW.Polytope.createPentachoron(0.65);
-      var polyShardB = FW.Polytope.createHexadecachoron(0.5);
-
-      var texVoronoiCore = new FW.HyperTexture4D({
-        type: 'voronoi4D',
-        scale: 1.8,
-        bumpStrength: 0.65,
-        wFlowSpeed: 0.6,
-        secondaryColor: [0.18, 0.05, 0.25],
-        contrast: 1.5,
-        seed: 77.7
-      });
-      var texWallGrid = new FW.HyperTexture4D({
-        type: 'checker4D',
-        scale: 1.25,
-        bumpStrength: 0.3,
-        secondaryColor: [0.04, 0.12, 0.24]
+      audioMuteBtn.addEventListener('click', () => {
+        synth4D.setMuted(!synth4D.muted);
+        audioMuteBtn.textContent = synth4D.muted ? 'AUDIO OFF' : 'AUDIO ON';
       });
 
-      var state = {
-        phase: 'menu',
+      // Polytope Library
+      const POLY_MAP = {
+        tesseract: FW.Polytope.createTesseract(2.15),
+        hexadecachoron: FW.Polytope.createHexadecachoron(2.35),
+        icositetrachoron: FW.Polytope.createIcositetrachoron(2.1),
+        pentachoron: FW.Polytope.createPentachoron(2.5)
+      };
+      const polyCoreInner = FW.Polytope.createIcositetrachoron(1.25);
+      const polyRelayNode = FW.Polytope.createHexadecachoron(1.05);
+      const polyDronePatrol = FW.Polytope.createHexadecachoron(1.12);
+      const polyDroneHunter = FW.Polytope.createIcositetrachoron(1.18);
+      const polyPortal = FW.Polytope.createCliffordTorus(0.95, 0.55, 14, 14, 0.16);
+      const polyShardA = FW.Polytope.createPentachoron(0.62);
+      const polyShardB = FW.Polytope.createHexadecachoron(0.48);
+
+      // Game State
+      const state = {
+        phase: 'menu', // 'menu' | 'playing' | 'gameover'
+        layer: 1,
+        seed: 0x4D01,
+        theme: THEME_ARCHETYPES[0],
         coreDestroyed: false,
-        alertLevel: 0,
-        elapsed: 0,
+        coreTargetW: 2.2,
+        coreZ: -28.0,
+        relayNodes: [], // { entity, active, targetW }
+        unstableZones: [], // { wCenter, wHalf, label }
+        shiftEnergy: 100, // 0..100
+        alertLevel: 0, // 0..100
+        totalElapsed: 0,
+        layerElapsed: 0,
         sonarCooldown: 0,
         yaw: 0,
-        pitch: -0.06,
-        playerPos: new FW.Vector4(0, 0.2, 7.5, 0.0),
+        pitch: -0.05,
+        playerPos: new FW.Vector4(0, 0.2, 8.0, 0.0),
         playerVel: new FW.Vector4(0, 0, 0, 0),
         walls: [],
         drones: [],
@@ -506,167 +1041,325 @@
         coreOuterEnt: null,
         coreInnerEnt: null,
         portalEnt: null,
-        scanBeamBuffer: new Float32Array(256 * 7),
+        activeTex: null,
+        scanBeamBuffer: new Float32Array(512 * 7),
         scanBeamVerts: 0
       };
 
-      var scene = new FW.Scene4D();
+      const scene = new FW.Scene4D();
       scene.showGrid = true;
       scene.showWShadows = true;
-      scene.grid = new FW.Grid4D({
-        size: 44,
-        divisions: 22,
-        wLayers: 3,
-        wSpacing: 1.5,
-        y: -1.4
-      });
+      scene.grid = new FW.Grid4D({ size: 46, divisions: 23, wLayers: 3, wSpacing: 1.5, y: -1.4 });
       scene.echoTrail = new FW.WEchoTrail({
-        maxEchoes: 8,
-        wThreshold: 0.32,
-        echoLife: 0.95,
+        maxEchoes: 9,
+        wThreshold: 0.3,
+        echoLife: 0.9,
         color: [0.32, 0.82, 1.0]
       });
 
-      function createPhaseWall(x, y, z, wCenter, hx, hy, hz, wHalf, hueType) {
-        var poly = FW.Polytope.createHyperBox(hx, hy, hz, wHalf);
-        var baseCol = hueType === 'warm' ? [0.88, 0.28, 0.58] :
-                      hueType === 'gold' ? [0.92, 0.72, 0.22] : [0.16, 0.62, 0.96];
-        var mat = new FW.Material4D({
+      function showLayerBanner(layerNum, theme, relayCount, meter) {
+        bannerSub.textContent = 'DIMENSION SHIFT // LAYER ' + String(layerNum).padStart(2, '0');
+        bannerTitle.textContent = theme.name + ' (' + theme.jpName + ')';
+        bannerDetail.textContent =
+          'BGM: ' + theme.scaleName + ' [' + meter[0] + '/' + meter[1] + '] // RELAY LOCKS: ' + relayCount;
+        layerBanner.style.opacity = '1';
+        setTimeout(() => {
+          layerBanner.style.opacity = '0';
+        }, 3200);
+      }
+
+      // =========================================================================
+      // 5. PATH-GUARANTEED PROCEDURAL 4D LABYRINTH & ENTITY GENERATOR
+      // =========================================================================
+      function createPhaseWall(x, y, z, wCenter, hx, hy, hz, wHalf, theme, useSecondary) {
+        const poly = FW.Polytope.createHyperBox(hx, hy, hz, wHalf);
+        const baseCol = useSecondary ? theme.wallSecondary : theme.wallPrimary;
+        const mat = new FW.Material4D({
           baseColor: baseCol,
-          coolColor: [0.08, 0.45, 0.98],
-          warmColor: [0.98, 0.28, 0.56],
-          rimColor: [0.65, 0.95, 1.0],
+          coolColor: theme.coolColor,
+          warmColor: theme.warmColor,
+          rimColor: theme.ghostColor,
           rimPower: 2.0,
           rimIntensity: 1.45,
           wRange: 2.2,
           opacity: 0.94,
           ambient: 0.32,
-          ghostRange: 2.6,
-          ghostOpacity: 0.14,
+          ghostRange: 2.8,
+          ghostOpacity: 0.15,
           castWShadow: true,
-          hyperTexture: texWallGrid
+          hyperTexture: state.activeTex
         });
-        var ent = new FW.Entity4D(poly, mat);
+        const ent = new FW.Entity4D(poly, mat);
         ent.position.set(x, y, z, wCenter);
         ent.tag = 'wall';
-        ent.userData = { hx: hx, hy: hy, hz: hz, wHalf: wHalf };
+        ent.userData = { hx, hy, hz, wHalf };
         scene.addObject(ent);
         state.walls.push(ent);
         return ent;
       }
 
-      function createDrone(opts) {
-        var mat = new FW.Material4D({
-          baseColor: [0.96, 0.22, 0.38],
-          coolColor: [0.35, 0.45, 0.98],
-          warmColor: [1.0, 0.25, 0.35],
-          rimColor: [1.0, 0.55, 0.65],
-          rimPower: 1.8,
-          rimIntensity: 1.65,
-          wRange: 1.8,
-          opacity: 0.96,
-          ambient: 0.35,
-          ghostRange: 3.8,
-          ghostOpacity: 0.22,
-          castWShadow: true
+      function generateLayer(layerNum, seed) {
+        const rng = createRng(seed);
+        const themeIdx = (layerNum - 1) % THEME_ARCHETYPES.length;
+        const baseTheme = THEME_ARCHETYPES[themeIdx];
+
+        // Mutate theme colors subtly on higher loops (Layer > 6)
+        const loopCycle = Math.floor((layerNum - 1) / THEME_ARCHETYPES.length);
+        const theme = Object.assign({}, baseTheme);
+        if (loopCycle > 0) {
+          const hueShift = (loopCycle * 0.27) % 1.0;
+          theme.wallPrimary = [
+            (baseTheme.wallPrimary[0] + hueShift) % 1.0,
+            (baseTheme.wallPrimary[1] + hueShift * 0.5) % 1.0,
+            (baseTheme.wallPrimary[2] + 0.3) % 1.0
+          ];
+        }
+        state.theme = theme;
+
+        // 1. Apply 4D Hyperspace Visual Theme to Renderer, PostProcessor, Grid & EchoTrail
+        game.renderer.clearColor = theme.clearColor;
+        postProc.bloomThreshold = theme.bloomThreshold;
+        postProc.bloomIntensity = theme.bloomIntensity;
+        postProc.wVelocitySensitivity = theme.wVelSens;
+        postProc.maxChromaticOffset = theme.maxChrom;
+
+        scene.grid = new FW.Grid4D({
+          size: theme.gridSize,
+          divisions: theme.gridDivisions,
+          wLayers: theme.wLayers,
+          wSpacing: theme.wSpacing,
+          y: -1.4
         });
-        var ent = new FW.Entity4D(polyDrone, mat);
-        ent.position.set(opts.x, opts.y || 0.3, opts.z, opts.wBase);
-        ent.tag = 'drone';
-        scene.addObject(ent);
+        scene.echoTrail.color = theme.ghostColor;
 
-        var droneObj = {
-          entity: ent,
-          originX: opts.x,
-          originZ: opts.z,
-          patrolX: opts.patrolX || 0,
-          patrolZ: opts.patrolZ || 0,
-          patrolSpeed: opts.patrolSpeed || 1.0,
-          wBase: opts.wBase,
-          wAmp: opts.wAmp || 0,
-          wFreq: opts.wFreq || 0.7,
-          phaseOffset: opts.phaseOffset || 0,
-          scanRadius: opts.scanRadius || 5.2,
-          scanAngle: opts.scanAngle || 0.68,
-          heading: 0,
-          detecting: false
-        };
-        state.drones.push(droneObj);
-        return droneObj;
-      }
+        state.activeTex = new FW.HyperTexture4D({
+          type: theme.texType,
+          scale: 1.35 + rng() * 0.7,
+          bumpStrength: 0.45,
+          wFlowSpeed: 0.55,
+          secondaryColor: [theme.clearColor[0] * 2.5, theme.clearColor[1] * 2.5, theme.clearColor[2] * 2.5],
+          contrast: 1.45,
+          seed: (seed % 1000) * 0.13
+        });
 
-      function buildLevel() {
+        // Clear previous entities
         scene.entities.length = 0;
         state.walls.length = 0;
         state.drones.length = 0;
+        state.relayNodes.length = 0;
+        state.unstableZones.length = 0;
         state.voronoiShards.length = 0;
         if (scene.echoTrail) scene.echoTrail.clear();
 
-        createPhaseWall(-8.5, 0.5, -9.5, 0.0, 0.6, 2.6, 20.0, 5.5, 'cool');
-        createPhaseWall( 8.5, 0.5, -9.5, 0.0, 0.6, 2.6, 20.0, 5.5, 'cool');
-        createPhaseWall( 0.0, 0.5, 10.5, 0.0, 9.0, 2.6, 0.6, 5.5, 'cool');
-        createPhaseWall( 0.0, 0.5,-29.5, 0.0, 9.0, 2.6, 0.6, 5.5, 'cool');
+        // Arena length scales slightly with layer
+        const sectorCount = Math.min(7, 4 + Math.floor((layerNum - 1) / 2));
+        const sectorSpacing = 7.4;
+        const coreZ = 2.0 - sectorCount * sectorSpacing - 4.5;
+        state.coreZ = coreZ;
 
-        createPhaseWall(0.0, 0.3, 2.0, 0.0, 7.8, 2.2, 0.75, 1.35, 'cool');
-        createPhaseWall(-3.9, 0.3, -6.0, -1.75, 4.0, 2.2, 0.75, 2.05, 'cool');
-        createPhaseWall( 3.9, 0.3, -6.0,  1.75, 4.0, 2.2, 0.75, 2.05, 'warm');
-        createPhaseWall(0.0, 0.3, -14.0, 1.85, 7.8, 2.2, 0.75, 2.65, 'warm');
-        createPhaseWall(0.0, 0.3, -21.0, -1.65, 7.8, 2.2, 0.75, 2.85, 'gold');
+        // Outer Structural Corridor Boundaries (span all W [-6..+6])
+        const arenaHalfZ = (11.0 - (coreZ - 4.0)) * 0.5;
+        const arenaCenterZ = (11.0 + (coreZ - 4.0)) * 0.5;
+        createPhaseWall(-8.6, 0.5, arenaCenterZ, 0.0, 0.6, 2.6, arenaHalfZ, 6.0, theme, false);
+        createPhaseWall( 8.6, 0.5, arenaCenterZ, 0.0, 0.6, 2.6, arenaHalfZ, 6.0, theme, false);
+        createPhaseWall( 0.0, 0.5, 11.0,         0.0, 9.2, 2.6, 0.6,      6.0, theme, false);
+        createPhaseWall( 0.0, 0.5, coreZ - 4.0,  0.0, 9.2, 2.6, 0.6,      6.0, theme, false);
 
-        createDrone({
-          x: -2.5, z: -2.0, patrolX: 4.5, patrolZ: 0.0, patrolSpeed: 1.1,
-          wBase: 0.0, wAmp: 1.4, wFreq: 0.65, phaseOffset: 0.0, scanRadius: 5.5
-        });
-        createDrone({
-          x: 2.2, z: -10.0, patrolX: 4.8, patrolZ: 1.2, patrolSpeed: 1.25,
-          wBase: -1.2, wAmp: 1.6, wFreq: 0.75, phaseOffset: 1.8, scanRadius: 5.8
-        });
-        createDrone({
-          x: -1.8, z: -17.5, patrolX: 5.0, patrolZ: 0.8, patrolSpeed: 1.35,
-          wBase: 1.3, wAmp: 1.5, wFreq: 0.85, phaseOffset: 3.1, scanRadius: 6.0
-        });
-        createDrone({
-          x: 0.0, z: -24.5, patrolX: 4.2, patrolZ: 0.0, patrolSpeed: 1.5,
-          wBase: 2.2, wAmp: 0.9, wFreq: 0.95, phaseOffset: 0.7, scanRadius: 5.4
-        });
+        // 2. Path-Guaranteed 4D Phase Labyrinth Generation
+        // Maintain a guaranteed passable W-coordinate waypoint sequence from W=0.0 to Core Target W
+        let safeW = 0.0;
+        const safeMargin = 0.82; // Guaranteed W clearance around safeW
 
-        var portalMat = new FW.Material4D({
+        for (let s = 0; s < sectorCount; s++) {
+          const zPos = 2.0 - s * sectorSpacing;
+          // Pick next safeW at least 1.5 units away from current safeW so player must shift W!
+          let nextSafeW = safeW;
+          for (let tries = 0; tries < 12; tries++) {
+            const candidate = (rng() * 6.4) - 3.2; // [-3.2, +3.2]
+            if (Math.abs(candidate - safeW) >= 1.55) {
+              nextSafeW = candidate;
+              break;
+            }
+          }
+
+          const patternRoll = rng();
+          if (patternRoll < 0.45) {
+            // Full-width W-Gate: blocks everything EXCEPT a window around nextSafeW
+            const lowEnd = nextSafeW - safeMargin;
+            const highStart = nextSafeW + safeMargin;
+            if (lowEnd > -4.5) {
+              const wCenter = (-4.8 + lowEnd) * 0.5;
+              const wHalf = (lowEnd - (-4.8)) * 0.5;
+              if (wHalf > 0.35) {
+                createPhaseWall(0.0, 0.3, zPos, wCenter, 7.9, 2.2, 0.72, wHalf, theme, false);
+              }
+            }
+            if (highStart < 4.5) {
+              const wCenter = (highStart + 4.8) * 0.5;
+              const wHalf = (4.8 - highStart) * 0.5;
+              if (wHalf > 0.35) {
+                createPhaseWall(0.0, 0.3, zPos, wCenter, 7.9, 2.2, 0.72, wHalf, theme, true);
+              }
+            }
+          } else {
+            // Dual-Leaf Alternating W-Maze: Left and Right halves exist in opposite W regimes
+            const leftOpen = rng() < 0.5;
+            const openW = nextSafeW;
+            const blockedW = openW >= 0 ? openW - 2.3 : openW + 2.3;
+
+            if (leftOpen) {
+              // Left side is open at openW, blocked at blockedW; Right side is blocked at openW
+              createPhaseWall(-3.95, 0.3, zPos, blockedW, 4.05, 2.2, 0.72, 1.45, theme, false);
+              createPhaseWall( 3.95, 0.3, zPos, openW,    4.05, 2.2, 0.72, 1.55, theme, true);
+            } else {
+              createPhaseWall(-3.95, 0.3, zPos, openW,    4.05, 2.2, 0.72, 1.55, theme, false);
+              createPhaseWall( 3.95, 0.3, zPos, blockedW, 4.05, 2.2, 0.72, 1.45, theme, true);
+            }
+          }
+
+          safeW = nextSafeW;
+        }
+
+        state.coreTargetW = Number(safeW.toFixed(2));
+
+        // 3. Multi-Lock 4D Relay Nodes (Sub-Cores) on Layer >= 2
+        const relayCount = layerNum === 1 ? 0 : Math.min(3, 1 + Math.floor((layerNum - 2) / 2));
+        for (let r = 0; r < relayCount; r++) {
+          const rz = -3.0 - ((r + 0.5) / relayCount) * (Math.abs(coreZ) - 6.0);
+          const rx = (rng() < 0.5 ? -1 : 1) * (3.2 + rng() * 2.5);
+          const rw = Number(((rng() * 5.8) - 2.9).toFixed(2));
+
+          const relayMat = new FW.Material4D({
+            baseColor: [0.68, 0.32, 0.98],
+            coolColor: [0.35, 0.45, 1.0],
+            warmColor: [0.95, 0.35, 0.85],
+            rimColor: [0.92, 0.75, 1.0],
+            rimIntensity: 2.0,
+            wRange: 1.6,
+            opacity: 0.95,
+            ghostRange: 4.5,
+            ghostOpacity: 0.28,
+            emissiveIntensity: 0.5,
+            hyperTexture: state.activeTex
+          });
+          const relayEnt = new FW.Entity4D(polyRelayNode, relayMat);
+          relayEnt.position.set(rx, 0.35, rz, rw);
+          relayEnt.tag = 'relay';
+          scene.addObject(relayEnt);
+
+          state.relayNodes.push({
+            entity: relayEnt,
+            active: true,
+            targetW: rw
+          });
+        }
+
+        // 4. W-Unstable Distortion Zones on Layer >= 3
+        const unstableCount = layerNum < 3 ? 0 : Math.min(2, 1 + Math.floor((layerNum - 3) / 3));
+        for (let u = 0; u < unstableCount; u++) {
+          // Place unstable band away from W=0 (spawn) and away from state.coreTargetW
+          let uzW = (u === 0 ? -2.8 : 2.8);
+          if (Math.abs(uzW - state.coreTargetW) < 1.1) {
+            uzW = state.coreTargetW > 0 ? -2.9 : 2.9;
+          }
+          state.unstableZones.push({
+            wCenter: uzW,
+            wHalf: 0.55
+          });
+        }
+
+        // 5. Dynamic Surveillance Drones (Patrol, Sweep, Hunter AI)
+        const droneCount = Math.min(8, 3 + layerNum);
+        for (let d = 0; d < droneCount; d++) {
+          const dz = -1.5 - ((d + 0.5) / droneCount) * (Math.abs(coreZ) - 3.5);
+          const dx = (rng() - 0.5) * 6.0;
+          const dwBase = (rng() * 5.6) - 2.8;
+
+          // Assign AI behavior type based on layer depth
+          let aiType = 'PATROL';
+          if (layerNum >= 2 && d % 3 === 1) aiType = 'SWEEP';
+          if (layerNum >= 3 && d % 3 === 2) aiType = 'HUNTER';
+
+          const isHunter = aiType === 'HUNTER';
+          const mat = new FW.Material4D({
+            baseColor: isHunter ? [1.0, 0.45, 0.12] : [0.96, 0.2, 0.38],
+            coolColor: [0.35, 0.45, 0.98],
+            warmColor: [1.0, 0.25, 0.35],
+            rimColor: [1.0, 0.65, 0.55],
+            rimPower: 1.8,
+            rimIntensity: 1.7,
+            wRange: 1.8,
+            opacity: 0.96,
+            ambient: 0.35,
+            ghostRange: 4.0,
+            ghostOpacity: 0.22,
+            castWShadow: true
+          });
+
+          const ent = new FW.Entity4D(isHunter ? polyDroneHunter : polyDronePatrol, mat);
+          ent.position.set(dx, 0.3, dz, dwBase);
+          ent.tag = 'drone';
+          scene.addObject(ent);
+
+          state.drones.push({
+            entity: ent,
+            aiType,
+            originX: dx,
+            originZ: dz,
+            patrolX: 3.6 + rng() * 2.4,
+            patrolZ: rng() * 1.4,
+            patrolSpeed: (0.95 + rng() * 0.55) * (1 + layerNum * 0.06),
+            wBase: dwBase,
+            wAmp: aiType === 'SWEEP' ? 2.2 : (0.8 + rng() * 0.9),
+            wFreq: aiType === 'SWEEP' ? (0.9 + layerNum * 0.08) : (0.55 + rng() * 0.3),
+            phaseOffset: rng() * Math.PI * 2,
+            scanRadius: Math.min(7.2, 5.2 + layerNum * 0.22),
+            scanAngle: 0.66,
+            heading: 0,
+            detecting: false
+          });
+        }
+
+        // 6. Extraction Portal at Spawn (0, 0, 8.6, 0.0)
+        const portalMat = new FW.Material4D({
           baseColor: [0.15, 0.95, 0.72],
           coolColor: [0.1, 0.75, 0.95],
           warmColor: [0.45, 1.0, 0.65],
           rimColor: [0.75, 1.0, 0.92],
-          rimIntensity: 1.8,
+          rimIntensity: 1.85,
           wRange: 2.0,
-          opacity: 0.88,
-          ghostRange: 4.2,
+          opacity: 0.9,
+          ghostRange: 4.5,
           ghostOpacity: 0.25,
-          emissiveIntensity: 0.35
+          emissiveIntensity: 0.38
         });
         state.portalEnt = new FW.Entity4D(polyPortal, portalMat);
-        state.portalEnt.position.set(0, 0.0, 8.4, 0.0);
+        state.portalEnt.position.set(0, 0.0, 8.6, 0.0);
         state.portalEnt.tag = 'portal';
         scene.addObject(state.portalEnt);
 
-        var coreOuterMat = new FW.Material4D({
-          baseColor: [1.0, 0.78, 0.22],
-          coolColor: [0.25, 0.75, 1.0],
-          warmColor: [1.0, 0.35, 0.55],
+        // 7. Main 4D Core at (0, 0.45, coreZ, coreTargetW)
+        const corePoly = POLY_MAP[theme.coreShape] || POLY_MAP.tesseract;
+        const coreOuterMat = new FW.Material4D({
+          baseColor: [1.0, 0.8, 0.22],
+          coolColor: theme.coolColor,
+          warmColor: theme.warmColor,
           rimColor: [1.0, 0.95, 0.65],
           rimPower: 1.7,
-          rimIntensity: 1.9,
+          rimIntensity: 1.95,
           wRange: 1.8,
-          opacity: 0.86,
-          ghostRange: 4.5,
-          ghostOpacity: 0.26,
-          emissiveIntensity: 0.4,
-          hyperTexture: texVoronoiCore
+          opacity: 0.88,
+          ghostRange: 4.8,
+          ghostOpacity: 0.28,
+          emissiveIntensity: 0.42,
+          hyperTexture: state.activeTex
         });
-        state.coreOuterEnt = new FW.Entity4D(polyCoreOuter, coreOuterMat);
-        state.coreOuterEnt.position.set(0, 0.45, -26.2, 2.2);
+        state.coreOuterEnt = new FW.Entity4D(corePoly, coreOuterMat);
+        state.coreOuterEnt.position.set(0, 0.45, coreZ, state.coreTargetW);
         state.coreOuterEnt.tag = 'core';
         scene.addObject(state.coreOuterEnt);
 
-        var coreInnerMat = new FW.Material4D({
+        const coreInnerMat = new FW.Material4D({
           baseColor: [1.0, 0.35, 0.75],
           coolColor: [0.35, 0.85, 1.0],
           warmColor: [1.0, 0.85, 0.35],
@@ -674,77 +1367,131 @@
           rimIntensity: 2.2,
           wRange: 1.5,
           opacity: 0.98,
-          ghostRange: 4.5,
-          ghostOpacity: 0.3,
+          ghostRange: 4.8,
+          ghostOpacity: 0.32,
           emissiveIntensity: 0.65,
-          hyperTexture: texVoronoiCore
+          hyperTexture: state.activeTex
         });
         state.coreInnerEnt = new FW.Entity4D(polyCoreInner, coreInnerMat);
-        state.coreInnerEnt.position.set(0, 0.45, -26.2, 2.2);
+        state.coreInnerEnt.position.set(0, 0.45, coreZ, state.coreTargetW);
         state.coreInnerEnt.tag = 'core';
         scene.addObject(state.coreInnerEnt);
+
+        // Configure Procedural Audio for this Dimension
+        synth4D.configureDimension(theme, seed);
+
+        // Update HUD Header
+        layerBadge.textContent = 'LAYER ' + String(layerNum).padStart(2, '0') + ' // HYPERSPACE';
+        seedTag.textContent = 'SEED: 0x' + seed.toString(16).toUpperCase().padStart(4, '0');
+        dimensionName.textContent = theme.name;
+        spaceTraitText.textContent = theme.trait;
+        bgmInfo.textContent =
+          'BGM: ' + synth4D.config.scaleName + ' [' + synth4D.config.meter[0] + '/' + synth4D.config.meter[1] + ']';
+
+        updateObjectiveHUD();
+        showLayerBanner(layerNum, theme, relayCount, synth4D.config.meter);
       }
 
-      function trigger4DVoronoiShatter(centerPos) {
-        state.coreDestroyed = true;
-        state.coreOuterEnt.visible = false;
-        state.coreInnerEnt.visible = false;
+      function getActiveRelayCount() {
+        let count = 0;
+        for (let i = 0; i < state.relayNodes.length; i++) {
+          if (state.relayNodes[i].active) count++;
+        }
+        return count;
+      }
 
-        scene.particles.burst(centerPos, 180, 7.5, [1.0, 0.78, 0.35]);
-        scene.particles.burst(centerPos, 120, 5.5, [0.35, 0.92, 1.0]);
-        scene.sonar.pulse(centerPos, 14.0, 32.0, [1.0, 0.82, 0.35]);
-        scene.camera.shake4D(0.42, 0.65);
-        game.audio.playTone4D(centerPos, scene.camera, { freq: 110, duration: 0.75, type: 'sawtooth', volume: 0.7 });
-        game.audio.playTone4D(centerPos, scene.camera, { freq: 520, duration: 0.55, type: 'triangle', volume: 0.55 });
+      function updateObjectiveHUD() {
+        const wStr = (state.coreTargetW >= 0 ? '+' : '') + state.coreTargetW.toFixed(2);
+        if (state.coreDestroyed) {
+          missionText.textContent = '目標: 入口の脱出ポータル (Z = +8.6, W = 0.00) へ帰還せよ！';
+          missionText.style.color = '#6ee7b7';
+        } else {
+          const remRelays = getActiveRelayCount();
+          if (remRelays > 0) {
+            missionText.textContent =
+              'ロック中: 残り ' + remRelays + ' 個のリレーノード(紫)を破砕しシールドを解除せよ';
+            missionText.style.color = '#d8b4fe';
+          } else {
+            missionText.textContent =
+              '目標: 最深部の4Dコア (W = ' + wStr + ') をボロノイ破砕せよ！';
+            missionText.style.color = '#fef08a';
+          }
+        }
+      }
 
-        var shardCount = 34;
-        for (var i = 0; i < shardCount; i++) {
-          var u = (i + 0.5) / shardCount;
-          var theta = i * 2.3999632;
-          var phi = Math.acos(1 - 2 * u);
-          var psi = (i * 1.6180339) * Math.PI * 2;
+      // =========================================================================
+      // 6. 4D VORONOI SHATTER EFFECT (FOR RELAY NODES & MAIN 4D CORE)
+      // =========================================================================
+      function trigger4DVoronoiShatter(centerPos, isMainCore) {
+        const shardCount = isMainCore ? 36 : 18;
+        const burstColorA = isMainCore ? [1.0, 0.78, 0.35] : [0.75, 0.35, 1.0];
+        const burstColorB = isMainCore ? state.theme.ghostColor : [0.35, 0.92, 1.0];
 
-          var dx = Math.sin(phi) * Math.cos(theta) * Math.cos(psi);
-          var dy = Math.sin(phi) * Math.sin(theta) * Math.cos(psi);
-          var dz = Math.cos(phi) * Math.cos(psi);
-          var dw = Math.sin(psi);
+        scene.particles.burst(centerPos, isMainCore ? 190 : 95, isMainCore ? 7.8 : 5.2, burstColorA);
+        scene.particles.burst(centerPos, isMainCore ? 120 : 60, isMainCore ? 5.6 : 4.0, burstColorB);
+        scene.sonar.pulse(centerPos, isMainCore ? 15.0 : 10.0, 32.0, burstColorA);
+        scene.camera.shake4D(isMainCore ? 0.45 : 0.25, isMainCore ? 0.65 : 0.4);
 
-          var cellF1 = FW.HyperTexture4D.voronoi4D(
-            centerPos.x + dx * 1.4,
-            centerPos.y + dy * 1.4,
-            centerPos.z + dz * 1.4,
-            centerPos.w + dw * 1.4,
-            77.7
+        game.audio.playTone4D(centerPos, scene.camera, {
+          freq: isMainCore ? 105 : 165,
+          duration: isMainCore ? 0.8 : 0.45,
+          type: 'sawtooth',
+          volume: 0.7
+        });
+        game.audio.playTone4D(centerPos, scene.camera, {
+          freq: isMainCore ? 540 : 720,
+          duration: 0.5,
+          type: 'triangle',
+          volume: 0.55
+        });
+
+        for (let i = 0; i < shardCount; i++) {
+          const u = (i + 0.5) / shardCount;
+          const theta = i * 2.3999632;
+          const phi = Math.acos(1 - 2 * u);
+          const psi = (i * 1.6180339) * Math.PI * 2;
+
+          const dx = Math.sin(phi) * Math.cos(theta) * Math.cos(psi);
+          const dy = Math.sin(phi) * Math.sin(theta) * Math.cos(psi);
+          const dz = Math.cos(phi) * Math.cos(psi);
+          const dw = Math.sin(psi);
+
+          const cellF1 = FW.HyperTexture4D.voronoi4D(
+            centerPos.x + dx * 1.5,
+            centerPos.y + dy * 1.5,
+            centerPos.z + dz * 1.5,
+            centerPos.w + dw * 1.5,
+            (state.seed % 200) + 11.3
           );
-          var shardScale = 0.45 + cellF1 * 0.85;
+          const shardScale = (isMainCore ? 0.45 : 0.32) + cellF1 * 0.8;
 
-          var shardMat = new FW.Material4D({
-            baseColor: i % 2 === 0 ? [1.0, 0.72, 0.25] : [0.35, 0.88, 1.0],
-            coolColor: [0.15, 0.65, 1.0],
-            warmColor: [1.0, 0.28, 0.58],
-            rimColor: [1.0, 0.98, 0.85],
+          const shardMat = new FW.Material4D({
+            baseColor: i % 2 === 0 ? burstColorA : burstColorB,
+            coolColor: state.theme.coolColor,
+            warmColor: state.theme.warmColor,
+            rimColor: [1.0, 0.98, 0.88],
             rimIntensity: 2.0,
             wRange: 2.2,
             opacity: 0.96,
             ghostRange: 3.5,
             ghostOpacity: 0.28,
             emissiveIntensity: 0.55,
-            hyperTexture: texVoronoiCore
+            hyperTexture: state.activeTex
           });
 
-          var poly = (i % 3 === 0) ? polyShardB : polyShardA;
-          var shard = new FW.Entity4D(poly, shardMat);
+          const poly = (i % 3 === 0) ? polyShardB : polyShardA;
+          const shard = new FW.Entity4D(poly, shardMat);
           shard.position.set(
-            centerPos.x + dx * 0.45,
-            centerPos.y + dy * 0.45,
-            centerPos.z + dz * 0.45,
-            centerPos.w + dw * 0.45
+            centerPos.x + dx * 0.4,
+            centerPos.y + dy * 0.4,
+            centerPos.z + dz * 0.4,
+            centerPos.w + dw * 0.4
           );
           shard.scale.set(shardScale, shardScale, shardScale, shardScale);
 
-          var speed = 3.2 + cellF1 * 5.8;
-          var vel4 = new FW.Vector4(dx * speed, Math.abs(dy) * speed + 2.4, dz * speed, dw * (speed * 0.65));
-          var rotVel = new FW.Euler4D(
+          const speed = (isMainCore ? 3.4 : 2.6) + cellF1 * 5.6;
+          const vel4 = new FW.Vector4(dx * speed, Math.abs(dy) * speed + 2.3, dz * speed, dw * speed * 0.65);
+          const rotVel = new FW.Euler4D(
             (Math.random() - 0.5) * 7,
             (Math.random() - 0.5) * 7,
             (Math.random() - 0.5) * 7,
@@ -757,143 +1504,184 @@
           state.voronoiShards.push({
             entity: shard,
             vel: vel4,
-            rotVel: rotVel,
-            life: 4.5 + Math.random() * 1.5
+            rotVel,
+            life: 4.2 + Math.random() * 1.4
           });
         }
-
-        missionText.textContent = '目標: 入口の脱出ポータル (Z = +8.4, W = 0.0) へ帰還せよ！';
-        missionText.style.color = '#6ee7b7';
       }
 
-      function startGame() {
+      // =========================================================================
+      // 7. GAME FLOW & LAYER TRANSITION
+      // =========================================================================
+      function startNewRun() {
         state.phase = 'playing';
+        state.layer = 1;
+        state.seed = (Math.floor(Math.random() * 0xEFFF) + 0x1000) >>> 0;
+        state.totalElapsed = 0;
+        overlayScreen.style.display = 'none';
+        game.audio.unlock();
+        enterLayer(state.layer, state.seed);
+      }
+
+      function enterLayer(layerNum, seed) {
         state.coreDestroyed = false;
         state.alertLevel = 0;
-        state.elapsed = 0;
+        state.shiftEnergy = 100;
+        state.layerElapsed = 0;
         state.sonarCooldown = 0;
         state.yaw = 0;
         state.pitch = -0.05;
-        state.playerPos.set(0, 0.2, 8.0, 0.0);
+        state.playerPos.set(0, 0.2, 8.2, 0.0);
         state.playerVel.set(0, 0, 0, 0);
 
-        missionText.textContent = '目標: 最深部の「4Dコア」を破壊せよ';
-        missionText.style.color = '#f8fafc';
-        overlayScreen.style.display = 'none';
-
-        buildLevel();
-        game.audio.unlock();
-        scene.sonar.pulse(state.playerPos, 9.0, 18.0, [0.25, 0.9, 1.0]);
+        generateLayer(layerNum, seed);
+        scene.sonar.pulse(state.playerPos, 10.0, 20.0, state.theme.ghostColor);
       }
 
-      function endGame(isClear) {
-        state.phase = isClear ? 'clear' : 'gameover';
+      function advanceToNextLayer() {
+        state.layer += 1;
+        state.seed = ((state.seed * 1664525 + 1013904223) >>> 0) & 0xFFFF;
+        game.audio.playTone4D(state.playerPos, scene.camera, {
+          freq: 440,
+          duration: 0.45,
+          type: 'sine',
+          volume: 0.5
+        });
+        game.audio.playTone4D(state.playerPos, scene.camera, {
+          freq: 660,
+          duration: 0.6,
+          type: 'triangle',
+          volume: 0.5
+        });
+        enterLayer(state.layer, state.seed);
+      }
+
+      function triggerGameOver(reasonText) {
+        state.phase = 'gameover';
         actionPrompt.style.display = 'none';
         overlayScreen.style.display = 'flex';
-
-        if (isClear) {
-          modalTitle.textContent = 'MISSION ACCOMPLISHED // 脱出成功';
-          modalDesc.innerHTML =
-            '<b>4Dコアのボロノイ破砕および超空間からの離脱に成功しました！</b><br/><br/>' +
-            '・クリアタイム: <b>' + state.elapsed.toFixed(1) + ' 秒</b><br/>' +
-            '・最大警戒度: <b>' + Math.round(state.alertLevel) + '%</b><br/><br/>' +
-            '第4空間軸 $W$ の位相シフトを駆使し、3D空間の障壁と監視網を完全に突破しました。';
-          startBtn.textContent = '再潜入 // PLAY AGAIN';
-        } else {
-          modalTitle.textContent = 'PHASE LOCKED // 検知・捕捉';
-          modalDesc.innerHTML =
-            '<b>監視ドローンの4Dスキャナーに位相をロックされました！</b><br/><br/>' +
-            'ヒント：赤いスキャンコーンに近づく際は、<b>Q / E キー</b>で $W$ 座標をシフトし、右側の <b>W-AXIS PHASE ゲージ</b> でドローンの赤い帯から離れてください（$|\\Delta W| \\ge 0.85$ で完全ステルス）。';
-          startBtn.textContent = 'リトライ // RETRY SHIFT';
-        }
+        modalTitle.textContent = 'PHASE COLLAPSE // 次元潜入失敗';
+        modalDesc.innerHTML =
+          '<b>' + reasonText + '</b><br/><br/>' +
+          '・到達次元階層: <b>LAYER ' + String(state.layer).padStart(2, '0') + ' (' + state.theme.name + ')</b><br/>' +
+          '・総潜入時間: <b>' + state.totalElapsed.toFixed(1) + ' 秒</b><br/><br/>' +
+          '右側の <b>W-AXIS PHASE ゲージ</b> でドローンの赤い帯やオレンジ色のW不安定帯から位相をずらし、高次元ステルスを維持してください。';
+        startBtn.textContent = '再潜入 // REBOOT LAYER 01';
       }
 
-      startBtn.addEventListener('click', startGame);
+      startBtn.addEventListener('click', startNewRun);
 
-      window.addEventListener('keydown', function (e) {
+      // =========================================================================
+      // 8. PLAYER INTERACTION & 4D COLLISION
+      // =========================================================================
+      window.addEventListener('keydown', (e) => {
         if (state.phase !== 'playing') return;
         if (e.code === 'Space') {
           e.preventDefault();
           if (state.sonarCooldown <= 0) {
-            state.sonarCooldown = 1.6;
-            scene.sonar.pulse(state.playerPos, 11.0, 22.0, [0.22, 0.92, 1.0]);
-            game.audio.playTone4D(state.playerPos, scene.camera, { freq: 680, duration: 0.35, type: 'sine', volume: 0.35 });
+            state.sonarCooldown = 1.5;
+            scene.sonar.pulse(state.playerPos, 12.0, 24.0, state.theme.ghostColor);
+            game.audio.playTone4D(state.playerPos, scene.camera, {
+              freq: 680,
+              duration: 0.35,
+              type: 'sine',
+              volume: 0.35
+            });
           }
         } else if (e.code === 'KeyF' || e.code === 'Enter') {
-          tryInteractCore();
+          tryInteractTarget();
         }
       });
 
-      canvas.addEventListener('click', function () {
-        if (state.phase === 'playing') {
-          tryInteractCore();
-        }
+      canvas.addEventListener('click', () => {
+        if (state.phase === 'playing') tryInteractTarget();
       });
 
-      function tryInteractCore() {
-        if (state.coreDestroyed) return;
-        var corePos = state.coreOuterEnt.position;
-        var d3 = Math.hypot(
-          state.playerPos.x - corePos.x,
-          state.playerPos.z - corePos.z
-        );
-        var dw = Math.abs(state.playerPos.w - corePos.w);
-        if (d3 < 3.6 && dw < 1.1) {
-          trigger4DVoronoiShatter(corePos);
+      function tryInteractTarget() {
+        // 1. Check Relay Nodes first
+        for (let i = 0; i < state.relayNodes.length; i++) {
+          const rn = state.relayNodes[i];
+          if (!rn.active) continue;
+          const pos = rn.entity.position;
+          const d3 = Math.hypot(state.playerPos.x - pos.x, state.playerPos.z - pos.z);
+          const dw = Math.abs(state.playerPos.w - pos.w);
+          if (d3 < 3.4 && dw < 1.05) {
+            rn.active = false;
+            rn.entity.visible = false;
+            trigger4DVoronoiShatter(pos, false);
+            updateObjectiveHUD();
+            return;
+          }
+        }
+
+        // 2. Check Main 4D Core (only if all relay nodes are destroyed)
+        if (!state.coreDestroyed && getActiveRelayCount() === 0) {
+          const corePos = state.coreOuterEnt.position;
+          const d3 = Math.hypot(state.playerPos.x - corePos.x, state.playerPos.z - corePos.z);
+          const dw = Math.abs(state.playerPos.w - corePos.w);
+          if (d3 < 3.8 && dw < 1.1) {
+            state.coreDestroyed = true;
+            state.coreOuterEnt.visible = false;
+            state.coreInnerEnt.visible = false;
+            trigger4DVoronoiShatter(corePos, true);
+            updateObjectiveHUD();
+          }
         }
       }
 
       function resolveWallCollisions(pos) {
-        var r = 0.45;
-        for (var i = 0; i < state.walls.length; i++) {
-          var wall = state.walls[i];
-          var ud = wall.userData;
-          var dw = Math.abs(pos.w - wall.position.w);
-          if (dw >= ud.wHalf + r * 0.4) continue;
+        const r = 0.45;
+        for (let i = 0; i < state.walls.length; i++) {
+          const wall = state.walls[i];
+          const ud = wall.userData;
+          const dw = Math.abs(pos.w - wall.position.w);
+          if (dw >= ud.wHalf + r * 0.35) continue;
 
-          var dx = pos.x - wall.position.x;
-          var dz = pos.z - wall.position.z;
-          var ox = (ud.hx + r) - Math.abs(dx);
-          var oz = (ud.hz + r) - Math.abs(dz);
+          const dx = pos.x - wall.position.x;
+          const dz = pos.z - wall.position.z;
+          const ox = (ud.hx + r) - Math.abs(dx);
+          const oz = (ud.hz + r) - Math.abs(dz);
           if (ox > 0 && oz > 0) {
-            if (ox < oz) {
-              pos.x += dx >= 0 ? ox : -ox;
-            } else {
-              pos.z += dz >= 0 ? oz : -oz;
-            }
+            if (ox < oz) pos.x += dx >= 0 ? ox : -ox;
+            else pos.z += dz >= 0 ? oz : -oz;
           }
         }
       }
 
+      // =========================================================================
+      // 9. W-AXIS PHASE GAUGE RENDERER (2D HUD)
+      // =========================================================================
       function renderWAxisGauge() {
-        var w = wAxisCanvas.width;
-        var h = wAxisCanvas.height;
-        var ctx = wAxisCtx;
+        const w = wAxisCanvas.width;
+        const h = wAxisCanvas.height;
+        const ctx = wAxisCtx;
         ctx.clearRect(0, 0, w, h);
 
-        var padTop = 18;
-        var padBot = 18;
-        var trackH = h - padTop - padBot;
-        var cx = w * 0.5;
+        const padTop = 18;
+        const padBot = 18;
+        const trackH = h - padTop - padBot;
+        const cx = w * 0.5;
 
         function wToY(val) {
-          var t = (val - W_MIN) / (W_MAX - W_MIN);
+          const t = (val - W_MIN) / (W_MAX - W_MIN);
           return padTop + (1.0 - t) * trackH;
         }
 
+        // Grid ticks
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
         ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
         ctx.font = '10px monospace';
         ctx.textAlign = 'right';
-        for (var wv = -4; wv <= 4; wv += 1) {
-          var ty = wToY(wv);
+        for (let wv = -4; wv <= 4; wv += 1) {
+          const ty = wToY(wv);
           ctx.beginPath();
           ctx.moveTo(26, ty);
-          ctx.lineTo(w - 14, ty);
+          ctx.lineTo(w - 12, ty);
           ctx.stroke();
           ctx.fillText((wv > 0 ? '+' : '') + wv, 22, ty + 3);
         }
 
+        // Central W Spine
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -901,54 +1689,88 @@
         ctx.lineTo(cx, h - padBot);
         ctx.stroke();
 
-        if (!state.coreDestroyed) {
-          var coreY = wToY(2.2);
-          ctx.fillStyle = 'rgba(250, 204, 21, 0.24)';
-          ctx.fillRect(32, coreY - 12, w - 48, 24);
-          ctx.strokeStyle = '#facc15';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(32, coreY - 12, w - 48, 24);
-          ctx.fillStyle = '#fef08a';
+        // W-Unstable Distortion Bands (Orange)
+        for (let u = 0; u < state.unstableZones.length; u++) {
+          const uz = state.unstableZones[u];
+          const uy = wToY(uz.wCenter);
+          const halfPx = (uz.wHalf / (W_MAX - W_MIN)) * trackH;
+          ctx.fillStyle = 'rgba(251, 146, 60, 0.28)';
+          ctx.fillRect(28, uy - halfPx, w - 42, halfPx * 2);
+          ctx.strokeStyle = '#fb923c';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(28, uy - halfPx, w - 42, halfPx * 2);
+          ctx.fillStyle = '#fdba74';
           ctx.textAlign = 'left';
-          ctx.fillText('CORE +2.2', 36, coreY + 3);
-        } else {
-          var portY = wToY(0.0);
-          ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
-          ctx.fillRect(32, portY - 12, w - 48, 24);
-          ctx.strokeStyle = '#10b981';
-          ctx.strokeRect(32, portY - 12, w - 48, 24);
-          ctx.fillStyle = '#6ee7b7';
-          ctx.textAlign = 'left';
-          ctx.fillText('EXIT 0.0', 36, portY + 3);
+          ctx.fillText('UNSTABLE', 31, uy + 3);
         }
 
-        for (var i = 0; i < state.drones.length; i++) {
-          var d = state.drones[i];
-          var dwVal = d.entity.position.w;
-          var dy = wToY(dwVal);
-          var halfBandPx = (STEALTH_SAFE_DW / (W_MAX - W_MIN)) * trackH;
+        // Active Relay Nodes (Purple)
+        for (let r = 0; r < state.relayNodes.length; r++) {
+          const rn = state.relayNodes[r];
+          if (!rn.active) continue;
+          const ry = wToY(rn.targetW);
+          ctx.fillStyle = 'rgba(168, 85, 247, 0.28)';
+          ctx.fillRect(32, ry - 9, w - 46, 18);
+          ctx.strokeStyle = '#c084fc';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(32, ry - 9, w - 46, 18);
+          ctx.fillStyle = '#e9d5ff';
+          ctx.textAlign = 'left';
+          ctx.fillText('KEY' + (r + 1) + ' ' + rn.targetW.toFixed(1), 35, ry + 3);
+        }
 
-          ctx.fillStyle = d.detecting ? 'rgba(244, 63, 94, 0.45)' : 'rgba(244, 63, 94, 0.2)';
-          ctx.fillRect(38, dy - halfBandPx, w - 58, halfBandPx * 2);
+        // Main 4D Core or Extraction Portal
+        if (!state.coreDestroyed) {
+          const coreY = wToY(state.coreTargetW);
+          const locked = getActiveRelayCount() > 0;
+          ctx.fillStyle = locked ? 'rgba(148, 163, 184, 0.18)' : 'rgba(250, 204, 21, 0.25)';
+          ctx.fillRect(30, coreY - 11, w - 44, 22);
+          ctx.strokeStyle = locked ? '#94a3b8' : '#facc15';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(30, coreY - 11, w - 44, 22);
+          ctx.fillStyle = locked ? '#cbd5e1' : '#fef08a';
+          ctx.textAlign = 'left';
+          ctx.fillText((locked ? 'LOCK ' : 'CORE ') + state.coreTargetW.toFixed(1), 34, coreY + 3);
+        } else {
+          const portY = wToY(0.0);
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.26)';
+          ctx.fillRect(30, portY - 11, w - 44, 22);
+          ctx.strokeStyle = '#10b981';
+          ctx.strokeRect(30, portY - 11, w - 44, 22);
+          ctx.fillStyle = '#6ee7b7';
+          ctx.textAlign = 'left';
+          ctx.fillText('EXIT 0.0', 34, portY + 3);
+        }
 
-          ctx.strokeStyle = '#f43f5e';
+        // Drone Scanner W-Phase Danger Zones
+        for (let i = 0; i < state.drones.length; i++) {
+          const d = state.drones[i];
+          const dwVal = d.entity.position.w;
+          const dy = wToY(dwVal);
+          const halfBandPx = (STEALTH_SAFE_DW / (W_MAX - W_MIN)) * trackH;
+
+          ctx.fillStyle = d.detecting ? 'rgba(244, 63, 94, 0.45)' : 'rgba(244, 63, 94, 0.18)';
+          ctx.fillRect(38, dy - halfBandPx, w - 54, halfBandPx * 2);
+
+          ctx.strokeStyle = d.aiType === 'HUNTER' ? '#fb923c' : '#f43f5e';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(38, dy);
-          ctx.lineTo(w - 20, dy);
+          ctx.lineTo(w - 16, dy);
           ctx.stroke();
 
           ctx.fillStyle = '#fda4af';
           ctx.textAlign = 'right';
-          ctx.fillText('D' + (i + 1) + ' ' + dwVal.toFixed(1), w - 22, dy - 3);
+          ctx.fillText((d.aiType === 'HUNTER' ? 'H' : 'D') + (i + 1) + ' ' + dwVal.toFixed(1), w - 18, dy - 3);
         }
 
-        var py = wToY(state.playerPos.w);
+        // Player Current W-Hyperplane Indicator
+        const py = wToY(state.playerPos.w);
         ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo(26, py);
-        ctx.lineTo(w - 12, py);
+        ctx.lineTo(w - 10, py);
         ctx.stroke();
 
         ctx.fillStyle = '#38bdf8';
@@ -957,7 +1779,10 @@
         ctx.fill();
       }
 
-      scene.on('update', function (dt) {
+      // =========================================================================
+      // 10. MAIN SCENE UPDATE & RENDER LOOP
+      // =========================================================================
+      scene.on('update', (dt) => {
         if (state.phase !== 'playing') {
           if (state.coreOuterEnt && state.coreOuterEnt.visible) {
             state.coreOuterEnt.rotation.xw += dt * 0.6;
@@ -966,31 +1791,43 @@
           return;
         }
 
-        state.elapsed += dt;
+        state.totalElapsed += dt;
+        state.layerElapsed += dt;
         if (state.sonarCooldown > 0) state.sonarCooldown -= dt;
-        texVoronoiCore.update(dt);
+        if (state.activeTex) state.activeTex.update(dt);
 
-        var deltas = game.input.consumeDeltas();
+        // 1. Camera Look & 3D + W-Axis Movement
+        const deltas = game.input.consumeDeltas();
         state.yaw += deltas.dx * 0.0045;
         state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch - deltas.dy * 0.0045));
 
-        var forwardInput = (game.input.isDown('KeyW') || game.input.isDown('ArrowUp') ? 1 : 0) -
-                           (game.input.isDown('KeyS') || game.input.isDown('ArrowDown') ? 1 : 0);
-        var strafeInput  = (game.input.isDown('KeyD') || game.input.isDown('ArrowRight') ? 1 : 0) -
-                           (game.input.isDown('KeyA') || game.input.isDown('ArrowLeft') ? 1 : 0);
-        var wInput = (game.input.isDown('KeyE') ? 1 : 0) - (game.input.isDown('KeyQ') ? 1 : 0);
+        const forwardInput = (game.input.isDown('KeyW') || game.input.isDown('ArrowUp') ? 1 : 0) -
+                             (game.input.isDown('KeyS') || game.input.isDown('ArrowDown') ? 1 : 0);
+        const strafeInput  = (game.input.isDown('KeyD') || game.input.isDown('ArrowRight') ? 1 : 0) -
+                             (game.input.isDown('KeyA') || game.input.isDown('ArrowLeft') ? 1 : 0);
+        let rawWInput = (game.input.isDown('KeyE') ? 1 : 0) - (game.input.isDown('KeyQ') ? 1 : 0);
 
-        var sinY = Math.sin(state.yaw);
-        var cosY = Math.cos(state.yaw);
-        var fwdX = sinY, fwdZ = -cosY;
-        var rightX = cosY, rightZ = sinY;
+        // Shift Energy consumption on deep layers when actively shifting W
+        const isShifting = Math.abs(rawWInput) > 0 || Math.abs(deltas.dw) > 0.001;
+        if (isShifting && state.shiftEnergy > 2) {
+          const drainRate = 12 + state.layer * 2.2;
+          state.shiftEnergy = Math.max(0, state.shiftEnergy - drainRate * dt);
+        } else {
+          state.shiftEnergy = Math.min(100, state.shiftEnergy + 28 * dt);
+        }
+        const shiftFactor = state.shiftEnergy > 4 ? 1.0 : 0.25;
 
-        var moveSpeed = 5.4;
-        var targetVx = (fwdX * forwardInput + rightX * strafeInput) * moveSpeed;
-        var targetVz = (fwdZ * forwardInput + rightZ * strafeInput) * moveSpeed;
-        var targetVw = wInput * 2.8 + deltas.dw * 14.0;
+        const sinY = Math.sin(state.yaw);
+        const cosY = Math.cos(state.yaw);
+        const fwdX = sinY, fwdZ = -cosY;
+        const rightX = cosY, rightZ = sinY;
 
-        var damp = 1.0 - Math.exp(-12.0 * dt);
+        const moveSpeed = 5.5;
+        const targetVx = (fwdX * forwardInput + rightX * strafeInput) * moveSpeed;
+        const targetVz = (fwdZ * forwardInput + rightZ * strafeInput) * moveSpeed;
+        const targetVw = (rawWInput * 2.9 + deltas.dw * 14.0) * shiftFactor;
+
+        const damp = 1.0 - Math.exp(-12.0 * dt);
         state.playerVel.x += (targetVx - state.playerVel.x) * damp;
         state.playerVel.z += (targetVz - state.playerVel.z) * damp;
         state.playerVel.w += (targetVw - state.playerVel.w) * damp;
@@ -1001,9 +1838,13 @@
 
         resolveWallCollisions(state.playerPos);
 
+        // Modulate Web Audio Synthesizer in real-time by Player W & dW/dt
+        synth4D.modulateByW(state.playerPos.w, state.playerVel.w);
+
+        // Sync First-Person 4D Camera
         scene.camera.position.copy(state.playerPos);
-        var cosP = Math.cos(state.pitch);
-        var sinP = Math.sin(state.pitch);
+        const cosP = Math.cos(state.pitch);
+        const sinP = Math.sin(state.pitch);
         scene.camera.target.set(
           state.playerPos.x + fwdX * cosP * 5.0,
           state.playerPos.y + sinP * 5.0,
@@ -1011,19 +1852,27 @@
           state.playerPos.w
         );
 
-        if (!state.coreDestroyed) {
-          state.coreOuterEnt.rotation.xz += dt * 0.7;
-          state.coreOuterEnt.rotation.xw += dt * 0.95;
-          state.coreOuterEnt.rotation.zw += dt * 0.55;
-
-          state.coreInnerEnt.rotation.xy -= dt * 1.1;
-          state.coreInnerEnt.rotation.yw += dt * 1.25;
+        // 2. Animate Relay Nodes, 4D Core & Extraction Portal
+        for (let r = 0; r < state.relayNodes.length; r++) {
+          const rn = state.relayNodes[r];
+          if (!rn.active) continue;
+          rn.entity.rotation.xy += dt * 1.1;
+          rn.entity.rotation.xw += dt * 1.4;
+          rn.entity.rotation.yw += dt * 0.9;
         }
-        state.portalEnt.rotation.xz += dt * 1.2;
-        state.portalEnt.rotation.xw += dt * 0.8;
+        if (!state.coreDestroyed) {
+          state.coreOuterEnt.rotation.xz += dt * 0.75;
+          state.coreOuterEnt.rotation.xw += dt * 0.95;
+          state.coreOuterEnt.rotation.zw += dt * 0.6;
+          state.coreInnerEnt.rotation.xy -= dt * 1.15;
+          state.coreInnerEnt.rotation.yw += dt * 1.3;
+        }
+        state.portalEnt.rotation.xz += dt * 1.25;
+        state.portalEnt.rotation.xw += dt * 0.85;
 
-        for (var si = state.voronoiShards.length - 1; si >= 0; si--) {
-          var sh = state.voronoiShards[si];
+        // 3. Update 4D Voronoi Shards
+        for (let si = state.voronoiShards.length - 1; si >= 0; si--) {
+          const sh = state.voronoiShards[si];
           sh.life -= dt;
           if (sh.life <= 0) {
             scene.removeObject(sh.entity);
@@ -1043,65 +1892,78 @@
           sh.entity.rotation.yw += sh.rotVel.yw * dt;
         }
 
-        var anyDetecting = false;
-        var minDroneDW = Infinity;
-        var lineBuf = state.scanBeamBuffer;
-        var lineVerts = 0;
-
-        for (var di = 0; di < state.drones.length; di++) {
-          var d = state.drones[di];
-          var ent = d.entity;
-
-          var prevX = ent.position.x;
-          var prevZ = ent.position.z;
-          ent.position.x = d.originX + Math.sin(state.elapsed * d.patrolSpeed + d.phaseOffset) * d.patrolX;
-          ent.position.z = d.originZ + Math.cos(state.elapsed * d.patrolSpeed * 0.8 + d.phaseOffset) * d.patrolZ;
-          ent.position.w = d.wBase + Math.sin(state.elapsed * d.wFreq + d.phaseOffset) * d.wAmp;
-
-          var vx = ent.position.x - prevX;
-          var vz = ent.position.z - prevZ;
-          if (vx * vx + vz * vz > 1e-6) {
-            d.heading = Math.atan2(vx, vz);
-          } else {
-            d.heading += dt * 0.9;
+        // 4. Check W-Unstable Distortion Zones
+        let inUnstableW = false;
+        for (let u = 0; u < state.unstableZones.length; u++) {
+          const uz = state.unstableZones[u];
+          if (Math.abs(state.playerPos.w - uz.wCenter) < uz.wHalf) {
+            inUnstableW = true;
+            break;
           }
+        }
+
+        // 5. Update Surveillance Drones & W-Phase Stealth Detection
+        let anyDetecting = false;
+        let minDroneDW = Infinity;
+        const lineBuf = state.scanBeamBuffer;
+        let lineVerts = 0;
+
+        for (let di = 0; di < state.drones.length; di++) {
+          const d = state.drones[di];
+          const ent = d.entity;
+
+          const prevX = ent.position.x;
+          const prevZ = ent.position.z;
+          ent.position.x = d.originX + Math.sin(state.layerElapsed * d.patrolSpeed + d.phaseOffset) * d.patrolX;
+          ent.position.z = d.originZ + Math.cos(state.layerElapsed * d.patrolSpeed * 0.8 + d.phaseOffset) * d.patrolZ;
+
+          if (d.aiType === 'HUNTER') {
+            // Hunter drone slowly tracks player's W coordinate when nearby in 3D
+            const distZ = Math.abs(state.playerPos.z - ent.position.z);
+            const targetW = distZ < 11.0 ? state.playerPos.w : d.wBase;
+            ent.position.w += (targetW - ent.position.w) * Math.min(1.0, dt * 0.85);
+          } else {
+            ent.position.w = d.wBase + Math.sin(state.layerElapsed * d.wFreq + d.phaseOffset) * d.wAmp;
+          }
+
+          const vx = ent.position.x - prevX;
+          const vz = ent.position.z - prevZ;
+          if (vx * vx + vz * vz > 1e-6) d.heading = Math.atan2(vx, vz);
+          else d.heading += dt * 0.9;
 
           ent.rotation.xz = d.heading;
-          ent.rotation.xw += dt * 1.4;
-          ent.rotation.yw += dt * 1.1;
+          ent.rotation.xw += dt * 1.45;
+          ent.rotation.yw += dt * 1.15;
 
-          var toPX = state.playerPos.x - ent.position.x;
-          var toPZ = state.playerPos.z - ent.position.z;
-          var dist3D = Math.hypot(toPX, toPZ);
-          var deltaW = Math.abs(state.playerPos.w - ent.position.w);
+          const toPX = state.playerPos.x - ent.position.x;
+          const toPZ = state.playerPos.z - ent.position.z;
+          const dist3D = Math.hypot(toPX, toPZ);
+          const deltaW = Math.abs(state.playerPos.w - ent.position.w);
 
-          if (dist3D < 12.0 && deltaW < minDroneDW) {
-            minDroneDW = deltaW;
-          }
+          if (dist3D < 13.0 && deltaW < minDroneDW) minDroneDW = deltaW;
 
-          var dirX = Math.sin(d.heading);
-          var dirZ = Math.cos(d.heading);
-          var dotCone = dist3D > 0.01 ? (toPX * dirX + toPZ * dirZ) / dist3D : 1.0;
-          var in3DCone = (dist3D <= d.scanRadius) && (dotCone >= Math.cos(d.scanAngle));
-          var inSameWPhase = (deltaW < STEALTH_SAFE_DW);
+          const dirX = Math.sin(d.heading);
+          const dirZ = Math.cos(d.heading);
+          const dotCone = dist3D > 0.01 ? (toPX * dirX + toPZ * dirZ) / dist3D : 1.0;
+          const in3DCone = (dist3D <= d.scanRadius) && (dotCone >= Math.cos(d.scanAngle));
+          const inSameWPhase = (deltaW < STEALTH_SAFE_DW);
 
           d.detecting = in3DCone && inSameWPhase;
-          if (d.detecting) {
-            anyDetecting = true;
-          }
+          if (d.detecting) anyDetecting = true;
 
-          var phaseAlpha = Math.max(0.06, (1.0 - Math.min(1.0, deltaW / 2.2)) * (d.detecting ? 0.95 : 0.45));
-          var rCol = d.detecting ? 1.0 : 0.95;
-          var gCol = d.detecting ? 0.15 : 0.35;
-          var bCol = d.detecting ? 0.25 : 0.55;
+          // Scanner Cone Rays
+          const phaseAlpha = Math.max(0.06, (1.0 - Math.min(1.0, deltaW / 2.3)) * (d.detecting ? 0.95 : 0.45));
+          const rCol = d.detecting ? 1.0 : (d.aiType === 'HUNTER' ? 1.0 : 0.95);
+          const gCol = d.detecting ? 0.14 : (d.aiType === 'HUNTER' ? 0.52 : 0.35);
+          const bCol = d.detecting ? 0.24 : 0.52;
 
-          var rays = 7;
-          for (var ri = 0; ri < rays; ri++) {
-            if (lineVerts + 2 > 256) break;
-            var a = d.heading - d.scanAngle + (ri / (rays - 1)) * (d.scanAngle * 2);
-            var ex = ent.position.x + Math.sin(a) * d.scanRadius;
-            var ez = ent.position.z + Math.cos(a) * d.scanRadius;
-            var b = lineVerts * 7;
+          const rays = 7;
+          for (let ri = 0; ri < rays; ri++) {
+            if (lineVerts + 2 > 512) break;
+            const a = d.heading - d.scanAngle + (ri / (rays - 1)) * (d.scanAngle * 2);
+            const ex = ent.position.x + Math.sin(a) * d.scanRadius;
+            const ez = ent.position.z + Math.cos(a) * d.scanRadius;
+            const b = lineVerts * 7;
             lineBuf[b] = ent.position.x; lineBuf[b + 1] = ent.position.y; lineBuf[b + 2] = ent.position.z;
             lineBuf[b + 3] = rCol; lineBuf[b + 4] = gCol; lineBuf[b + 5] = bCol; lineBuf[b + 6] = phaseAlpha;
             lineBuf[b + 7] = ex; lineBuf[b + 8] = -0.8; lineBuf[b + 9] = ez;
@@ -1111,50 +1973,92 @@
         }
         state.scanBeamVerts = lineVerts;
 
-        if (anyDetecting) {
-          state.alertLevel = Math.min(100, state.alertLevel + dt * 52.0);
-          if (Math.floor(state.elapsed * 8) !== Math.floor((state.elapsed - dt) * 8)) {
-            game.audio.playTone4D(state.playerPos, scene.camera, { freq: 880, duration: 0.08, type: 'square', volume: 0.25 });
+        // 6. Alert / Spatial Distortion Gauge Update
+        if (anyDetecting || inUnstableW) {
+          const riseRate = (anyDetecting ? 50.0 + state.layer * 2.5 : 0) + (inUnstableW ? 32.0 : 0);
+          state.alertLevel = Math.min(100, state.alertLevel + dt * riseRate);
+          if (Math.floor(state.layerElapsed * 8) !== Math.floor((state.layerElapsed - dt) * 8)) {
+            game.audio.playTone4D(state.playerPos, scene.camera, {
+              freq: inUnstableW ? 320 : 880,
+              duration: 0.08,
+              type: 'square',
+              volume: 0.22
+            });
           }
           if (state.alertLevel >= 100) {
-            endGame(false);
+            triggerGameOver(
+              inUnstableW
+                ? 'W不安定ゾーンの空間歪みにより4D位相が崩壊しました！'
+                : '監視ドローンの4Dスキャナーに位相をロックされました！'
+            );
             return;
           }
         } else {
           state.alertLevel = Math.max(0, state.alertLevel - dt * 18.0);
         }
 
-        if (!state.coreDestroyed) {
-          var corePos = state.coreOuterEnt.position;
-          var distCore = Math.hypot(state.playerPos.x - corePos.x, state.playerPos.z - corePos.z);
-          var dwCore = Math.abs(state.playerPos.w - corePos.w);
-          if (distCore < 3.6 && dwCore < 1.1) {
-            actionPrompt.style.display = 'block';
-            actionPrompt.textContent = '[F] または クリック で 4Dコアをボロノイ破砕！';
-          } else if (distCore < 4.5 && dwCore >= 1.1) {
-            actionPrompt.style.display = 'block';
-            actionPrompt.textContent = '位相不一致: Q/E キーで W = +2.20 に合わせてコアへ干渉せよ';
-          } else {
-            actionPrompt.style.display = 'none';
-          }
-        } else {
-          actionPrompt.style.display = 'none';
-          var pPos = state.portalEnt.position;
-          var distExit = Math.hypot(state.playerPos.x - pPos.x, state.playerPos.z - pPos.z);
-          var dwExit = Math.abs(state.playerPos.w - pPos.w);
-          if (distExit < 1.8 && dwExit < 0.95) {
-            endGame(true);
-            return;
+        // 7. Context Action Prompts & Extraction Portal Transition
+        let promptMsg = '';
+        for (let r = 0; r < state.relayNodes.length; r++) {
+          const rn = state.relayNodes[r];
+          if (!rn.active) continue;
+          const pos = rn.entity.position;
+          const d3 = Math.hypot(state.playerPos.x - pos.x, state.playerPos.z - pos.z);
+          const dw = Math.abs(state.playerPos.w - pos.w);
+          if (d3 < 3.4 && dw < 1.05) {
+            promptMsg = '[F] または クリック で リレーノード(解除キー)を破砕！';
+            break;
+          } else if (d3 < 4.5) {
+            promptMsg = 'リレーノード接近: Q/E で W = ' + (pos.w >= 0 ? '+' : '') + pos.w.toFixed(2) + ' に合わせよ';
           }
         }
 
-        var wSign = state.playerPos.w >= 0 ? '+' : '';
+        if (!promptMsg) {
+          if (!state.coreDestroyed) {
+            const corePos = state.coreOuterEnt.position;
+            const dCore = Math.hypot(state.playerPos.x - corePos.x, state.playerPos.z - corePos.z);
+            const dwCore = Math.abs(state.playerPos.w - corePos.w);
+            const remRelays = getActiveRelayCount();
+            if (dCore < 4.5) {
+              if (remRelays > 0) {
+                promptMsg = '位相シールド展開中: 残り ' + remRelays + ' 個のリレーノードを先に破壊せよ';
+              } else if (dCore < 3.8 && dwCore < 1.1) {
+                promptMsg = '[F] または クリック で 4Dコアをボロノイ破砕！';
+              } else {
+                promptMsg = '位相不一致: Q/E で W = ' + (corePos.w >= 0 ? '+' : '') + corePos.w.toFixed(2) + ' に合わせよ';
+              }
+            }
+          } else {
+            const pPos = state.portalEnt.position;
+            const dExit = Math.hypot(state.playerPos.x - pPos.x, state.playerPos.z - pPos.z);
+            const dwExit = Math.abs(state.playerPos.w - pPos.w);
+            if (dExit < 1.9 && dwExit < 0.95) {
+              advanceToNextLayer();
+              return;
+            }
+          }
+        }
+
+        if (promptMsg) {
+          actionPrompt.style.display = 'block';
+          actionPrompt.textContent = promptMsg;
+        } else {
+          actionPrompt.style.display = 'none';
+        }
+
+        // 8. Update HUD Readouts
+        const wSign = state.playerPos.w >= 0 ? '+' : '';
         playerWReadout.textContent = 'W = ' + wSign + state.playerPos.w.toFixed(2);
         nearestDeltaWEl.textContent = isFinite(minDroneDW) ? 'ΔW = ' + minDroneDW.toFixed(2) : '--';
         alertPctEl.textContent = Math.round(state.alertLevel) + '%';
         alertFill.style.width = state.alertLevel + '%';
+        energyPctEl.textContent = Math.round(state.shiftEnergy) + '%';
+        energyFill.style.width = state.shiftEnergy + '%';
 
-        if (anyDetecting) {
+        if (inUnstableW) {
+          stealthBadge.className = 'stealth-badge badge-alert';
+          stealthBadge.textContent = 'W-DISTORTION // 空間歪み警告';
+        } else if (anyDetecting) {
           stealthBadge.className = 'stealth-badge badge-alert';
           stealthBadge.textContent = 'DETECTED // 位相同期';
         } else if (isFinite(minDroneDW) && minDroneDW >= STEALTH_SAFE_DW) {
@@ -1166,7 +2070,7 @@
         }
       });
 
-      scene.on('render', function (renderer) {
+      scene.on('render', (renderer) => {
         if (state.scanBeamVerts > 0) {
           renderer.renderLines(state.scanBeamBuffer, state.scanBeamVerts, scene.camera, true);
         }
@@ -1174,7 +2078,8 @@
         renderWAxisGauge();
       });
 
-      buildLevel();
+      // Initial Preview Scene
+      generateLayer(1, state.seed);
       game.setScene(scene);
       game.start();
     })();
