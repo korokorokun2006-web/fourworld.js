@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PHASE INFILTRATOR 4D // Zero-GC High-FPS & Multi-Lang Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>PHASE INFILTRATOR 4D // Responsive 4D Touch & Multi-Lang Edition</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,6 +11,8 @@
       padding: 0;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
     }
     html, body {
       width: 100%;
@@ -20,12 +22,14 @@
       font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Malgun Gothic', 'PingFang SC', 'Microsoft YaHei', monospace;
       color: #e2e8f0;
       touch-action: none;
+      overscroll-behavior: none;
     }
     #gameCanvas {
       display: block;
       width: 100vw;
       height: 100vh;
       cursor: crosshair;
+      touch-action: none;
     }
 
     /* HUD Overlay */
@@ -46,10 +50,10 @@
     /* Top Left: Dimension Telemetry, Objective & Procedural Audio Info */
     #topLeft {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      padding: 13px 16px;
-      width: 364px;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      padding: 12px 15px;
+      width: 360px;
       contain: content;
     }
     .layer-header {
@@ -80,33 +84,35 @@
     #spaceTraitText {
       font-size: 11px;
       color: #a5b4fc;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .divider {
       height: 1px;
       background: rgba(148, 163, 184, 0.2);
-      margin: 7px 0;
+      margin: 6px 0;
     }
     #missionText {
       font-size: 13px;
       font-weight: 700;
       color: #fef08a;
       margin-bottom: 6px;
-      line-height: 1.4;
+      line-height: 1.38;
     }
     .stat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 11px;
-      margin-top: 5px;
+      margin-top: 4px;
       color: #94a3b8;
+      gap: 6px;
     }
     .stat-val {
       font-family: monospace;
       font-weight: 700;
       font-size: 12px;
       color: #7dd3fc;
+      white-space: nowrap;
     }
     .stealth-badge {
       display: inline-block;
@@ -114,7 +120,8 @@
       border-radius: 4px;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
     .badge-safe {
       background: rgba(16, 185, 129, 0.2);
@@ -145,7 +152,7 @@
       border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 4px;
       overflow: hidden;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     #alertFill {
       width: 100%;
@@ -166,8 +173,8 @@
 
     /* Audio Synth Telemetry Box inside TopLeft */
     .audio-box {
-      margin-top: 8px;
-      padding: 6px 8px;
+      margin-top: 7px;
+      padding: 5px 8px;
       background: rgba(15, 23, 42, 0.65);
       border: 1px solid rgba(99, 102, 241, 0.3);
       border-radius: 5px;
@@ -182,6 +189,9 @@
       font-family: monospace;
       font-weight: 700;
       color: #a5b4fc;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     #audioMuteBtn {
       pointer-events: auto;
@@ -193,17 +203,18 @@
       padding: 2px 7px;
       font-size: 10px;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     /* Top Right Stack: Language Switcher + W-Axis Radar */
     #topRightStack {
-      position: absolute;
-      top: 14px;
-      right: 16px;
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 8px;
+      gap: 7px;
       z-index: 25;
       pointer-events: auto;
     }
@@ -242,7 +253,7 @@
     }
 
     #radarBox {
-      padding: 7px;
+      padding: 6px;
       contain: content;
       pointer-events: none;
     }
@@ -251,14 +262,14 @@
       border-radius: 4px;
     }
 
-    /* Right Side: 4D W-Axis Phase Gauge */
+    /* Desktop Right Side: 4D W-Axis Phase Gauge */
     #wGaugePanel {
       position: absolute;
-      right: 16px;
-      top: 54%;
+      right: max(14px, env(safe-area-inset-right));
+      top: 56%;
       transform: translate3d(0, -50%, 0);
       width: 186px;
-      padding: 12px 11px;
+      padding: 11px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -273,24 +284,24 @@
     }
     #playerWReadout {
       font-family: monospace;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       color: #ffffff;
       text-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     #wAxisCanvas {
       width: 160px;
-      height: 280px;
+      height: 264px;
       border-radius: 6px;
       background: rgba(3, 8, 20, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.28);
     }
     .w-legend {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 7px;
       font-size: 10px;
-      line-height: 1.45;
+      line-height: 1.42;
       color: #94a3b8;
     }
     .dot {
@@ -301,7 +312,7 @@
       margin-right: 5px;
     }
 
-    /* Bottom Action Prompt & Controls */
+    /* Bottom Action Prompt & Desktop Controls */
     #actionPrompt {
       position: absolute;
       bottom: 64px;
@@ -320,7 +331,7 @@
 
     #controlsBar {
       position: absolute;
-      bottom: 14px;
+      bottom: max(14px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translate3d(-50%, 0, 0);
       padding: 8px 16px;
@@ -365,14 +376,186 @@
       transform: translate3d(-50%, -50%, 0);
     }
 
+    /* =========================================================================
+       TOUCH DEVICE "4D TRIPLE CONTROL SYSTEM" (HIDDEN ON DESKTOP)
+       ========================================================================= */
+    #touchControls {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      touch-action: none;
+    }
+    body.is-touch-device.playing-active #touchControls {
+      display: block;
+    }
+    body.is-touch-device #controlsBar {
+      display: none;
+    }
+
+    /* Bottom-Left Virtual Analog Stick (X / Z Move) */
+    #stickZone {
+      position: fixed;
+      left: max(18px, env(safe-area-inset-left));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: rgba(8, 18, 38, 0.62);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.15);
+      pointer-events: auto;
+      touch-action: none;
+    }
+    #stickKnob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 52px;
+      height: 52px;
+      margin-left: -26px;
+      margin-top: -26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #7dd3fc, #0284c7);
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      pointer-events: none;
+    }
+    .stick-label {
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #7dd3fc;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Right-Edge W-Axis Slider + W+ / W- Shift Buttons */
+    #wTouchDock {
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right));
+      bottom: max(112px, calc(env(safe-area-inset-bottom) + 96px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .w-step-btn {
+      width: 48px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(10, 24, 48, 0.82);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    .w-step-btn.pressed {
+      background: rgba(56, 189, 248, 0.35);
+      color: #ffffff;
+      border-color: #e0f2fe;
+    }
+    #wSliderTrack {
+      position: relative;
+      width: 44px;
+      height: 126px;
+      border-radius: 12px;
+      background: rgba(6, 14, 30, 0.78);
+      border: 1.5px solid rgba(129, 140, 248, 0.5);
+      touch-action: none;
+    }
+    #wSliderCenterLine {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: 50%;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.35);
+      pointer-events: none;
+    }
+    #wSliderThumb {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: 50%;
+      height: 22px;
+      margin-top: -11px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    /* Bottom-Right Action Cluster: SONAR & SHATTER */
+    #touchActionDock {
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .touch-act-btn {
+      height: 46px;
+      padding: 0 13px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      background: rgba(8, 18, 38, 0.82);
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    .touch-act-btn:active {
+      transform: scale(0.96);
+    }
+    #btnTouchShatter {
+      border-color: rgba(250, 204, 21, 0.5);
+      color: #fde047;
+    }
+    #btnTouchShatter.ready {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.92), rgba(244, 63, 94, 0.92));
+      color: #090d16;
+      border-color: #ffffff;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.85);
+      animation: shatterPulse 0.5s infinite alternate;
+    }
+    @keyframes shatterPulse {
+      from { transform: scale(1.0); }
+      to { transform: scale(1.06); }
+    }
+
     /* Layer Transition Banner */
     #layerBanner {
       position: fixed;
-      top: 26%;
+      top: 28%;
       left: 50%;
       transform: translate3d(-50%, -50%, 0);
       z-index: 22;
-      padding: 18px 36px;
+      padding: 16px 30px;
       text-align: center;
       border-radius: 10px;
       background: rgba(5, 10, 24, 0.92);
@@ -382,21 +565,22 @@
       pointer-events: none;
       transition: opacity 0.35s ease;
       will-change: opacity;
+      max-width: 92vw;
     }
     #bannerSub {
       font-size: 11px;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.22em;
       color: #38bdf8;
       margin-bottom: 4px;
     }
     #bannerTitle {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 4px;
     }
     #bannerDetail {
-      font-size: 12px;
+      font-size: 11px;
       color: #a5b4fc;
       font-family: monospace;
     }
@@ -411,11 +595,14 @@
       align-items: center;
       justify-content: center;
       pointer-events: auto;
+      padding: 16px;
     }
     .modal-card {
       max-width: 600px;
-      width: 92%;
-      padding: 30px 34px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px 26px;
       text-align: center;
       border: 1px solid rgba(56, 189, 248, 0.45);
       background: rgba(7, 14, 30, 0.95);
@@ -424,37 +611,37 @@
     }
     .modal-sub {
       font-size: 11px;
-      letter-spacing: 0.26em;
+      letter-spacing: 0.22em;
       color: #38bdf8;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .modal-title {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: 0.05em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       background: linear-gradient(90deg, #e0f2fe, #38bdf8, #f472b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .modal-desc {
-      font-size: 13px;
-      line-height: 1.72;
+      font-size: 12.5px;
+      line-height: 1.68;
       color: #cbd5e1;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       text-align: left;
       background: rgba(15, 23, 42, 0.68);
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.18);
     }
     .btn-primary {
       pointer-events: auto;
       cursor: pointer;
-      padding: 12px 34px;
-      font-size: 14px;
+      padding: 12px 28px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: #030712;
       background: linear-gradient(90deg, #38bdf8, #818cf8);
       border: none;
@@ -467,12 +654,71 @@
       box-shadow: 0 0 28px rgba(56, 189, 248, 0.75);
     }
 
-    @media (max-width: 768px) {
-      #topLeft { width: 255px; padding: 10px 12px; }
-      #dimensionName { font-size: 13px; }
-      #wGaugePanel { width: 136px; padding: 8px; right: 8px; top: 58%; }
-      #wAxisCanvas { width: 116px; height: 200px; }
-      #controlsBar { font-size: 10px; gap: 8px; padding: 6px 10px; }
+    /* =========================================================================
+       MOBILE / TABLET RESPONSIVE LAYOUT (NON-OCCLUDING TOP HUD & W-GAUGE)
+       ========================================================================= */
+    @media (max-width: 900px) {
+      #topLeft {
+        top: max(8px, env(safe-area-inset-top));
+        left: max(8px, env(safe-area-inset-left));
+        width: calc(100vw - 160px);
+        max-width: 245px;
+        padding: 8px 10px;
+      }
+      #dimensionName { font-size: 12px; }
+      #spaceTraitText { display: none; }
+      .divider { margin: 4px 0; }
+      #missionText { font-size: 11px; margin-bottom: 4px; }
+      .stat-row { font-size: 10px; margin-top: 2px; }
+      .stat-val { font-size: 10px; }
+      .stealth-badge { font-size: 9px; padding: 1px 5px; }
+      .bar-bg { height: 4px; margin-top: 2px; }
+      .audio-box { margin-top: 4px; padding: 3px 6px; font-size: 9px; }
+
+      #topRightStack {
+        top: max(8px, env(safe-area-inset-top));
+        right: max(8px, env(safe-area-inset-right));
+        gap: 5px;
+      }
+      #langSwitcher { padding: 2px 4px; }
+      .lang-btn { font-size: 10px; padding: 2px 5px; }
+      #radarBox { padding: 4px; }
+      #radarCanvas { width: 124px; height: 32px; }
+
+      /* Place W-AXIS PHASE Gauge high in upper-right clear of bottom/right touch thumbs */
+      #wGaugePanel {
+        top: max(82px, calc(env(safe-area-inset-top) + 74px));
+        right: max(8px, env(safe-area-inset-right));
+        transform: none;
+        width: 124px;
+        padding: 6px 6px;
+      }
+      .w-header { font-size: 9px; letter-spacing: 0.08em; }
+      #playerWReadout { font-size: 13px; margin-bottom: 4px; }
+      #wAxisCanvas { width: 110px; height: 138px; }
+      .w-legend { display: none; }
+
+      #actionPrompt {
+        bottom: auto;
+        top: max(246px, calc(env(safe-area-inset-top) + 236px));
+        left: 50%;
+        transform: translate3d(-50%, 0, 0);
+        padding: 6px 12px;
+        font-size: 11px;
+        max-width: 74vw;
+        white-space: normal;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 900px) and (orientation: landscape) {
+      #wGaugePanel {
+        top: max(68px, calc(env(safe-area-inset-top) + 60px));
+        right: max(126px, calc(env(safe-area-inset-right) + 118px));
+        width: 112px;
+      }
+      #wAxisCanvas { width: 98px; height: 112px; }
+      #topLeft { max-width: 220px; }
     }
   </style>
 </head>
@@ -534,7 +780,7 @@
     <div id="wGaugePanel" class="panel">
       <div id="lblWGaugeHeader" class="w-header">W-AXIS PHASE</div>
       <div id="playerWReadout">W = +0.00</div>
-      <canvas id="wAxisCanvas" width="160" height="280"></canvas>
+      <canvas id="wAxisCanvas" width="160" height="264"></canvas>
       <div class="w-legend">
         <div><span class="dot" style="background:#38bdf8"></span><span id="legPlayer">あなた (現在W超平面)</span></div>
         <div><span class="dot" style="background:#f43f5e"></span><span id="legDrone">監視ドローン W位相帯</span></div>
@@ -553,6 +799,28 @@
       <span><span class="key">Q / E</span><span id="ctrlShift">W軸位相シフト</span></span>
       <span><span class="key">SPACE</span><span id="ctrlSonar">4Dソナー</span></span>
       <span><span class="key">F</span><span id="ctrlBreak">4D破砕干渉</span></span>
+    </div>
+  </div>
+
+  <!-- Touch Device 4D Triple Control System -->
+  <div id="touchControls">
+    <div id="stickZone">
+      <div id="stickKnob"></div>
+      <div id="touchMoveLabel" class="stick-label">X/Z MOVE</div>
+    </div>
+
+    <div id="wTouchDock">
+      <button type="button" id="btnWPlus" class="w-step-btn">W+</button>
+      <div id="wSliderTrack">
+        <div id="wSliderCenterLine"></div>
+        <div id="wSliderThumb"></div>
+      </div>
+      <button type="button" id="btnWMinus" class="w-step-btn">W-</button>
+    </div>
+
+    <div id="touchActionDock">
+      <button type="button" id="btnTouchSonar" class="touch-act-btn">SONAR</button>
+      <button type="button" id="btnTouchShatter" class="touch-act-btn">SHATTER</button>
     </div>
   </div>
 
@@ -588,10 +856,10 @@
           briefingHtml:
             '<b>【無限次元潜入プロトコル】</b><br/>' +
             '最深部の<b>「4Dコア」</b>をボロノイ破砕し、入口ポータルへ帰還するたびに、<b>超空間テーマ・4D迷宮構造・監視AI・変拍子シンセBGM</b>がシード値から無限に再生成されます。<br/><br/>' +
-            '・<b>W軸位相パズル（Q / Eキー）</b>：3D空間で行き止まりの隔壁も、第4空間軸 W をシフトすることで透過できます。<br/>' +
+            '・<b>W軸位相パズル（Q / E・Wスライダー）</b>：3D空間で行き止まりの隔壁も、第4空間軸 W をシフトすることで透過できます。<br/>' +
             '・<b>W位相差ステルス</b>：監視ドローンのスキャン範囲内でも、|ΔW| ≥ 0.85 離れることで完全隠密できます。<br/>' +
             '・<b>マルチロック＆W不安定帯</b>：深層では複数の<b>リレーノード</b>を先に破砕してメインコアのシールドを解除し、オレンジ色の<b>W不安定ゾーン</b>を避けて進みます。<br/>' +
-            '・<b>W軸連動4D音響</b>：W 軸移動に応じてBGMのカットオフ・ディレイ・ピッチがリアルタイムに変調します。',
+            '・<b>タッチ4Dトリプル操作</b>：スマホ・タブレットでは左下スティック（X/Z移動）、中央スワイプ（視点回転）、右端Wスライダー＆W+/W-（W軸位相）を同時操作できます。',
           startBtn: '潜入開始 // INITIATE SHIFT',
           gameOverTitle: 'PHASE COLLAPSE // 次元潜入失敗',
           retryBtn: '再潜入 // REBOOT LAYER 01',
@@ -601,7 +869,7 @@
             '<b>{reason}</b><br/><br/>' +
             '・到達次元階層: <b>LAYER {layer} ({themeName})</b><br/>' +
             '・総潜入時間: <b>{elapsed} 秒</b><br/><br/>' +
-            '右側の <b>W-AXIS PHASE ゲージ</b> でドローンの赤い帯やオレンジ色のW不安定帯から位相をずらし、高次元ステルスを維持してください。',
+            '<b>W-AXIS PHASE ゲージ</b> でドローンの赤い帯やオレンジ色のW不安定帯から位相をずらし、高次元ステルスを維持してください。',
           lblStealth: '位相ステルス状態',
           lblDeltaW: '最接近ドローン ΔW',
           lblAlert: '監視スキャン / 空間歪み危険度',
@@ -617,6 +885,9 @@
           ctrlShift: 'W軸位相シフト',
           ctrlSonar: '4Dソナー',
           ctrlBreak: '4D破砕干渉',
+          touchMoveLabel: 'X/Z 移動',
+          touchSonar: 'SONAR',
+          touchShatter: 'SHATTER',
           audioOn: 'AUDIO ON',
           audioOff: 'AUDIO OFF',
           badgeDistort: 'W-DISTORTION // 空間歪み警告',
@@ -626,11 +897,11 @@
           missionReturn: '目標: 入口の脱出ポータル (Z = +8.6, W = 0.00) へ帰還せよ！',
           missionRelays: 'ロック中: 残り {count} 個のリレーノード(紫)を破砕しシールドを解除せよ',
           missionCore: '目標: 最深部の4Dコア (W = {w}) をボロノイ破砕せよ！',
-          promptRelayBreak: '[F] または クリック で リレーノード(解除キー)を破砕！',
-          promptRelayAlign: 'リレーノード接近: Q/E で W = {w} に合わせよ',
+          promptRelayBreak: '[F] / SHATTER で リレーノード(解除キー)を破砕！',
+          promptRelayAlign: 'リレーノード接近: Q/E / W操作で W = {w} に合わせよ',
           promptCoreLocked: '位相シールド展開中: 残り {count} 個のリレーノードを先に破壊せよ',
-          promptCoreBreak: '[F] または クリック で 4Dコアをボロノイ破砕！',
-          promptCoreAlign: '位相不一致: Q/E で W = {w} に合わせよ',
+          promptCoreBreak: '[F] / SHATTER で 4Dコアをボロノイ破砕！',
+          promptCoreAlign: '位相不一致: Q/E / W操作で W = {w} に合わせよ',
           bannerSub: 'DIMENSION SHIFT // LAYER {layer}',
           bannerDetail: 'BGM: {scale} [{mNum}/{mDen}] // RELAY LOCKS: {relays}',
           loadErrorTitle: 'ENGINE LOAD ERROR',
@@ -674,10 +945,10 @@
           briefingHtml:
             '<b>[INFINITE DIMENSION INFILTRATION PROTOCOL]</b><br/>' +
             'Shatter the deep-sector <b>4D Core</b> and return to the entry portal to infinitely regenerate the <b>hyperspace theme, 4D maze topology, surveillance AI, and polyrhythmic synth BGM</b> from a new seed.<br/><br/>' +
-            '・<b>W-Axis Phase Drive (Q / E)</b>: Shift along the 4th spatial axis W to phase through 3D-blocking hyper-walls.<br/>' +
+            '・<b>W-Axis Phase Drive (Q / E / W-Slider)</b>: Shift along the 4th spatial axis W to phase through 3D-blocking hyper-walls.<br/>' +
             '・<b>W-Offset Stealth</b>: Even inside a drone’s 3D cone, maintaining |ΔW| ≥ 0.85 keeps you phase-cloaked.<br/>' +
-            '・<b>Multi-Lock & Unstable W-Bands</b>: In deeper layers, shatter purple <b>Relay Nodes</b> first to drop the core shield, and avoid orange <b>Unstable W-Zones</b>.<br/>' +
-            '・<b>W-Linked 4D Audio</b>: Filter cutoff, delay depth, and pitch modulate in real time with your W motion.',
+            '・<b>Multi-Lock & Unstable W-Bands</b>: Shatter purple <b>Relay Nodes</b> first in deeper layers to drop the core shield, and avoid orange <b>Unstable W-Zones</b>.<br/>' +
+            '・<b>Touch 4D Triple Controls</b>: On touch screens, use the bottom-left stick (X/Z move), center drag (camera look), and right-edge W-Slider & W+/W- (W-axis phase).',
           startBtn: 'INITIATE SHIFT // START',
           gameOverTitle: 'PHASE COLLAPSE // INFILTRATION FAILED',
           retryBtn: 'REBOOT // LAYER 01',
@@ -687,7 +958,7 @@
             '<b>{reason}</b><br/><br/>' +
             '・Reached Layer: <b>LAYER {layer} ({themeName})</b><br/>' +
             '・Total Time: <b>{elapsed}s</b><br/><br/>' +
-            'Use the <b>W-AXIS PHASE</b> gauge on the right to stay clear of red drone bands and orange unstable W-zones.',
+            'Use the <b>W-AXIS PHASE</b> gauge to stay clear of red drone bands and orange unstable W-zones.',
           lblStealth: 'PHASE STEALTH STATUS',
           lblDeltaW: 'NEAREST DRONE ΔW',
           lblAlert: 'SCAN / WARP HAZARD',
@@ -703,6 +974,9 @@
           ctrlShift: 'W-Shift',
           ctrlSonar: '4D Sonar',
           ctrlBreak: '4D Shatter',
+          touchMoveLabel: 'X/Z MOVE',
+          touchSonar: 'SONAR',
+          touchShatter: 'SHATTER',
           audioOn: 'AUDIO ON',
           audioOff: 'AUDIO OFF',
           badgeDistort: 'W-DISTORTION // WARP HAZARD',
@@ -712,11 +986,11 @@
           missionReturn: 'OBJECTIVE: Return to Entry Portal (Z = +8.6, W = 0.00)!',
           missionRelays: 'LOCKED: Shatter {count} Relay Node(s) (Purple) to unlock Core',
           missionCore: 'OBJECTIVE: Voronoi-shatter the 4D Core at W = {w}!',
-          promptRelayBreak: '[F] or CLICK to Shatter Relay Node (Unlock Key)!',
-          promptRelayAlign: 'Relay Nearby: Use Q/E to align W = {w}',
+          promptRelayBreak: '[F] / SHATTER to Break Relay Node (Unlock Key)!',
+          promptRelayAlign: 'Relay Nearby: Align W = {w} via Q/E or W-Control',
           promptCoreLocked: 'Core Shield Active: Destroy {count} Relay Node(s) first',
-          promptCoreBreak: '[F] or CLICK to Voronoi-Shatter the 4D Core!',
-          promptCoreAlign: 'Phase Mismatch: Use Q/E to align W = {w}',
+          promptCoreBreak: '[F] / SHATTER to Voronoi-Break the 4D Core!',
+          promptCoreAlign: 'Phase Mismatch: Align W = {w} via Q/E or W-Control',
           bannerSub: 'DIMENSION SHIFT // LAYER {layer}',
           bannerDetail: 'BGM: {scale} [{mNum}/{mDen}] // RELAY LOCKS: {relays}',
           loadErrorTitle: 'ENGINE LOAD ERROR',
@@ -760,10 +1034,10 @@
           briefingHtml:
             '<b>[무한 차원 침투 프로토콜]</b><br/>' +
             '최심부의 <b>4D 코어</b>를 보로노이 분쇄하고 입구 포털로 귀환할 때마다 <b>초공간 테마, 4D 미로 구조, 감시 AI, 변박자 신스 BGM</b>이 시드 값으로 무한 생성됩니다.<br/><br/>' +
-            '・<b>W축 위상 이동 (Q / E)</b>: 4번째 공간축 W를 이동하면 3D 공간의 위상 격벽을 통과할 수 있습니다.<br/>' +
+            '・<b>W축 위상 이동 (Q / E / W슬라이더)</b>: 4번째 공간축 W를 이동하면 3D 공간의 위상 격벽을 통과할 수 있습니다.<br/>' +
             '・<b>W위상차 스텔스</b>: 드론 스캔 범위 안이라도 |ΔW| ≥ 0.85 이상 벗어나면 은밀 상태가 유지됩니다.<br/>' +
             '・<b>멀티락 & W불안정 구역</b>: 심층에서는 보라색 <b>릴레이 노드</b>를 먼저 파괴해 코어 실드를 해제하고, 주황색 <b>W불안정 구역</b>을 피하세요.<br/>' +
-            '・<b>W축 연동 4D 사운드</b>: W축 이동 및 속도에 따라 필터 컷오프, 딜레이, 피치가 실시간 변조됩니다.',
+            '・<b>터치 4D 트리플 조작</b>: 모바일에서는 좌하단 스틱(X/Z 이동), 중앙 스와이프(시점 회전), 우측 W슬라이더 및 W+/W-(W축 위상)를 지원합니다.',
           startBtn: '침투 개시 // INITIATE SHIFT',
           gameOverTitle: 'PHASE COLLAPSE // 차원 침투 실패',
           retryBtn: '재침투 // REBOOT LAYER 01',
@@ -773,7 +1047,7 @@
             '<b>{reason}</b><br/><br/>' +
             '・도달 차원 계층: <b>LAYER {layer} ({themeName})</b><br/>' +
             '・총 침투 시간: <b>{elapsed}초</b><br/><br/>' +
-            '오른쪽 <b>W-AXIS PHASE 게이지</b>에서 드론의 빨간 대역과 주황색 불안정 대역을 피해 위상을 유지하세요.',
+            '<b>W-AXIS PHASE 게이지</b>에서 드론의 빨간 대역과 주황색 불안정 대역을 피해 위상을 유지하세요.',
           lblStealth: '위상 스텔스 상태',
           lblDeltaW: '최접근 드론 ΔW',
           lblAlert: '스캔 / 공간 왜곡 위험도',
@@ -789,6 +1063,9 @@
           ctrlShift: 'W축 위상 이동',
           ctrlSonar: '4D 소나',
           ctrlBreak: '4D 분쇄 간섭',
+          touchMoveLabel: 'X/Z 이동',
+          touchSonar: 'SONAR',
+          touchShatter: 'SHATTER',
           audioOn: 'AUDIO ON',
           audioOff: 'AUDIO OFF',
           badgeDistort: 'W-DISTORTION // 공간 왜곡 경고',
@@ -798,11 +1075,11 @@
           missionReturn: '목표: 입구 탈출 포털 (Z = +8.6, W = 0.00)으로 귀환하세요!',
           missionRelays: '잠금됨: 남은 {count}개 릴레이 노드(보라)를 파괴해 실드를 해제하세요',
           missionCore: '목표: 최심부 4D 코어 (W = {w})를 보로노이 분쇄하세요!',
-          promptRelayBreak: '[F] 또는 클릭으로 릴레이 노드(해제 키) 분쇄!',
-          promptRelayAlign: '릴레이 노드 근접: Q/E로 W = {w}에 맞추세요',
+          promptRelayBreak: '[F] / SHATTER로 릴레이 노드(해제 키) 분쇄!',
+          promptRelayAlign: '릴레이 노드 근접: Q/E 또는 W조작으로 W = {w}에 맞추세요',
           promptCoreLocked: '코어 실드 활성: 남은 {count}개 릴레이 노드를 먼저 파괴하세요',
-          promptCoreBreak: '[F] 또는 클릭으로 4D 코어를 보로노이 분쇄!',
-          promptCoreAlign: '위상 불일치: Q/E로 W = {w}에 맞추세요',
+          promptCoreBreak: '[F] / SHATTER로 4D 코어를 보로노이 분쇄!',
+          promptCoreAlign: '위상 불일치: Q/E 또는 W조작으로 W = {w}에 맞추세요',
           bannerSub: 'DIMENSION SHIFT // LAYER {layer}',
           bannerDetail: 'BGM: {scale} [{mNum}/{mDen}] // RELAY LOCKS: {relays}',
           loadErrorTitle: 'ENGINE LOAD ERROR',
@@ -846,10 +1123,10 @@
           briefingHtml:
             '<b>【无限维度潜入协议】</b><br/>' +
             '每次沃罗诺伊粉碎最深处的<b>4D核心</b>并返回入口传送门，都将根据种子无限生成新的<b>超空间主题、4D迷宫结构、监视AI与复节拍合成器BGM</b>。<br/><br/>' +
-            '・<b>W轴相位跃迁 (Q / E)</b>：沿第4空间轴 W 平移，可穿越仅存在于特定W超平面的3D屏障。<br/>' +
+            '・<b>W轴相位跃迁 (Q / E / W滑块)</b>：沿第4空间轴 W 平移，可穿越仅存在于特定W超平面的3D屏障。<br/>' +
             '・<b>W位相差潜行</b>：即使在无人机扫描扇区内，只要保持 |ΔW| ≥ 0.85 即可维持相位隐身。<br/>' +
             '・<b>多重锁定与W不稳定带</b>：深层需先粉碎紫色<b>中继节点</b>解除核心护盾，并避开橙色<b>W不稳定带</b>。<br/>' +
-            '・<b>W轴联动4D音频</b>：滤波器截止频率、延迟深度与音高会随W轴移动实时调制。',
+            '・<b>触控4D三重操作</b>：触屏设备可使用左下摇杆（X/Z移动）、中央滑动（视角旋转）及右侧W滑块与W+/W-（W轴相位）。',
           startBtn: '开始潜入 // INITIATE SHIFT',
           gameOverTitle: 'PHASE COLLAPSE // 维度潜入失败',
           retryBtn: '重新潜入 // REBOOT LAYER 01',
@@ -859,7 +1136,7 @@
             '<b>{reason}</b><br/><br/>' +
             '・抵达维度层级：<b>LAYER {layer} ({themeName})</b><br/>' +
             '・累计潜入时间：<b>{elapsed} 秒</b><br/><br/>' +
-            '请观察右侧 <b>W-AXIS PHASE 仪表</b>，避开红色无人机相位带与橙色不稳定带。',
+            '请观察 <b>W-AXIS PHASE 仪表</b>，避开红色无人机相位带与橙色不稳定带。',
           lblStealth: '相位潜行状态',
           lblDeltaW: '最近无人机 ΔW',
           lblAlert: '扫描 / 空间畸变危险度',
@@ -875,6 +1152,9 @@
           ctrlShift: 'W轴相位跃迁',
           ctrlSonar: '4D声呐',
           ctrlBreak: '4D粉碎干涉',
+          touchMoveLabel: 'X/Z 移动',
+          touchSonar: 'SONAR',
+          touchShatter: 'SHATTER',
           audioOn: 'AUDIO ON',
           audioOff: 'AUDIO OFF',
           badgeDistort: 'W-DISTORTION // 空间畸变警告',
@@ -884,11 +1164,11 @@
           missionReturn: '目标：返回入口撤离传送门 (Z = +8.6, W = 0.00)！',
           missionRelays: '已锁定：先粉碎剩余 {count} 个紫色中继节点以解除护盾',
           missionCore: '目标：沃罗诺伊粉碎最深处4D核心 (W = {w})！',
-          promptRelayBreak: '[F] 或 点击 粉碎中继节点 (解锁密钥)！',
-          promptRelayAlign: '靠近中继节点：使用 Q/E 对齐 W = {w}',
+          promptRelayBreak: '[F] / SHATTER 粉碎中继节点 (解锁密钥)！',
+          promptRelayAlign: '靠近中继节点：通过 Q/E 或 W控制对齐 W = {w}',
           promptCoreLocked: '核心护盾已激活：请先摧毁剩余 {count} 个中继节点',
-          promptCoreBreak: '[F] 或 点击 沃罗诺伊粉碎4D核心！',
-          promptCoreAlign: '相位不匹配：使用 Q/E 对齐 W = {w}',
+          promptCoreBreak: '[F] / SHATTER 沃罗诺伊粉碎4D核心！',
+          promptCoreAlign: '相位不匹配：通过 Q/E 或 W控制对齐 W = {w}',
           bannerSub: 'DIMENSION SHIFT // LAYER {layer}',
           bannerDetail: 'BGM: {scale} [{mNum}/{mDen}] // RELAY LOCKS: {relays}',
           loadErrorTitle: 'ENGINE LOAD ERROR',
@@ -924,8 +1204,6 @@
           }
         }
       };
-
-      const SUPPORTED_LANGS = ['ja', 'en', 'ko', 'zh'];
 
       function detectInitialLanguage() {
         const candidates = [];
@@ -1425,6 +1703,15 @@
       const ctrlShift = document.getElementById('ctrlShift');
       const ctrlSonar = document.getElementById('ctrlSonar');
       const ctrlBreak = document.getElementById('ctrlBreak');
+      const touchMoveLabel = document.getElementById('touchMoveLabel');
+      const btnTouchSonar = document.getElementById('btnTouchSonar');
+      const btnTouchShatter = document.getElementById('btnTouchShatter');
+      const btnWPlus = document.getElementById('btnWPlus');
+      const btnWMinus = document.getElementById('btnWMinus');
+      const stickZone = document.getElementById('stickZone');
+      const stickKnob = document.getElementById('stickKnob');
+      const wSliderTrack = document.getElementById('wSliderTrack');
+      const wSliderThumb = document.getElementById('wSliderThumb');
       const stealthBadge = document.getElementById('stealthBadge');
       const nearestDeltaWEl = document.getElementById('nearestDeltaW');
       const alertPctEl = document.getElementById('alertPct');
@@ -1505,10 +1792,49 @@
         badgeText: '',
         promptVisible: false,
         promptText: '',
+        shatterReady: false,
+        sliderThumbY: -999,
         lastReasonKey: '',
         hudAccum: 0,
         gaugeAccum: 0
       };
+
+      // =========================================================================
+      // TOUCH DEVICE DETECTION & 4D TRIPLE TOUCH CONTROLLER STATE
+      // =========================================================================
+      const touchState = {
+        isTouchDevice: (
+          ('ontouchstart' in window) ||
+          (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) ||
+          (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+        ),
+        stickTouchId: null,
+        stickCenterX: 0,
+        stickCenterY: 0,
+        stickX: 0, // -1 .. +1 (strafe)
+        stickY: 0, // -1 .. +1 (+1 = forward)
+        lookTouchId: null,
+        lookLastX: 0,
+        lookLastY: 0,
+        lookDeltaYaw: 0,
+        lookDeltaPitch: 0,
+        wSliderTouchId: null,
+        wSliderTargetW: null, // number when dragging slider, null otherwise
+        wPlusHeld: false,
+        wMinusHeld: false
+      };
+
+      if (touchState.isTouchDevice) {
+        document.body.classList.add('is-touch-device');
+      }
+
+      function syncBodyPhaseClass(phase) {
+        if (phase === 'playing') {
+          document.body.classList.add('playing-active');
+        } else {
+          document.body.classList.remove('playing-active');
+        }
+      }
 
       // =========================================================================
       // OPTIMIZATION 5: FIXED-SIZE OBJECT POOL FOR 4D VORONOI SHARDS
@@ -1689,7 +2015,6 @@
           }
         }
 
-        // Static HUD Labels & Controls
         lblStealth.textContent = d.lblStealth;
         lblDeltaW.textContent = d.lblDeltaW;
         lblAlert.textContent = d.lblAlert;
@@ -1705,16 +2030,17 @@
         ctrlShift.textContent = d.ctrlShift;
         ctrlSonar.textContent = d.ctrlSonar;
         ctrlBreak.textContent = d.ctrlBreak;
+        touchMoveLabel.textContent = d.touchMoveLabel;
+        btnTouchSonar.textContent = d.touchSonar;
+        btnTouchShatter.textContent = d.touchShatter;
         audioMuteBtn.textContent = synth4D.muted ? d.audioOff : d.audioOn;
 
-        // Current Dimension / Biome Localization
         const layerStr = String(state.layer).padStart(2, '0');
         const tLoc = (d.themes && d.themes[state.theme.id]) || { name: state.theme.id, trait: '' };
         layerBadge.textContent = d.layerPrefix + ' ' + layerStr + ' // ' + d.layerSuffix;
         dimensionName.textContent = tLoc.name;
         spaceTraitText.textContent = tLoc.trait;
 
-        // Force dynamic HUD / prompt / modal re-render on next step or immediately
         _hudCache.badgeText = '';
         _hudCache.promptText = '';
         updateObjectiveHUD();
@@ -2149,8 +2475,26 @@
       // =========================================================================
       // 7. GAME FLOW & LAYER TRANSITION
       // =========================================================================
+      function resetTouchInputs() {
+        touchState.stickTouchId = null;
+        touchState.stickX = 0;
+        touchState.stickY = 0;
+        stickKnob.style.transform = 'translate3d(0, 0, 0)';
+        touchState.lookTouchId = null;
+        touchState.lookDeltaYaw = 0;
+        touchState.lookDeltaPitch = 0;
+        touchState.wSliderTouchId = null;
+        touchState.wSliderTargetW = null;
+        touchState.wPlusHeld = false;
+        touchState.wMinusHeld = false;
+        btnWPlus.classList.remove('pressed');
+        btnWMinus.classList.remove('pressed');
+      }
+
       function startNewRun() {
         state.phase = 'playing';
+        syncBodyPhaseClass('playing');
+        resetTouchInputs();
         state.layer = 1;
         state.seed = (Math.floor(Math.random() * 0xEFFF) + 0x1000) >>> 0;
         state.totalElapsed = 0;
@@ -2169,6 +2513,7 @@
         state.pitch = -0.05;
         state.playerPos.set(0, 0.2, 8.2, 0.0);
         state.playerVel.set(0, 0, 0, 0);
+        touchState.wSliderTargetW = null;
 
         _hudCache.wText = '';
         _hudCache.dwText = '';
@@ -2180,6 +2525,8 @@
         _hudCache.badgeText = '';
         _hudCache.promptVisible = false;
         _hudCache.promptText = '';
+        _hudCache.shatterReady = false;
+        btnTouchShatter.classList.remove('ready');
 
         generateLayer(layerNum, seed);
         scene.sonar.pulse(state.playerPos, 10.0, 20.0, state.theme.ghostColor);
@@ -2205,6 +2552,8 @@
 
       function triggerGameOver(reasonKey) {
         state.phase = 'gameover';
+        syncBodyPhaseClass('gameover');
+        resetTouchInputs();
         _hudCache.lastReasonKey = reasonKey;
         actionPrompt.style.display = 'none';
         _hudCache.promptVisible = false;
@@ -2215,29 +2564,263 @@
       startBtn.addEventListener('click', startNewRun);
 
       // =========================================================================
-      // 8. PLAYER INTERACTION & 4D COLLISION
+      // 8. KEYBOARD, MOUSE & MULTI-TOUCH 4D TRIPLE CONTROL BINDINGS
       // =========================================================================
+      function triggerSonarPulse() {
+        if (state.phase !== 'playing' || state.sonarCooldown > 0) return;
+        state.sonarCooldown = 1.5;
+        scene.sonar.pulse(state.playerPos, 12.0, 24.0, state.theme.ghostColor);
+        _scratchToneOpts.freq = 680;
+        _scratchToneOpts.duration = 0.35;
+        _scratchToneOpts.type = 'sine';
+        _scratchToneOpts.volume = 0.35;
+        game.audio.playTone4D(state.playerPos, scene.camera, _scratchToneOpts);
+      }
+
       window.addEventListener('keydown', (e) => {
         if (state.phase !== 'playing') return;
         if (e.code === 'Space') {
           e.preventDefault();
-          if (state.sonarCooldown <= 0) {
-            state.sonarCooldown = 1.5;
-            scene.sonar.pulse(state.playerPos, 12.0, 24.0, state.theme.ghostColor);
-            _scratchToneOpts.freq = 680;
-            _scratchToneOpts.duration = 0.35;
-            _scratchToneOpts.type = 'sine';
-            _scratchToneOpts.volume = 0.35;
-            game.audio.playTone4D(state.playerPos, scene.camera, _scratchToneOpts);
-          }
+          triggerSonarPulse();
         } else if (e.code === 'KeyF' || e.code === 'Enter') {
           tryInteractTarget();
         }
       });
 
       canvas.addEventListener('click', () => {
-        if (state.phase === 'playing') tryInteractTarget();
+        if (!touchState.isTouchDevice && state.phase === 'playing') {
+          tryInteractTarget();
+        }
       });
+
+      // Virtual Analog Stick (X / Z Move)
+      const STICK_MAX_RADIUS = 42;
+      stickZone.addEventListener('touchstart', (e) => {
+        if (state.phase !== 'playing') return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (touchState.stickTouchId !== null) return;
+        const t = e.changedTouches[0];
+        const rect = stickZone.getBoundingClientRect();
+        touchState.stickTouchId = t.identifier;
+        touchState.stickCenterX = rect.left + rect.width * 0.5;
+        touchState.stickCenterY = rect.top + rect.height * 0.5;
+        updateStickFromTouch(t.clientX, t.clientY);
+      }, { passive: false });
+
+      function updateStickFromTouch(clientX, clientY) {
+        let dx = clientX - touchState.stickCenterX;
+        let dy = clientY - touchState.stickCenterY;
+        const dist = Math.hypot(dx, dy);
+        if (dist > STICK_MAX_RADIUS) {
+          const scale = STICK_MAX_RADIUS / dist;
+          dx *= scale;
+          dy *= scale;
+        }
+        stickKnob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+        touchState.stickX = dx / STICK_MAX_RADIUS;
+        touchState.stickY = -dy / STICK_MAX_RADIUS; // up on screen = forward (+1)
+      }
+
+      function releaseStickTouch(e) {
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          if (e.changedTouches[i].identifier === touchState.stickTouchId) {
+            touchState.stickTouchId = null;
+            touchState.stickX = 0;
+            touchState.stickY = 0;
+            stickKnob.style.transform = 'translate3d(0, 0, 0)';
+            break;
+          }
+        }
+      }
+      stickZone.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          if (t.identifier === touchState.stickTouchId) {
+            updateStickFromTouch(t.clientX, t.clientY);
+            break;
+          }
+        }
+      }, { passive: false });
+      stickZone.addEventListener('touchend', releaseStickTouch, { passive: false });
+      stickZone.addEventListener('touchcancel', releaseStickTouch, { passive: false });
+
+      // W-Axis Touch Slider & W+ / W- Step Buttons
+      function applyWSliderFromClientY(clientY) {
+        const rect = wSliderTrack.getBoundingClientRect();
+        const pad = 11;
+        const usableH = Math.max(1, rect.height - pad * 2);
+        const clampedY = Math.max(rect.top + pad, Math.min(rect.bottom - pad, clientY));
+        const ratioTopToBottom = (clampedY - (rect.top + pad)) / usableH; // 0 = top (+W_MAX), 1 = bottom (-W_MAX)
+        const targetW = W_MAX - ratioTopToBottom * (W_MAX - W_MIN);
+        touchState.wSliderTargetW = targetW;
+      }
+
+      wSliderTrack.addEventListener('touchstart', (e) => {
+        if (state.phase !== 'playing') return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (touchState.wSliderTouchId !== null) return;
+        const t = e.changedTouches[0];
+        touchState.wSliderTouchId = t.identifier;
+        applyWSliderFromClientY(t.clientY);
+      }, { passive: false });
+
+      wSliderTrack.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          if (t.identifier === touchState.wSliderTouchId) {
+            applyWSliderFromClientY(t.clientY);
+            break;
+          }
+        }
+      }, { passive: false });
+
+      function releaseWSliderTouch(e) {
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          if (e.changedTouches[i].identifier === touchState.wSliderTouchId) {
+            touchState.wSliderTouchId = null;
+            touchState.wSliderTargetW = null;
+            break;
+          }
+        }
+      }
+      wSliderTrack.addEventListener('touchend', releaseWSliderTouch, { passive: false });
+      wSliderTrack.addEventListener('touchcancel', releaseWSliderTouch, { passive: false });
+
+      btnWPlus.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        touchState.wSliderTargetW = null;
+        touchState.wPlusHeld = true;
+        btnWPlus.classList.add('pressed');
+      }, { passive: false });
+      const endWPlus = (e) => {
+        e.preventDefault();
+        touchState.wPlusHeld = false;
+        btnWPlus.classList.remove('pressed');
+      };
+      btnWPlus.addEventListener('touchend', endWPlus, { passive: false });
+      btnWPlus.addEventListener('touchcancel', endWPlus, { passive: false });
+
+      btnWMinus.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        touchState.wSliderTargetW = null;
+        touchState.wMinusHeld = true;
+        btnWMinus.classList.add('pressed');
+      }, { passive: false });
+      const endWMinus = (e) => {
+        e.preventDefault();
+        touchState.wMinusHeld = false;
+        btnWMinus.classList.remove('pressed');
+      };
+      btnWMinus.addEventListener('touchend', endWMinus, { passive: false });
+      btnWMinus.addEventListener('touchcancel', endWMinus, { passive: false });
+
+      btnTouchSonar.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        triggerSonarPulse();
+      }, { passive: false });
+
+      btnTouchShatter.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (state.phase === 'playing') {
+          tryInteractTarget();
+        }
+      }, { passive: false });
+
+      // Center Screen Swipe for Camera Look (Yaw / Pitch)
+      canvas.addEventListener('touchstart', (e) => {
+        if (state.phase !== 'playing') return;
+        e.preventDefault();
+        if (touchState.lookTouchId !== null) return;
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          if (t.identifier !== touchState.stickTouchId && t.identifier !== touchState.wSliderTouchId) {
+            touchState.lookTouchId = t.identifier;
+            touchState.lookLastX = t.clientX;
+            touchState.lookLastY = t.clientY;
+            break;
+          }
+        }
+      }, { passive: false });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (state.phase !== 'playing') return;
+        e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          if (t.identifier === touchState.lookTouchId) {
+            const dx = t.clientX - touchState.lookLastX;
+            const dy = t.clientY - touchState.lookLastY;
+            touchState.lookLastX = t.clientX;
+            touchState.lookLastY = t.clientY;
+            touchState.lookDeltaYaw += dx * 0.0068;
+            touchState.lookDeltaPitch -= dy * 0.0062;
+            break;
+          }
+        }
+      }, { passive: false });
+
+      function releaseLookTouch(e) {
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          if (e.changedTouches[i].identifier === touchState.lookTouchId) {
+            touchState.lookTouchId = null;
+            break;
+          }
+        }
+      }
+      canvas.addEventListener('touchend', releaseLookTouch, { passive: false });
+      canvas.addEventListener('touchcancel', releaseLookTouch, { passive: false });
+
+      // Prevent accidental pinch-zoom on document level during play
+      document.addEventListener('touchmove', (e) => {
+        if (state.phase === 'playing') {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Automatic Resize & Orientation Sync
+      function handleViewportResize() {
+        if (game && game.renderer && typeof game.renderer.resize === 'function') {
+          game.renderer.resize();
+        }
+      }
+      window.addEventListener('resize', handleViewportResize);
+      window.addEventListener('orientationchange', () => {
+        setTimeout(handleViewportResize, 80);
+      });
+
+      function checkCanShatterNow(pw) {
+        for (let i = 0; i < state.relayNodes.length; i++) {
+          const rn = state.relayNodes[i];
+          if (!rn.active) continue;
+          const pos = rn.entity.position;
+          const dx = state.playerPos.x - pos.x;
+          const dz = state.playerPos.z - pos.z;
+          const dw = Math.abs(pw - pos.w);
+          if (dx * dx + dz * dz < 11.56 && dw < 1.05) {
+            return true;
+          }
+        }
+        if (!state.coreDestroyed && getActiveRelayCount() === 0) {
+          const corePos = state.coreOuterEnt.position;
+          const dx = state.playerPos.x - corePos.x;
+          const dz = state.playerPos.z - corePos.z;
+          const dw = Math.abs(pw - corePos.w);
+          if (dx * dx + dz * dz < 14.44 && dw < 1.1) {
+            return true;
+          }
+        }
+        return false;
+      }
 
       function tryInteractTarget() {
         for (let i = 0; i < state.relayNodes.length; i++) {
@@ -2380,8 +2963,8 @@
         const ctx = wAxisCtx;
         ctx.clearRect(0, 0, w, h);
 
-        const padTop = 16;
-        const padBot = 16;
+        const padTop = 14;
+        const padBot = 14;
         const trackH = h - padTop - padBot;
         const cx = w * 0.5;
         const invWRange = 1.0 / (W_MAX - W_MIN);
@@ -2390,11 +2973,11 @@
         ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
         ctx.font = '10px monospace';
         ctx.textAlign = 'right';
-        for (let wv = -4; wv <= 4; wv += 1) {
+        for (let wv = -4; wv <= 4; wv += 2) {
           const ty = padTop + (1.0 - (wv - W_MIN) * invWRange) * trackH;
           ctx.beginPath();
           ctx.moveTo(26, ty);
-          ctx.lineTo(w - 12, ty);
+          ctx.lineTo(w - 10, ty);
           ctx.stroke();
           ctx.fillText((wv > 0 ? '+' : '') + wv, 22, ty + 3);
         }
@@ -2409,15 +2992,15 @@
         for (let u = 0; u < state.unstableZones.length; u++) {
           const uz = state.unstableZones[u];
           const uy = padTop + (1.0 - (uz.wCenter - W_MIN) * invWRange) * trackH;
-          const halfPx = (uz.wHalf * invWRange) * trackH;
+          const halfPx = Math.max(4, (uz.wHalf * invWRange) * trackH);
           ctx.fillStyle = 'rgba(251, 146, 60, 0.28)';
-          ctx.fillRect(28, uy - halfPx, w - 42, halfPx * 2);
+          ctx.fillRect(28, uy - halfPx, w - 38, halfPx * 2);
           ctx.strokeStyle = '#fb923c';
           ctx.lineWidth = 1;
-          ctx.strokeRect(28, uy - halfPx, w - 42, halfPx * 2);
+          ctx.strokeRect(28, uy - halfPx, w - 38, halfPx * 2);
           ctx.fillStyle = '#fdba74';
           ctx.textAlign = 'left';
-          ctx.fillText('UNSTABLE', 31, uy + 3);
+          ctx.fillText('UNSTABLE', 30, uy + 3);
         }
 
         for (let r = 0; r < state.relayNodes.length; r++) {
@@ -2425,56 +3008,56 @@
           if (!rn.active) continue;
           const ry = padTop + (1.0 - (rn.targetW - W_MIN) * invWRange) * trackH;
           ctx.fillStyle = 'rgba(168, 85, 247, 0.28)';
-          ctx.fillRect(32, ry - 9, w - 46, 18);
+          ctx.fillRect(30, ry - 8, w - 40, 16);
           ctx.strokeStyle = '#c084fc';
           ctx.lineWidth = 1.5;
-          ctx.strokeRect(32, ry - 9, w - 46, 18);
+          ctx.strokeRect(30, ry - 8, w - 40, 16);
           ctx.fillStyle = '#e9d5ff';
           ctx.textAlign = 'left';
-          ctx.fillText('KEY' + (r + 1) + ' ' + rn.targetW.toFixed(1), 35, ry + 3);
+          ctx.fillText('K' + (r + 1) + ' ' + rn.targetW.toFixed(1), 33, ry + 3);
         }
 
         if (!state.coreDestroyed) {
           const coreY = padTop + (1.0 - (state.coreTargetW - W_MIN) * invWRange) * trackH;
           const locked = getActiveRelayCount() > 0;
           ctx.fillStyle = locked ? 'rgba(148, 163, 184, 0.18)' : 'rgba(250, 204, 21, 0.25)';
-          ctx.fillRect(30, coreY - 11, w - 44, 22);
+          ctx.fillRect(28, coreY - 9, w - 38, 18);
           ctx.strokeStyle = locked ? '#94a3b8' : '#facc15';
           ctx.lineWidth = 1.5;
-          ctx.strokeRect(30, coreY - 11, w - 44, 22);
+          ctx.strokeRect(28, coreY - 9, w - 38, 18);
           ctx.fillStyle = locked ? '#cbd5e1' : '#fef08a';
           ctx.textAlign = 'left';
-          ctx.fillText((locked ? 'LOCK ' : 'CORE ') + state.coreTargetW.toFixed(1), 34, coreY + 3);
+          ctx.fillText((locked ? 'L ' : 'C ') + state.coreTargetW.toFixed(1), 31, coreY + 3);
         } else {
           const portY = padTop + (1.0 - (0.0 - W_MIN) * invWRange) * trackH;
           ctx.fillStyle = 'rgba(16, 185, 129, 0.26)';
-          ctx.fillRect(30, portY - 11, w - 44, 22);
+          ctx.fillRect(28, portY - 9, w - 38, 18);
           ctx.strokeStyle = '#10b981';
-          ctx.strokeRect(30, portY - 11, w - 44, 22);
+          ctx.strokeRect(28, portY - 9, w - 38, 18);
           ctx.fillStyle = '#6ee7b7';
           ctx.textAlign = 'left';
-          ctx.fillText('EXIT 0.0', 34, portY + 3);
+          ctx.fillText('EXIT 0.0', 31, portY + 3);
         }
 
-        const halfBandPx = (STEALTH_SAFE_DW * invWRange) * trackH;
+        const halfBandPx = Math.max(3, (STEALTH_SAFE_DW * invWRange) * trackH);
         for (let i = 0; i < state.drones.length; i++) {
           const d = state.drones[i];
           const dwVal = d.entity.position.w;
           const dy = padTop + (1.0 - (dwVal - W_MIN) * invWRange) * trackH;
 
           ctx.fillStyle = d.detecting ? 'rgba(244, 63, 94, 0.45)' : 'rgba(244, 63, 94, 0.18)';
-          ctx.fillRect(38, dy - halfBandPx, w - 54, halfBandPx * 2);
+          ctx.fillRect(36, dy - halfBandPx, w - 46, halfBandPx * 2);
 
           ctx.strokeStyle = d.aiType === 'HUNTER' ? '#fb923c' : '#f43f5e';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.moveTo(38, dy);
-          ctx.lineTo(w - 16, dy);
+          ctx.moveTo(36, dy);
+          ctx.lineTo(w - 12, dy);
           ctx.stroke();
 
           ctx.fillStyle = '#fda4af';
           ctx.textAlign = 'right';
-          ctx.fillText((d.aiType === 'HUNTER' ? 'H' : 'D') + (i + 1) + ' ' + dwVal.toFixed(1), w - 18, dy - 3);
+          ctx.fillText((d.aiType === 'HUNTER' ? 'H' : 'D') + (i + 1) + ' ' + dwVal.toFixed(1), w - 13, dy - 2);
         }
 
         const py = padTop + (1.0 - (state.playerPos.w - W_MIN) * invWRange) * trackH;
@@ -2482,12 +3065,12 @@
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo(26, py);
-        ctx.lineTo(w - 10, py);
+        ctx.lineTo(w - 8, py);
         ctx.stroke();
 
         ctx.fillStyle = '#38bdf8';
         ctx.beginPath();
-        ctx.arc(cx, py, 5.5, 0, Math.PI * 2);
+        ctx.arc(cx, py, 5, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -2510,17 +3093,38 @@
         if (state.sonarCooldown > 0) state.sonarCooldown -= dt;
         if (state.activeTex) state.activeTex.update(dt);
 
+        // 1. Camera Look & 3D + W-Axis Movement (Keyboard + Mouse + 4D Touch)
         const deltas = game.input.consumeDeltas();
-        state.yaw += deltas.dx * 0.0045;
-        state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch - deltas.dy * 0.0045));
+        state.yaw += deltas.dx * 0.0045 + touchState.lookDeltaYaw;
+        state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch - deltas.dy * 0.0045 + touchState.lookDeltaPitch));
+        touchState.lookDeltaYaw = 0;
+        touchState.lookDeltaPitch = 0;
 
-        const forwardInput = (game.input.isDown('KeyW') || game.input.isDown('ArrowUp') ? 1 : 0) -
-                             (game.input.isDown('KeyS') || game.input.isDown('ArrowDown') ? 1 : 0);
-        const strafeInput  = (game.input.isDown('KeyD') || game.input.isDown('ArrowRight') ? 1 : 0) -
-                             (game.input.isDown('KeyA') || game.input.isDown('ArrowLeft') ? 1 : 0);
-        const rawWInput = (game.input.isDown('KeyE') ? 1 : 0) - (game.input.isDown('KeyQ') ? 1 : 0);
+        let forwardInput = (game.input.isDown('KeyW') || game.input.isDown('ArrowUp') ? 1 : 0) -
+                           (game.input.isDown('KeyS') || game.input.isDown('ArrowDown') ? 1 : 0);
+        let strafeInput  = (game.input.isDown('KeyD') || game.input.isDown('ArrowRight') ? 1 : 0) -
+                           (game.input.isDown('KeyA') || game.input.isDown('ArrowLeft') ? 1 : 0);
 
-        const isShifting = (rawWInput !== 0) || (deltas.dw > 0.001 || deltas.dw < -0.001);
+        if (touchState.stickTouchId !== null) {
+          forwardInput += touchState.stickY;
+          strafeInput += touchState.stickX;
+          if (forwardInput > 1) forwardInput = 1;
+          else if (forwardInput < -1) forwardInput = -1;
+          if (strafeInput > 1) strafeInput = 1;
+          else if (strafeInput < -1) strafeInput = -1;
+        }
+
+        let rawWInput = (game.input.isDown('KeyE') ? 1 : 0) - (game.input.isDown('KeyQ') ? 1 : 0);
+        if (touchState.wPlusHeld) rawWInput += 1;
+        if (touchState.wMinusHeld) rawWInput -= 1;
+
+        let wSliderVel = 0;
+        if (touchState.wSliderTargetW !== null) {
+          const diffW = touchState.wSliderTargetW - state.playerPos.w;
+          wSliderVel = Math.max(-4.2, Math.min(4.2, diffW * 7.5));
+        }
+
+        const isShifting = (rawWInput !== 0) || (Math.abs(wSliderVel) > 0.08) || (deltas.dw > 0.001 || deltas.dw < -0.001);
         if (isShifting && state.shiftEnergy > 2) {
           const drainRate = 12 + state.layer * 2.2;
           state.shiftEnergy = Math.max(0, state.shiftEnergy - drainRate * dt);
@@ -2539,7 +3143,7 @@
         const moveSpeed = 5.5;
         const targetVx = (fwdX * forwardInput + rightX * strafeInput) * moveSpeed;
         const targetVz = (fwdZ * forwardInput + rightZ * strafeInput) * moveSpeed;
-        const targetVw = (rawWInput * 2.9 + deltas.dw * 14.0) * shiftFactor;
+        const targetVw = (rawWInput * 2.9 + wSliderVel + deltas.dw * 14.0) * shiftFactor;
 
         const damp = 1.0 - Math.exp(-12.0 * dt);
         state.playerVel.x += (targetVx - state.playerVel.x) * damp;
@@ -2564,6 +3168,17 @@
           state.playerPos.z + fwdZ * cosP * 5.0,
           state.playerPos.w
         );
+
+        // Sync Touch W-Slider Thumb Transform (GPU transform)
+        if (touchState.isTouchDevice) {
+          const normW = (state.playerPos.w - W_MIN) / (W_MAX - W_MIN); // 0 (-4) .. 1 (+4)
+          const thumbOffsetPx = (0.5 - normW) * 92; // -46px (+4) .. +46px (-4)
+          const roundedOffset = Math.round(thumbOffsetPx * 2) * 0.5;
+          if (roundedOffset !== _hudCache.sliderThumbY) {
+            _hudCache.sliderThumbY = roundedOffset;
+            wSliderThumb.style.transform = 'translate3d(0, ' + roundedOffset + 'px, 0)';
+          }
+        }
 
         for (let r = 0, len = state.relayNodes.length; r < len; r++) {
           const rn = state.relayNodes[r];
@@ -2789,6 +3404,13 @@
           }
         }
 
+        const canShatter = checkCanShatterNow(pw);
+        if (canShatter !== _hudCache.shatterReady) {
+          _hudCache.shatterReady = canShatter;
+          if (canShatter) btnTouchShatter.classList.add('ready');
+          else btnTouchShatter.classList.remove('ready');
+        }
+
         _hudCache.hudAccum += dt;
         if (_hudCache.hudAccum >= 0.05) {
           _hudCache.hudAccum = 0;
@@ -2871,6 +3493,7 @@
       generateLayer(1, state.seed);
       game.setScene(scene);
       game.start();
+      handleViewportResize();
     })();
   </script>
 </body>
