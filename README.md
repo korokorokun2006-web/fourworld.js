@@ -11,9 +11,10 @@
 Built from scratch without Three.js or external physics libraries—featuring true 4D hyperplane slicing, 6-plane `SO(4)` double-quaternion rotations, 4D rigid-body & vehicle physics, 4D Voronoi fracture, 4D stealth vision sensors, and 4D spatial audio.
 
 > Part of the **Dimensional Trilogy**:
-> - **Secondworld.js (`SW`)** — Pure 2D WebGL Game Engine
-> - **Thirdworld.js (`TW`)** — Pure 3D WebGL Game Engine
-> - **Fourworld.js (`FW`)** — Pure 4D WebGL Game Engine *(This Repository)*
+> - **Secondworld.js (`SW`)** — Pure 2D WebGL Game Engine ([![Secondworld.js](https://shields.io)](https://github.com/korokorokun2006-web/secondworld.js))
+> - **Thirdworld.js (`TW`)** — Pure 3D WebGL Game Engine ([![Thirdworld.js](https://shields.io)](https://github.com/korokorokun2006-web/thirdworld.js
+))
+> - **Fourworld.js (`FW`)** — Pure 4D WebGL Game Engine ([![Fourworld.js](https://shields.io)](https://github.com/korokorokun2006-web/fourworld.js))
 
 ---
 
