@@ -2,10 +2,8 @@
 
 [English](./README.md) | **日本語**
 
-[![Zero Dependencies](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
-[![WebGL Native](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
-[![Zero-GC](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
-[![License: MIT](https://shields.io)](LICENSE)
+[![Zero Dependencies/WebGL Native/Zero-GC](./banner-4d.jpg)](https://korokorokun2006-web.github.io/fourworld.js/)
+[![License: MIT](./LICENSE)](LICENSE)
 
 **外部ライブラリ依存ゼロ・純粋な4次元（4D）ネイティブWebGLゲームエンジン。**
 Three.jsなどの既存ライブラリを一切使わずゼロから構築。リアルタイム4D超平面スライサー、6平面 `SO(4)` 二重四元数回転、4D剛体・ビークル物理、4Dボロノイ破砕、4Dステルス視覚センサー、4D空間オーディオまでを単一エンジンに統合しています。
