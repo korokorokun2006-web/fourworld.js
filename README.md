@@ -3,7 +3,9 @@
 **English** | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
 [![Zero Dependencies/WebGL Native/Zero-GC](./banner-4d.jpg)](https://korokorokun2006-web.github.io/fourworld.js/)
-[![License: MIT](./LICENSE)](LICENSE)
+[![License(English): MIT](./LICENSE)](LICENSE)
+[![License(日本語): MIT](./LICENSE.ja)](LICENSE.ja)
+[![License(한국어): MIT](./LICENSE.ko)](LICENSE.ko)
 
 **A pure, zero-dependency 4D native WebGL game engine.**
 Built from scratch without Three.js or external physics libraries—featuring true 4D hyperplane slicing, 6-plane `SO(4)` double-quaternion rotations, 4D rigid-body & vehicle physics, 4D Voronoi fracture, 4D stealth vision sensors, and 4D spatial audio.
