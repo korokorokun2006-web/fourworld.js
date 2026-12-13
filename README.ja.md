@@ -1,42 +1,104 @@
-# 🟪 Fourworld.js (`FW` v5.0.0)
-
 [![License: MIT](https://shields.io)](LICENSE)
 [![Zero Dependencies](https://shields.io)]()
 [![WebGL](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
 
-**第4軸 ($W$) を時間ではなく純粋な空間軸として扱う、外部依存ゼロ・単一ファイル完結の 4D ネイティブ WebGL & Web Audio ゲームエンジン**  
-*Dimensional World Engines（次元三部作）* シリーズの 4D エンジンです（姉妹エンジン：[Secondworld.js (2D)](https://github.com/korokorokun2006-web/secondworld.js) / [Thirdworld.js (3D)](https://github.com/korokorokun2006-web/thirdworld.js)）。
+# Fourworld.js (`v5.0.0`)
 
-[🇺🇸 English README](./README.md)
+[English](./README.md) | **日本語**
 
-## ✨ 主な機能（全24章・オールインワン構成）
-- **純粋な4次元空間数学**: `Vector4`、全6直交回転面（`XY, XZ, YZ, XW, YW, ZW`）対応の `Euler4D`、二重四元数 `Rotor4D`（$SO(4)$ 球面線形補間 SLERP）、および `Matrix4D`。
-- **リアルタイム超平面スライサー＆4D透視投影**: Zero-GC 四面体超平面スライス（カメラの4D傾斜超平面にも対応）と 4D→3D 透視投影（`perspective4D`）、さらに W-Ghost ホログラム、W-Shadow、4D超球ソナー `WSonar4D`、W軸残像トレイル `WEchoTrail` を搭載。
-- **4D手続き型ソリッドテクスチャ＆4Dインスタンシング**: 4Dノイズ・4Dチェッカーボード・4Dボロノイ・4D波動干渉のソリッドテクスチャ（`HyperTexture4D`）と4D法線摂動、および4D超平面カリング付き1ドローコール描画 `InstancedPolytope4D`。
-- **4Dスケルタルアニメーション**: 6回転面で関節が動く4Dボーン階層（`Skeleton4D`）と `Rotor4D` SLERP クロスフェードブレンド、CPU Zero-GC 4D線形ブレンドスキニング（`SkinnedPolytope4D`）。
-- **4D連続地形・4Dハイパービークル＆4Dポリトープ破砕**: 4次元16分木空間分割 `Hexadecatree4D`（$2^4 = 16$ 超象限）、4D SAT OBB 物理演算、X/Z/W 3空間軸移動対応 `CharacterController4D`、W軸移動で地形そのものが隆起・変形する4D連続地形 `HyperTerrain4D` ($y = f(x, z, w)$)、W軸位相ドライブ付き4輪車両物理 `HyperVehicle4D`、4D超平面クリッピングによる4Dボロノイポリトープ破砕 `Fracture4D`。
-- **4D異次元ポータル・4D経路探索AI＆ポストプロセス**: 異なるW座標を結ぶワームホール `Portal4D`、3Dの壁をW軸方向にずれて迂回する4D A*経路探索（`NavGrid4D` / `NavGraph4D`）、`BehaviorTree4D`、W超平面断面をリアルタイム可視化する4Dステルス超視界コーン `HyperVisionSensor4D`、4D Spectral Bloom、W軸移動速度 $dW/dt$ 連動のスペクトル色収差、4Dドップラー空間オーディオ、および日本語対応 `UI4D` + 4D空間ビルボード `BillboardText4D`。
+[![Zero Dependencies](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
+[![WebGL Native](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
+[![Zero-GC](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
+[![License: MIT](https://shields.io)](LICENSE)
+
+**外部ライブラリ依存ゼロ・純粋な4次元（4D）ネイティブWebGLゲームエンジン。**
+Three.jsなどの既存ライブラリを一切使わずゼロから構築。リアルタイム4D超平面スライサー、6平面 `SO(4)` 二重四元数回転、4D剛体・ビークル物理、4Dボロノイ破砕、4Dステルス視覚センサー、4D空間オーディオまでを単一エンジンに統合しています。
+
+> **Dimensional Trilogy（次元三部作）**:
+> - **Secondworld.js (`SW`)** — 純粋2D WebGLゲームエンジン
+> - **Thirdworld.js (`TW`)** — 純粋3D WebGLゲームエンジン
+> - **Fourworld.js (`FW`)** — 純粋4D WebGLゲームエンジン *（本リポジトリ）*
+
+---
+
+## ✨ 主な機能
+
+- **純粋4D数学 & `SO(4)` 回転演算**: `Vector4`、6直交平面の `Euler4D`（`XY, XZ, YZ, XW, YW, ZW`）、二重四元数 `Rotor4D`（SLERP補間）、4Dアフィン変換 `AffineTransform4D`。
+- **Zero-GC リアルタイム超平面スライサー & 4D透視投影**: 超立方体（Tesseract）、5胞体、16胞体、24胞体、600胞体、超球、クリフォード・トーラス、4Dフラクタル（メンガーの超スポンジ等）をリアルタイムで3D断面にスライス、または4D→3D透視投影（`perspective4D`）で描画。
+- **独自の4D空間知覚システム**: W軸距離に応じたスペクトルシェーディング、`W-Ghost` ホログラム、`W-Shadow` 超平面投影、超球ソナー `WSonar4D`、W軸残像 `WEchoTrail`、2Dレーダー `WAxisRadar`。
+- **4Dプロシージャル立体テクスチャ**: 2DのUV展開を使わず4次元座標 `(x, y, z, w)` を直接サンプリングする `HyperTexture4D`（`simplex4D`, `checker4D`, `voronoi4D`, `wave4D`）と4D法線摂動。
+- **4D物理・ビークル・ボロノイ破砕**: 16分木空間分割 `Hexadecatree4D`、4Dレイキャスト、回転対応 `OBB4D`、4D重力井戸 `GravityWell4D`、4Dサスペンション＆W軸フェーズ駆動ビークル `HyperVehicle4D`、4Dボロノイ破砕 `Fracture4D`。
+- **4Dスケルタルアニメーション・IK・AI・空間音響**: `SkinnedPolytope4D`、4D FABRIK `IKSolver4D`、4Dステルス視界コーン `HyperVisionSensor4D` + `BehaviorTree4D`、ポータル対応4D A*経路探索 `NavGraph4D`、4Dドップラー効果＆W軸ローパス残響 `HyperspaceAudio4D`。
+- **4Dリプレイ & マルチプレイヤー同期**: Zero-GCリングバッファ方式の `ReplayRecorder4D` と、1エンティティ26バイト量子化バイナリ通信 `NetSync4D`。
+
+---
 
 ## 🚀 クイックスタート
-```javascript
-import FW from './fourworld.js';
 
-const game = new FW.Game(document.getElementById('canvas'));
-game.renderer.enablePostProcessing({ chromaticAberrationEnabled: true });
+### インストール
 
-const scene = new FW.Scene4D();
-const tesseract = new FW.Entity4D(FW.Polytope.createTesseract(2.0));
-scene.addObject(tesseract);
-
-// R / F キーまたはマウスホイールで第4の空間軸 (W) を移動できます
-scene.camera.attachControls(game.input);
-scene.on('update', (dt) => {
-  tesseract.rotation.xw += dt * 0.8; // XW 平面での4次元回転
-});
-
-game.setScene(scene);
-game.start();
+```bash
+npm install fourworld.js
 ```
 
-## 📜 ライセンス
-[MIT License](./LICENSE)
+または ES Modules / `<script>` タグから直接読み込んで使用できます：
+
+```html
+<canvas id="game-canvas" style="width: 100vw; height: 100vh; display: block;"></canvas>
+<script type="module">
+  import FW from './fourworld.js';
+
+  const canvas = document.getElementById('game-canvas');
+  const game = new FW.Game(canvas);
+  game.enableDebugHUD();
+
+  const scene = new FW.Scene4D();
+  scene.camera.attachControls(game.input);
+
+  // 4DプロシージャルVoronoiテクスチャ付きの超立方体（テッセラクト）を生成
+  const tex4D = new FW.HyperTexture4D({ type: 'voronoi4D', scale: 1.8, bumpStrength: 0.5 });
+  const mat4D = new FW.Material4D({ hyperTexture: tex4D });
+  const tesseract = new FW.Entity4D(FW.Polytope.createTesseract(1.6), mat4D);
+  scene.addObject(tesseract);
+
+  scene.on('update', (dt) => {
+    // 3D空間(XZ)と4次元方向(XW, ZW)を同時に回転
+    tesseract.rotation.xz += 0.6 * dt;
+    tesseract.rotation.xw += 0.8 * dt;
+    tesseract.rotation.zw += 0.4 * dt;
+  });
+
+  game.setScene(scene);
+  game.start();
+</script>
+```
+
+---
+
+## 🎮 デフォルトカメラ操作 (`Camera4D.attachControls`)
+
+| 操作 | 動作 |
+| :--- | :--- |
+| **`W` `A` `S` `D` / 矢印キー** | 3D水平移動 (`X`, `Z` 軸) |
+| **`Q` / `E` (`Space`)** | 上下移動 (`Y` 軸) |
+| **`R` / `F` または ホイール** | **第4の次元 (`W` 軸) の移動** |
+| **マウスドラッグ** | 3D視点回転 (`XZ` / `YZ` 平面) |
+| **`Shift + ドラッグ` / `I` `J` `K` `L`** | **4Dスライス超平面の傾き回転 (`XW` / `YW` 平面)** |
+
+---
+
+## 🌌 Dimensional Trilogy（次元三部作）比較
+
+| 機能・仕様 | Secondworld.js (`SW`) | Thirdworld.js (`TW`) | Fourworld.js (`FW`) |
+| :--- | :--- | :--- | :--- |
+| **対象次元** | 2D (`X, Y`) | 3D (`X, Y, Z`) | **4D (`X, Y, Z, W`)** |
+| **回転群** | `SO(2)` (角度) | `SO(3)` (四元数) | **`SO(4)` (二重四元数 `Rotor4D` / 6平面)** |
+| **空間分割** | `Quadtree2D` (2²) | `Octree3D` (2³) | **`Hexadecatree4D` (2⁴ = 16)** |
+| **描画コア** | バッチスプライト / ポリゴン | PBR-Lite + シャドウマップ | **Zero-GC 4D超平面スライサー & 4D透視投影** |
+| **外部依存** | 0 | 0 | **0** |
+
+---
+
+## 📄 ライセンス
+
+MIT License © 2026 Fourworld.js Contributors
