@@ -1,6 +1,6 @@
 # Fourworld.js (`v5.0.0`)
 
-[English](./README.md) | **日本語**
+[English](./README.md) | **日本語** | [한국어](./README.ko.md)
 
 [![Zero Dependencies/WebGL Native/Zero-GC](./banner-4d.jpg)](https://korokorokun2006-web.github.io/fourworld.js/)
 [![License: MIT](./LICENSE)](LICENSE)
