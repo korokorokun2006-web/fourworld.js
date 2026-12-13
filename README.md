@@ -2,10 +2,8 @@
 
 **English** | [日本語](./README.ja.md)
 
-[![Zero Dependencies](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
-[![WebGL Native](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
-[![Zero-GC](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
-[![License: MIT](https://shields.io)](LICENSE)
+[![Zero Dependencies/WebGL Native/Zero-GC](./banner-4d.jpg)](https://korokorokun2006-web.github.io/fourworld.js/)
+[![License: MIT](./LICENSE)](LICENSE)
 
 **A pure, zero-dependency 4D native WebGL game engine.**
 Built from scratch without Three.js or external physics libraries—featuring true 4D hyperplane slicing, 6-plane `SO(4)` double-quaternion rotations, 4D rigid-body & vehicle physics, 4D Voronoi fracture, 4D stealth vision sensors, and 4D spatial audio.
