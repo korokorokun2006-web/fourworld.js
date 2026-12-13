@@ -3,7 +3,9 @@
 [English](./README.md) | [日本語](./README.ja.md) | **한국어**
 
 [![Zero Dependencies/WebGL Native/Zero-GC](./banner-4d.jpg)](https://korokorokun2006-web.github.io/fourworld.js/)
-[![License: MIT](./LICENSE)](LICENSE)
+[![License(English): MIT](./LICENSE)](LICENSE)
+[![License(日本語): MIT](./LICENSE.ja)](LICENSE.ja)
+[![License(한국어): MIT](./LICENSE.ko)](LICENSE.ko)
 
 **외부 라이브러리 의존성 제로 · 순수 4D 네이티브 WebGL 게임 엔진.**
 Three.js나 외부 물리 라이브러리를 전혀 사용하지 않고 바닥부터 구축했습니다. 진정한 4D 초평면 슬라이싱(Hyperplane Slicing), 6평면 `SO(4)` 이중 사원수 회전, 4D 강체 및 비히클 물리, 4D 보로노이 파쇄, 4D 스텔스 시야 센서, 4D 공간 오디오까지 통합되어 있습니다.
