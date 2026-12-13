@@ -3,7 +3,9 @@
 [English](./README.md) | **日本語** | [한국어](./README.ko.md)
 
 [![Zero Dependencies/WebGL Native/Zero-GC](./banner-4d.jpg)](https://korokorokun2006-web.github.io/fourworld.js/)
-[![License: MIT](./LICENSE)](LICENSE)
+[![License(English): MIT](./LICENSE)](LICENSE)
+[![License(日本語): MIT](./LICENSE.ja)](LICENSE.ja)
+[![License(한국어): MIT](./LICENSE.ko)](LICENSE.ko)
 
 **外部ライブラリ依存ゼロ・純粋な4次元（4D）ネイティブWebGLゲームエンジン。**
 Three.jsなどの既存ライブラリを一切使わずゼロから構築。リアルタイム4D超平面スライサー、6平面 `SO(4)` 二重四元数回転、4D剛体・ビークル物理、4Dボロノイ破砕、4Dステルス視覚センサー、4D空間オーディオまでを単一エンジンに統合しています。
