@@ -1,7 +1,3 @@
-[![License: MIT](https://shields.io)](LICENSE)
-[![Zero Dependencies](https://shields.io)]()
-[![WebGL](https://shields.io)](https://korokorokun2006-web.github.io/fourworld.js/)
-
 # Fourworld.js (`v5.0.0`)
 
 [English](./README.md) | **日本語**
@@ -15,9 +11,9 @@
 Three.jsなどの既存ライブラリを一切使わずゼロから構築。リアルタイム4D超平面スライサー、6平面 `SO(4)` 二重四元数回転、4D剛体・ビークル物理、4Dボロノイ破砕、4Dステルス視覚センサー、4D空間オーディオまでを単一エンジンに統合しています。
 
 > **Dimensional Trilogy（次元三部作）**:
-> - **Secondworld.js (`SW`)** — 純粋2D WebGLゲームエンジン
-> - **Thirdworld.js (`TW`)** — 純粋3D WebGLゲームエンジン
-> - **Fourworld.js (`FW`)** — 純粋4D WebGLゲームエンジン *（本リポジトリ）*
+> - **Secondworld.js (`SW`)** — 純粋2D WebGLゲームエンジン([![Secondworld.js](https://shields.io)](https://github.com/korokorokun2006-web/secondworld.js))
+> - **Thirdworld.js (`TW`)** — 純粋3D WebGLゲームエンジン([![Thirdworld.js](https://shields.io)](https://github.com/korokorokun2006-web/thirdworld.js))
+> - **Fourworld.js (`FW`)** — 純粋4D WebGLゲームエンジン([![Fourworld.js](https://shields.io)](https://github.com/korokorokun2006-web/fourworld.js))
 
 ---
 
