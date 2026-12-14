@@ -47,6 +47,63 @@
       border-radius: 8px;
     }
 
+    /* Subtle Demo Badge */
+    #demoBadge {
+      display: none;
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: calc(max(12px, env(safe-area-inset-left)) + 372px);
+      z-index: 24;
+      pointer-events: auto;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(8, 15, 30, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      font-size: 10px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+    body.is-demo-mode #demoBadge {
+      display: inline-flex;
+    }
+    .demo-badge-label {
+      font-family: monospace;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+    }
+    #demoTimerBadge {
+      font-family: monospace;
+      font-weight: 800;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+    #demoTimerBadge.warn {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+    #demoBuyLink {
+      color: #67e8f9;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    #demoBuyLink:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+    }
+
     /* Top Left: Dimension Telemetry, Objective & Procedural Audio Info */
     #topLeft {
       position: absolute;
@@ -654,10 +711,134 @@
       box-shadow: 0 0 28px rgba(56, 189, 248, 0.75);
     }
 
+    /* Demo Lock Modal (Neon Cyber Dark Glass) */
+    #demoLockModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: radial-gradient(circle at center, rgba(10, 16, 36, 0.78), rgba(2, 5, 14, 0.9));
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      pointer-events: auto;
+    }
+    #demoLockModal.active {
+      display: flex;
+    }
+    .lock-card {
+      max-width: 540px;
+      width: 100%;
+      padding: 26px 26px 24px;
+      text-align: center;
+      border-radius: 14px;
+      background: rgba(7, 13, 28, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      box-shadow:
+        0 0 45px rgba(56, 189, 248, 0.25),
+        0 0 80px rgba(236, 72, 153, 0.14),
+        inset 0 0 18px rgba(56, 189, 248, 0.08);
+    }
+    .lock-tag {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: #f472b6;
+      background: rgba(244, 114, 182, 0.12);
+      border: 1px solid rgba(244, 114, 182, 0.42);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .lock-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #67e8f9, #818cf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lock-reason {
+      font-size: 12px;
+      font-family: monospace;
+      color: #fde047;
+      margin-bottom: 12px;
+    }
+    .lock-benefits {
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      border-radius: 8px;
+      padding: 13px 15px;
+      margin-bottom: 18px;
+    }
+    .lock-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-cta-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 420px;
+      padding: 13px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #040814;
+      background: linear-gradient(90deg, #22d3ee, #38bdf8, #e879f9);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.55), 0 0 36px rgba(232, 121, 249, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-cta-neon:hover {
+      transform: translate3d(0, -1px, 0);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.8), 0 0 48px rgba(232, 121, 249, 0.45);
+    }
+    .btn-secondary-demo {
+      cursor: pointer;
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #bae6fd;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-secondary-demo:hover {
+      background: rgba(30, 41, 59, 0.95);
+      color: #ffffff;
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
     /* =========================================================================
        MOBILE / TABLET RESPONSIVE LAYOUT (NON-OCCLUDING TOP HUD & W-GAUGE)
        ========================================================================= */
     @media (max-width: 900px) {
+      #demoBadge {
+        top: auto;
+        bottom: max(172px, calc(env(safe-area-inset-bottom) + 158px));
+        left: max(8px, env(safe-area-inset-left));
+        padding: 4px 7px;
+        gap: 5px;
+        font-size: 9px;
+      }
       #topLeft {
         top: max(8px, env(safe-area-inset-top));
         left: max(8px, env(safe-area-inset-left));
@@ -712,6 +893,11 @@
     }
 
     @media (max-width: 900px) and (orientation: landscape) {
+      #demoBadge {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translate3d(-50%, 0, 0);
+      }
       #wGaugePanel {
         top: max(68px, calc(env(safe-area-inset-top) + 60px));
         right: max(126px, calc(env(safe-area-inset-right) + 118px));
@@ -724,6 +910,12 @@
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>
+
+  <div id="demoBadge" aria-label="Demo Version Status">
+    <span id="demoBadgeText" class="demo-badge-label">DEMO VERSION (Max 10min / Sector 1-3)</span>
+    <span id="demoTimerBadge">10:00</span>
+    <a id="demoBuyLink" href="https://YOUR_USERNAME.itch.io/YOUR_GAME" target="_blank" rel="noopener noreferrer">Get Full Version ($3.99)</a>
+  </div>
 
   <div id="topRightStack">
     <div id="langSwitcher" class="panel" role="group" aria-label="Language Switcher">
@@ -839,9 +1031,41 @@
     </div>
   </div>
 
+  <!-- Demo Limit Purchase Modal (Lock Screen) -->
+  <div id="demoLockModal" role="dialog" aria-modal="true" aria-labelledby="lockModalTitle">
+    <div class="lock-card">
+      <div id="lockModalTag" class="lock-tag">DEMO LIMIT REACHED</div>
+      <div id="lockModalTitle" class="lock-title">無料デモ版はここまで！</div>
+      <div id="lockModalTrigger" class="lock-reason"></div>
+      <div id="lockModalBenefits" class="lock-benefits"></div>
+      <div class="lock-actions">
+        <a id="lockPurchaseBtn" class="btn-cta-neon" href="https://YOUR_USERNAME.itch.io/YOUR_GAME" target="_blank" rel="noopener noreferrer">
+          itch.io で完全版を購入 ($3.99)
+        </a>
+        <button id="lockReplayBtn" type="button" class="btn-secondary-demo">
+          もう一度デモを最初から遊ぶ
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     (async function bootstrap() {
       'use strict';
+
+      // =========================================================================
+      // BUILD MODE FLAG & DEMO LIMIT CONSTANTS (TOP OF SCRIPT)
+      // =========================================================================
+      const IS_DEMO_MODE = true;
+      const DEMO_TIME_LIMIT_SEC = 600; // 10 minutes = 600 seconds of active play
+      const DEMO_MAX_CLEARED_LAYER = 3; // Lock when advancing from Layer 3 to Layer 4
+      const ITCH_STORE_URL = "https://unlimited-game-maker.itch.io/PHASE-INFILTRATOR-4D";
+
+      if (IS_DEMO_MODE) {
+        document.body.classList.add('is-demo-mode');
+      } else {
+        document.body.classList.remove('is-demo-mode');
+      }
 
       // =========================================================================
       // 0. CENTRALIZED INTERNATIONALIZATION DICTIONARY (I18N) & AUTO-DETECTOR
@@ -890,6 +1114,20 @@
           touchShatter: 'SHATTER',
           audioOn: 'AUDIO ON',
           audioOff: 'AUDIO OFF',
+          demoBadgeText: 'DEMO VERSION (Max 10min / Sector 1-3)',
+          demoBuyLink: 'Get Full Version ($3.99)',
+          lockTag: 'DEMO VERSION // LOCKED',
+          lockTitleLayer: '無料デモ版はここまで！ (Sector 1-3 完了)',
+          lockTitleTime: '無料デモ版はここまで！ (10分制限到達)',
+          lockTriggerLayer: '条件達成: Layer 3 をクリアし、次の Layer 4 へ到達しました。',
+          lockTriggerTime: '条件達成: 累積プレイ時間が 10:00 (600秒) に達しました。',
+          lockBenefitsHtml:
+            '<b>完全版（$3.99）では時間無制限、無限のステージ、すべての機能がアンロックされます</b><br/>' +
+            '・<b>無制限のプレイ時間</b>：10分タイマーなしでじっくり4Dステルス＆位相パズルを攻略可能<br/>' +
+            '・<b>無限の次元レイヤー（Layer 4以降も永続生成）</b>：シード連動の超空間テーマと変拍子BGMを無限探索<br/>' +
+            '・<b>全4Dメカニクス完全開放</b>：マルチリレー解除・W不安定帯・全シンセサウンドを制限なく体験',
+          lockPurchaseBtn: 'itch.io で完全版を購入 ($3.99)',
+          lockReplayBtn: 'もう一度デモを最初から遊ぶ',
           badgeDistort: 'W-DISTORTION // 空間歪み警告',
           badgeDetect: 'DETECTED // 位相同期',
           badgeCloak: 'PHASE CLOAKED // 位相回避中',
@@ -979,6 +1217,20 @@
           touchShatter: 'SHATTER',
           audioOn: 'AUDIO ON',
           audioOff: 'AUDIO OFF',
+          demoBadgeText: 'DEMO VERSION (Max 10min / Sector 1-3)',
+          demoBuyLink: 'Get Full Version ($3.99)',
+          lockTag: 'DEMO VERSION // LOCKED',
+          lockTitleLayer: 'DEMO LIMIT REACHED! (Sectors 1-3 Complete)',
+          lockTitleTime: 'DEMO LIMIT REACHED! (10-Minute Limit)',
+          lockTriggerLayer: 'Limit Triggered: You cleared Layer 3 and reached Layer 4.',
+          lockTriggerTime: 'Limit Triggered: Active gameplay reached 10:00 (600s).',
+          lockBenefitsHtml:
+            '<b>The Full Version ($3.99) unlocks unlimited playtime, endless stages, and every feature</b><br/>' +
+            '・<b>Unlimited Playtime</b>: Play 4D stealth and phase puzzles with no 10-minute timer<br/>' +
+            '・<b>Endless Hyperspace Layers</b>: Infinite seeded dimensions, themes, and polyrhythmic synth BGM beyond Layer 3<br/>' +
+            '・<b>Full 4D Experience</b>: Unrestricted access to multi-relay locks, unstable W-zones, and spatial audio',
+          lockPurchaseBtn: 'Get Full Version on itch.io ($3.99)',
+          lockReplayBtn: 'Replay Demo from Start',
           badgeDistort: 'W-DISTORTION // WARP HAZARD',
           badgeDetect: 'DETECTED // PHASE LOCK',
           badgeCloak: 'PHASE CLOAKED // SHIFTED',
@@ -1068,6 +1320,20 @@
           touchShatter: 'SHATTER',
           audioOn: 'AUDIO ON',
           audioOff: 'AUDIO OFF',
+          demoBadgeText: 'DEMO VERSION (Max 10min / Sector 1-3)',
+          demoBuyLink: 'Get Full Version ($3.99)',
+          lockTag: 'DEMO VERSION // LOCKED',
+          lockTitleLayer: '무료 데모 버전은 여기까지! (Sector 1-3 완료)',
+          lockTitleTime: '무료 데모 버전은 여기까지! (10분 제한 도달)',
+          lockTriggerLayer: '제한 도달: Layer 3을 클리어하고 Layer 4에 진입했습니다.',
+          lockTriggerTime: '제한 도달: 누적 플레이 시간이 10:00 (600초)에 도달했습니다.',
+          lockBenefitsHtml:
+            '<b>정식 버전($3.99)에서는 무제한 시간, 무한 스테이지, 모든 기능이 잠금 해제됩니다</b><br/>' +
+            '・<b>무제한 플레이 시간</b>: 10분 타이머 제한 없이 4D 스텔스와 위상 퍼즐을 자유롭게 플레이<br/>' +
+            '・<b>무한 차원 레이어</b>: Layer 3 이후에도 시드 기반 초공간 테마와 변박자 BGM을 끝없이 탐험<br/>' +
+            '・<b>모든 4D 기능 제공</b>: 멀티 릴레이 잠금 해제, W불안정 구역, 공간 사운드를 제한 없이 이용',
+          lockPurchaseBtn: 'itch.io 에서 정식 버전 구매 ($3.99)',
+          lockReplayBtn: '데모 처음부터 다시 하기',
           badgeDistort: 'W-DISTORTION // 공간 왜곡 경고',
           badgeDetect: 'DETECTED // 위상 동기',
           badgeCloak: 'PHASE CLOAKED // 위상 회피',
@@ -1157,6 +1423,20 @@
           touchShatter: 'SHATTER',
           audioOn: 'AUDIO ON',
           audioOff: 'AUDIO OFF',
+          demoBadgeText: 'DEMO VERSION (Max 10min / Sector 1-3)',
+          demoBuyLink: 'Get Full Version ($3.99)',
+          lockTag: 'DEMO VERSION // LOCKED',
+          lockTitleLayer: '免费试玩版到此为止！(已完成 Sector 1-3)',
+          lockTitleTime: '免费试玩版到此为止！(已达10分钟上限)',
+          lockTriggerLayer: '触发条件：已通关 Layer 3 并准备进入 Layer 4。',
+          lockTriggerTime: '触发条件：累计实际游玩时间已达 10:00（600秒）。',
+          lockBenefitsHtml:
+            '<b>完整版（$3.99）将解锁无限游玩时间、无限关卡以及全部功能</b><br/>' +
+            '・<b>不限游玩时长</b>：摆脱10分钟计时限制，尽情体验4D潜行与相位解谜<br/>' +
+            '・<b>无限维度层级</b>：超越 Layer 3 的种子生成超空间主题与复节拍合成器BGM<br/>' +
+            '・<b>全部4D机制开放</b>：无限制畅玩多重中继解锁、W不稳定带与空间音频',
+          lockPurchaseBtn: '前往 itch.io 购买完整版 ($3.99)',
+          lockReplayBtn: '从头重新试玩 Demo',
           badgeDistort: 'W-DISTORTION // 空间畸变警告',
           badgeDetect: 'DETECTED // 相位锁定',
           badgeCloak: 'PHASE CLOAKED // 相位规避',
@@ -1230,6 +1510,13 @@
           out = out.replace('{' + k + '}', String(params[k]));
         }
         return out;
+      }
+
+      function formatMMSS(sec) {
+        const clamped = Math.max(0, Math.ceil(sec));
+        const mins = Math.floor(clamped / 60);
+        const rem = clamped % 60;
+        return String(mins).padStart(2, '0') + ':' + String(rem).padStart(2, '0');
       }
 
       // Dual-mode loader for local ./fourworld.js (Classic global or ES Module)
@@ -1487,6 +1774,7 @@
           this.droneGain = null;
           this.muted = false;
           this.running = false;
+          this.paused = false;
           this.stepIndex = 0;
           this.nextNoteTime = 0;
           this.timerId = null;
@@ -1557,7 +1845,17 @@
         setMuted(m) {
           this.muted = m;
           if (this.masterGain && this.ctx) {
-            this.masterGain.gain.setTargetAtTime(m ? 0.0 : 0.24, this.ctx.currentTime, 0.04);
+            this.masterGain.gain.setTargetAtTime(m || this.paused ? 0.0 : 0.24, this.ctx.currentTime, 0.04);
+          }
+        }
+
+        setPaused(p) {
+          this.paused = p;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(p || this.muted ? 0.0 : 0.24, this.ctx.currentTime, 0.05);
+          }
+          if (!p && this.ctx) {
+            this.nextNoteTime = this.ctx.currentTime + 0.05;
           }
         }
 
@@ -1606,7 +1904,7 @@
         }
 
         modulateByW(wPos, wVel) {
-          if (!this.ctx || !this.filter || !this.delayWet) return;
+          if (!this.ctx || !this.filter || !this.delayWet || this.paused) return;
           const now = this.ctx.currentTime;
           if (now - this._lastModTime < 0.045) return;
           this._lastModTime = now;
@@ -1632,7 +1930,7 @@
         }
 
         _playStepNote(time, stepIdx, stepDur) {
-          if (!this.ctx || this.muted) return;
+          if (!this.ctx || this.muted || this.paused) return;
           const cfg = this.config;
           const deg = cfg.pattern[stepIdx % cfg.pattern.length];
           if (deg < 0) return;
@@ -1663,7 +1961,7 @@
 
         _scheduleLoop() {
           if (!this.running) return;
-          if (this.ctx && this.ctx.state === 'running') {
+          if (this.ctx && this.ctx.state === 'running' && !this.paused) {
             const eighthDur = (60.0 / this.config.tempo) * 0.5;
             while (this.nextNoteTime < this.ctx.currentTime + 0.12) {
               this._playStepNote(this.nextNoteTime, this.stepIndex, eighthDur);
@@ -1682,6 +1980,20 @@
       const radarCanvas = document.getElementById('radarCanvas');
       const wAxisCanvas = document.getElementById('wAxisCanvas');
       const wAxisCtx = wAxisCanvas.getContext('2d', { alpha: true });
+
+      const demoBadgeText = document.getElementById('demoBadgeText');
+      const demoTimerBadge = document.getElementById('demoTimerBadge');
+      const demoBuyLink = document.getElementById('demoBuyLink');
+      demoBuyLink.href = ITCH_STORE_URL;
+
+      const demoLockModal = document.getElementById('demoLockModal');
+      const lockModalTag = document.getElementById('lockModalTag');
+      const lockModalTitle = document.getElementById('lockModalTitle');
+      const lockModalTrigger = document.getElementById('lockModalTrigger');
+      const lockModalBenefits = document.getElementById('lockModalBenefits');
+      const lockPurchaseBtn = document.getElementById('lockPurchaseBtn');
+      const lockReplayBtn = document.getElementById('lockReplayBtn');
+      lockPurchaseBtn.href = ITCH_STORE_URL;
 
       const layerBadge = document.getElementById('layerBadge');
       const seedTag = document.getElementById('seedTag');
@@ -1794,6 +2106,7 @@
         promptText: '',
         shatterReady: false,
         sliderThumbY: -999,
+        demoTimerStr: '',
         lastReasonKey: '',
         hudAccum: 0,
         gaugeAccum: 0
@@ -1811,15 +2124,15 @@
         stickTouchId: null,
         stickCenterX: 0,
         stickCenterY: 0,
-        stickX: 0, // -1 .. +1 (strafe)
-        stickY: 0, // -1 .. +1 (+1 = forward)
+        stickX: 0,
+        stickY: 0,
         lookTouchId: null,
         lookLastX: 0,
         lookLastY: 0,
         lookDeltaYaw: 0,
         lookDeltaPitch: 0,
         wSliderTouchId: null,
-        wSliderTargetW: null, // number when dragging slider, null otherwise
+        wSliderTargetW: null,
         wPlusHeld: false,
         wMinusHeld: false
       };
@@ -1915,7 +2228,9 @@
       // Game State
       const state = {
         lang: initLang,
-        phase: 'menu',
+        phase: 'menu', // 'menu' | 'playing' | 'gameover' | 'demo_locked'
+        demoLockReason: null, // null | 'layer' | 'time'
+        demoPlayElapsed: 0, // Active gameplay seconds only
         layer: 1,
         seed: 0x4D01,
         theme: THEME_ARCHETYPES[0],
@@ -1985,6 +2300,40 @@
         }
       }
 
+      function refreshDemoLockModalText() {
+        if (!IS_DEMO_MODE || state.phase !== 'demo_locked') return;
+        const d = getDict();
+        lockModalTag.textContent = d.lockTag;
+        if (state.demoLockReason === 'time') {
+          lockModalTitle.textContent = d.lockTitleTime;
+          lockModalTrigger.textContent = d.lockTriggerTime;
+        } else {
+          lockModalTitle.textContent = d.lockTitleLayer;
+          lockModalTrigger.textContent = d.lockTriggerLayer;
+        }
+        lockModalBenefits.innerHTML = d.lockBenefitsHtml;
+        lockPurchaseBtn.textContent = d.lockPurchaseBtn;
+        lockReplayBtn.textContent = d.lockReplayBtn;
+      }
+
+      function syncDemoBadgeHUD() {
+        if (!IS_DEMO_MODE) return;
+        const d = getDict();
+        demoBadgeText.textContent = d.demoBadgeText;
+        demoBuyLink.textContent = d.demoBuyLink;
+        const remaining = Math.max(0, DEMO_TIME_LIMIT_SEC - state.demoPlayElapsed);
+        const formatted = formatMMSS(remaining);
+        if (formatted !== _hudCache.demoTimerStr) {
+          _hudCache.demoTimerStr = formatted;
+          demoTimerBadge.textContent = formatted;
+          if (remaining <= 60) {
+            demoTimerBadge.classList.add('warn');
+          } else {
+            demoTimerBadge.classList.remove('warn');
+          }
+        }
+      }
+
       function refreshGameOverModalText() {
         if (state.phase !== 'gameover') return;
         const d = getDict();
@@ -2035,8 +2384,11 @@
         btnTouchShatter.textContent = d.touchShatter;
         audioMuteBtn.textContent = synth4D.muted ? d.audioOff : d.audioOn;
 
+        _hudCache.demoTimerStr = '';
+        syncDemoBadgeHUD();
+
         const layerStr = String(state.layer).padStart(2, '0');
-        const tLoc = (d.themes && d.themes[state.theme.id]) || { name: state.theme.id, trait: '' };
+        const tLoc = (d.themes && d.themes[state.theme.id]) || { name: theme.id, trait: '' };
         layerBadge.textContent = d.layerPrefix + ' ' + layerStr + ' // ' + d.layerSuffix;
         dimensionName.textContent = tLoc.name;
         spaceTraitText.textContent = tLoc.trait;
@@ -2052,6 +2404,8 @@
           startBtn.textContent = d.startBtn;
         } else if (state.phase === 'gameover') {
           refreshGameOverModalText();
+        } else if (state.phase === 'demo_locked') {
+          refreshDemoLockModalText();
         }
       }
 
@@ -2473,7 +2827,7 @@
       }
 
       // =========================================================================
-      // 7. GAME FLOW & LAYER TRANSITION
+      // 7. GAME FLOW, DEMO LIMIT LOCK & LAYER TRANSITION
       // =========================================================================
       function resetTouchInputs() {
         touchState.stickTouchId = null;
@@ -2491,7 +2845,26 @@
         btnWMinus.classList.remove('pressed');
       }
 
+      function triggerDemoLock(reason) {
+        if (!IS_DEMO_MODE) return;
+        state.phase = 'demo_locked';
+        state.demoLockReason = reason;
+        syncBodyPhaseClass('demo_locked');
+        resetTouchInputs();
+        synth4D.setPaused(true);
+        actionPrompt.style.display = 'none';
+        _hudCache.promptVisible = false;
+        refreshDemoLockModalText();
+        demoLockModal.classList.add('active');
+      }
+
       function startNewRun() {
+        demoLockModal.classList.remove('active');
+        state.demoLockReason = null;
+        state.demoPlayElapsed = 0;
+        _hudCache.demoTimerStr = '';
+        synth4D.setPaused(false);
+
         state.phase = 'playing';
         syncBodyPhaseClass('playing');
         resetTouchInputs();
@@ -2501,6 +2874,7 @@
         overlayScreen.style.display = 'none';
         game.audio.unlock();
         enterLayer(state.layer, state.seed);
+        syncDemoBadgeHUD();
       }
 
       function enterLayer(layerNum, seed) {
@@ -2533,6 +2907,11 @@
       }
 
       function advanceToNextLayer() {
+        if (IS_DEMO_MODE && state.layer >= DEMO_MAX_CLEARED_LAYER) {
+          triggerDemoLock('layer');
+          return;
+        }
+
         state.layer += 1;
         state.seed = ((state.seed * 1664525 + 1013904223) >>> 0) & 0xFFFF;
         _scratchToneOpts.freq = 440;
@@ -2562,6 +2941,7 @@
       }
 
       startBtn.addEventListener('click', startNewRun);
+      lockReplayBtn.addEventListener('click', startNewRun);
 
       // =========================================================================
       // 8. KEYBOARD, MOUSE & MULTI-TOUCH 4D TRIPLE CONTROL BINDINGS
@@ -2619,7 +2999,7 @@
         }
         stickKnob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
         touchState.stickX = dx / STICK_MAX_RADIUS;
-        touchState.stickY = -dy / STICK_MAX_RADIUS; // up on screen = forward (+1)
+        touchState.stickY = -dy / STICK_MAX_RADIUS;
       }
 
       function releaseStickTouch(e) {
@@ -2653,7 +3033,7 @@
         const pad = 11;
         const usableH = Math.max(1, rect.height - pad * 2);
         const clampedY = Math.max(rect.top + pad, Math.min(rect.bottom - pad, clientY));
-        const ratioTopToBottom = (clampedY - (rect.top + pad)) / usableH; // 0 = top (+W_MAX), 1 = bottom (-W_MAX)
+        const ratioTopToBottom = (clampedY - (rect.top + pad)) / usableH;
         const targetW = W_MAX - ratioTopToBottom * (W_MAX - W_MIN);
         touchState.wSliderTargetW = targetW;
       }
@@ -3081,7 +3461,7 @@
 
       scene.on('update', (dt) => {
         if (state.phase !== 'playing') {
-          if (state.coreOuterEnt && state.coreOuterEnt.visible) {
+          if (state.phase === 'menu' && state.coreOuterEnt && state.coreOuterEnt.visible) {
             state.coreOuterEnt.rotation.xw += dt * 0.6;
             state.coreOuterEnt.rotation.yz += dt * 0.4;
           }
@@ -3090,6 +3470,19 @@
 
         state.totalElapsed += dt;
         state.layerElapsed += dt;
+
+        // Demo active play timer check (Condition B: 600s)
+        if (IS_DEMO_MODE) {
+          state.demoPlayElapsed += dt;
+          syncDemoBadgeHUD();
+          if (state.demoPlayElapsed >= DEMO_TIME_LIMIT_SEC) {
+            state.demoPlayElapsed = DEMO_TIME_LIMIT_SEC;
+            syncDemoBadgeHUD();
+            triggerDemoLock('time');
+            return;
+          }
+        }
+
         if (state.sonarCooldown > 0) state.sonarCooldown -= dt;
         if (state.activeTex) state.activeTex.update(dt);
 
@@ -3171,8 +3564,8 @@
 
         // Sync Touch W-Slider Thumb Transform (GPU transform)
         if (touchState.isTouchDevice) {
-          const normW = (state.playerPos.w - W_MIN) / (W_MAX - W_MIN); // 0 (-4) .. 1 (+4)
-          const thumbOffsetPx = (0.5 - normW) * 92; // -46px (+4) .. +46px (-4)
+          const normW = (state.playerPos.w - W_MIN) / (W_MAX - W_MIN);
+          const thumbOffsetPx = (0.5 - normW) * 92;
           const roundedOffset = Math.round(thumbOffsetPx * 2) * 0.5;
           if (roundedOffset !== _hudCache.sliderThumbY) {
             _hudCache.sliderThumbY = roundedOffset;
